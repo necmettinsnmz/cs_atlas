@@ -60,7 +60,14 @@ describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
   });
 
   it('connects cross-links directly when both branches are expanded (no portal needed)', () => {
-    const expanded = new Set(['root', 'dsa', 'databases', 'ai-security']);
+    const expanded = new Set([
+      'root',
+      'dsa',
+      'big-o',
+      'databases',
+      'relational-sql',
+      'ai-security',
+    ]);
     const { nodes, edges } = buildAtlasGraph({
       nodeMap: NODE_MAP,
       childrenMap: CHILDREN_MAP,
@@ -77,5 +84,30 @@ describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
     const edgeIds = edges.map((e) => e.id);
     expect(edgeIds).toContain('cross-hash-tables-caching-redis');
     expect(edgeIds).toContain('cross-hash-tables-cryptography');
+  });
+
+  it('maintains strictly increasing Top-to-Bottom y coordinates down to depth 3', () => {
+    const expanded = new Set([
+      'root',
+      'databases',
+      'db-indexing',
+      'dsa',
+      'hash-tables',
+    ]);
+    const { nodes } = buildAtlasGraph({
+      nodeMap: NODE_MAP,
+      childrenMap: CHILDREN_MAP,
+      expandedIds: expanded,
+      selectedNodeId: null,
+      showCrossLinks: true,
+      activeTour: null,
+      locale: 'tr',
+    });
+
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    expect(byId['databases'].position.y).toBeGreaterThan(byId['root'].position.y);
+    expect(byId['db-indexing'].position.y).toBeGreaterThan(byId['databases'].position.y);
+    expect(byId['btree-internals'].position.y).toBeGreaterThan(byId['db-indexing'].position.y);
+    expect(byId['collision-resolution'].position.y).toBeGreaterThan(byId['hash-tables'].position.y);
   });
 });

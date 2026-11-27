@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-11-27
+
+### Added
+- **102 Bilingual Nodes (Depth-3 Expansion):** Added 51 depth-3 concepts across all 8 pillars (`src/data/pillars/depth3/`) covering Boolean Algebra, BFS/DFS, Dijkstra/A*, Regex/NFA-DFA, Turing/Halting, SOLID, GC, Rust Ownership, AST/JIT, Git Internals, Monolith vs Microservices, Amortized Analysis, Sliding Window, Monotonic Stack, Hash Collisions, AVL/Red-Black, Trie, Quick/Merge/Timsort, Memoization/Tabulation, Two's Complement/IEEE 754, Branch Prediction, Cache Locality, DMA/Zero-Copy, SIMD, CUDA Warps, Interrupts/io_uring, Inodes, Event Loop, Mutex/Atomics, Page Table/TLB, Linux Namespaces/cgroups, IP/CIDR/NAT, DNS/Anycast, QUIC/HTTP3, REST/GraphQL/gRPC/WebSockets, Raft Consensus, Consistent Hashing, Rate Limiting/Circuit Breakers, Normalization/Joins, B+Tree Internals, Isolation/MVCC, WAL Recovery, Sharding/Replication, Cache Patterns, Public-Key Crypto, Argon2/Salt, OAuth2/JWT, Gradient Descent/Overfitting, Neural Forward Pass, Attention/KV-Cache, and RAG/Agents.
+- **6 New Interactive Simulators (12 Total):** `BTreeSimulator`, `DeadlockSimulator`, `VirtualMemorySimulator`, `GitDagSimulator`, `NeuralNetSimulator`, and `PublicKeySimulator`.
+- **2 New Guided X-Ray Tours (3 Total):** Added *"How Does `x = a + b` Become Electrical Signals?"* and *"How Does a SQL Query Reach Bytes on Disk?"* plus a multi-tour selector dropdown in `TopBar`.
+- **Vendor Code Splitting:** Configured Vite `manualChunks` for `@xyflow/react`, `framer-motion`, and `lucide-react`.
+
+### Fixed
+- **Turkish Search Case-Folding:** Normalized `İ`/`ı` and combining marks in `SearchModal` so queries like `"imza"` match `"İmza"` reliably.
+- **Card & Tour Rich Text:** Rendered inline code and bold formatting cleanly on tree node summaries (`ConceptTreeNode`), tour menu items (`TopBar`), and tour step titles (`TourOverlay`).
+
 ## [0.1.0] - 2026-11-27
 
 ### Added

@@ -6,6 +6,7 @@ import { getPillarMeta } from '../../lib/pillars';
 import { t, UI_TEXT } from '../../lib/i18n';
 import { useAtlasStore } from '../../store/useAtlasStore';
 import { PillarIcon } from './PillarIcon';
+import { RichText } from '../common/RichText';
 
 type ConceptTreeNodeType = Node<ConceptNodeData, 'conceptTree'>;
 
@@ -143,7 +144,7 @@ function ConceptTreeNodeInner({ data }: NodeProps<ConceptTreeNodeType>) {
         </div>
 
         <p className="pl-0.5 text-[11px] leading-tight text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
-          {t(concept.shortSummary, locale)}
+          <RichText text={t(concept.shortSummary, locale)} />
         </p>
       </div>
 

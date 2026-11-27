@@ -7,6 +7,12 @@ import { StackQueueSimulator } from './simulators/StackQueueSimulator';
 import { HashTableSimulator } from './simulators/HashTableSimulator';
 import { CpuCycleSimulator } from './simulators/CpuCycleSimulator';
 import { TcpHandshakeSimulator } from './simulators/TcpHandshakeSimulator';
+import { BTreeSimulator } from './simulators/BTreeSimulator';
+import { DeadlockSimulator } from './simulators/DeadlockSimulator';
+import { VirtualMemorySimulator } from './simulators/VirtualMemorySimulator';
+import { GitDagSimulator } from './simulators/GitDagSimulator';
+import { NeuralNetSimulator } from './simulators/NeuralNetSimulator';
+import { PublicKeySimulator } from './simulators/PublicKeySimulator';
 
 interface VisualRendererProps {
   visual: VisualSpec;
@@ -49,6 +55,18 @@ export function VisualRenderer({ visual, locale, accentHex }: VisualRendererProp
           return <CpuCycleSimulator locale={locale} />;
         case 'tcp-handshake':
           return <TcpHandshakeSimulator locale={locale} />;
+        case 'btree':
+          return <BTreeSimulator locale={locale} />;
+        case 'deadlock':
+          return <DeadlockSimulator locale={locale} />;
+        case 'virtual-memory':
+          return <VirtualMemorySimulator locale={locale} />;
+        case 'git-dag':
+          return <GitDagSimulator locale={locale} />;
+        case 'neural-net':
+          return <NeuralNetSimulator locale={locale} />;
+        case 'public-key':
+          return <PublicKeySimulator locale={locale} />;
       }
   }
 }

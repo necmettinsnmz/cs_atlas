@@ -38,22 +38,29 @@ export function SearchModal() {
     }
   }, [searchOpen]);
 
+  const normalizeSearch = (text: string) =>
+    text
+      .toLocaleLowerCase('tr-TR')
+      .replace(/ı/g, 'i')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query.trim());
     if (!q) {
       return ALL_NODES.filter((n) => n.depth >= 1).slice(0, 12);
     }
     return ALL_NODES.filter((node) => {
-      const haystack = [
-        node.title.tr,
-        node.title.en,
-        node.shortSummary.tr,
-        node.shortSummary.en,
-        ...node.tags,
-        ...node.examples.map((ex) => ex.name),
-      ]
-        .join(' ')
-        .toLowerCase();
+      const haystack = normalizeSearch(
+        [
+          node.title.tr,
+          node.title.en,
+          node.shortSummary.tr,
+          node.shortSummary.en,
+          ...node.tags,
+          ...node.examples.map((ex) => ex.name),
+        ].join(' '),
+      );
       return haystack.includes(q);
     }).slice(0, 14);
   }, [query]);
@@ -97,6 +104,9 @@ export function SearchModal() {
             placeholder={t(UI_TEXT.searchPlaceholder, locale)}
             className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
           />
+          <span className="shrink-0 text-[11px] font-mono text-slate-400">
+            {results.length} {t(UI_TEXT.searchResultsCount, locale)}
+          </span>
           <button
             type="button"
             onClick={() => setSearchOpen(false)}

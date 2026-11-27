@@ -21,6 +21,12 @@ export const SIMULATOR_IDS = [
   'hash-table',
   'cpu-cycle',
   'tcp-handshake',
+  'btree',
+  'deadlock',
+  'virtual-memory',
+  'git-dag',
+  'neural-net',
+  'public-key',
 ] as const;
 
 export type SimulatorId = (typeof SIMULATOR_IDS)[number];

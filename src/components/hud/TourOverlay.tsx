@@ -43,7 +43,7 @@ export function TourOverlay() {
 
         <div className="mt-2">
           <h4 className="font-display font-bold text-base text-slate-900 dark:text-white">
-            {t(step.title, locale)}
+            <RichText text={t(step.title, locale)} />
           </h4>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             <RichText text={t(step.narrative, locale)} />

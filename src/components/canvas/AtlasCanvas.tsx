@@ -86,7 +86,7 @@ export function AtlasCanvas() {
         edgeTypes={edgeTypes}
         fitView
         fitViewOptions={{ padding: 0.16 }}
-        minZoom={0.22}
+        minZoom={0.12}
         maxZoom={1.7}
         proOptions={{ hideAttribution: true }}
         onPaneClick={() => {

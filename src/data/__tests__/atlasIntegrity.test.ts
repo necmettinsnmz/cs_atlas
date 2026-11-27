@@ -161,12 +161,30 @@ describe('CS Atlas Data Integrity', () => {
   });
 
   it('has valid guided tours pointing to existing nodes', () => {
-    expect(GUIDED_TOURS.length).toBeGreaterThanOrEqual(1);
+    expect(GUIDED_TOURS.length).toBeGreaterThanOrEqual(3);
     for (const tour of GUIDED_TOURS) {
       expect(tour.steps.length).toBeGreaterThanOrEqual(3);
       for (const step of tour.steps) {
         expect(NODE_MAP[step.nodeId], `Broken tour node "${step.nodeId}"`).toBeDefined();
       }
+    }
+  });
+
+  it('meets Phase 2 coverage: 100+ nodes, all 8 pillars at depth 3, and all 12 simulators wired', () => {
+    expect(ALL_NODES.length).toBeGreaterThanOrEqual(100);
+
+    const pillarsWithDepth3 = new Set(
+      ALL_NODES.filter((n) => n.depth === 3).map((n) => n.pillarId),
+    );
+    expect(pillarsWithDepth3.size).toBe(8);
+
+    const usedSimulators = new Set(
+      ALL_NODES.flatMap((n) =>
+        n.visual?.type === 'simulator' ? [n.visual.simulatorId] : [],
+      ),
+    );
+    for (const simId of SIMULATOR_IDS) {
+      expect(usedSimulators.has(simId), `Unused simulator "${simId}"`).toBe(true);
     }
   });
 });
