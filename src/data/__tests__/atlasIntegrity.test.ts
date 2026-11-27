@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { ALL_NODES, GUIDED_TOURS, NODE_MAP } from '../index';
+import { ALL_NODES, ATLAS_LENSES, CONCEPT_QUIZZES, GUIDED_TOURS, NODE_MAP } from '../index';
 import { SIMULATOR_IDS } from '../../types/atlas';
 
 const BilingualSchema = z.object({
@@ -186,5 +186,36 @@ describe('CS Atlas Data Integrity', () => {
     for (const simId of SIMULATOR_IDS) {
       expect(usedSimulators.has(simId), `Unused simulator "${simId}"`).toBe(true);
     }
+  });
+
+  it('validates all curriculum/role lenses and quick-check quizzes', () => {
+    expect(ATLAS_LENSES.length).toBeGreaterThanOrEqual(8);
+    for (const lens of ATLAS_LENSES) {
+      expect(lens.title.tr.trim().length).toBeGreaterThan(0);
+      expect(lens.title.en.trim().length).toBeGreaterThan(0);
+      for (const nodeId of lens.nodeIds) {
+        expect(NODE_MAP[nodeId], `Unknown node "${nodeId}" in lens "${lens.id}"`).toBeDefined();
+      }
+    }
+
+    const QuizSchema = z.object({
+      nodeId: z.string().min(1),
+      question: BilingualSchema,
+      options: z.array(BilingualSchema).min(3),
+      correctIndex: z.number().int().min(0),
+      explanation: BilingualSchema,
+    });
+
+    expect(CONCEPT_QUIZZES.length).toBeGreaterThanOrEqual(24);
+    const quizPillars = new Set<string>();
+    for (const quiz of CONCEPT_QUIZZES) {
+      const parsed = QuizSchema.safeParse(quiz);
+      expect(parsed.success, `Invalid quiz on "${quiz.nodeId}"`).toBe(true);
+      expect(quiz.correctIndex).toBeLessThan(quiz.options.length);
+      const node = NODE_MAP[quiz.nodeId];
+      expect(node, `Missing node "${quiz.nodeId}" for quiz`).toBeDefined();
+      quizPillars.add(node.pillarId);
+    }
+    expect(quizPillars.size).toBe(8);
   });
 });

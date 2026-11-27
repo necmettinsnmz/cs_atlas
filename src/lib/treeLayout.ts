@@ -1,8 +1,8 @@
 import dagre from '@dagrejs/dagre';
 import type { Edge, Node } from '@xyflow/react';
-import type { ConceptNode, Locale } from '../types/atlas';
+import type { ConceptNode, LearningStatus, LensId, Locale } from '../types/atlas';
 import type { ActiveTourState } from '../store/useAtlasStore';
-import { GUIDED_TOURS } from '../data';
+import { GUIDED_TOURS, getLensMatchedIds } from '../data';
 import { getPillarMeta } from './pillars';
 import { t } from './i18n';
 
@@ -16,6 +16,10 @@ export interface ConceptNodeData extends Record<string, unknown> {
   isTourActive: boolean;
   isTourVisited: boolean;
   tourStepNumber?: number;
+  isStarred: boolean;
+  learningStatus: LearningStatus;
+  isLensDimmed: boolean;
+  lensMatchCount: number;
 }
 
 export interface BridgePortalData extends Record<string, unknown> {
@@ -70,6 +74,9 @@ export interface BuildGraphInput {
   showCrossLinks: boolean;
   activeTour: ActiveTourState | null;
   locale: Locale;
+  activeLens?: LensId;
+  starredIds?: Set<string>;
+  statusById?: Record<string, LearningStatus>;
 }
 
 export interface BuiltAtlasGraph {
@@ -85,9 +92,29 @@ export function buildAtlasGraph({
   showCrossLinks,
   activeTour,
   locale,
+  activeLens = 'all',
+  starredIds = new Set<string>(),
+  statusById = {},
 }: BuildGraphInput): BuiltAtlasGraph {
   const visibleIds = computeVisibleNodeIds(expandedIds, childrenMap, 'root');
   const visibleSet = new Set(visibleIds);
+
+  // Precompute Lens matches and subtree counts
+  const lensMatchedIds = getLensMatchedIds(activeLens, starredIds);
+  const subtreeMatchCounts = new Map<string, number>();
+
+  if (lensMatchedIds) {
+    const countMatches = (id: string): number => {
+      if (subtreeMatchCounts.has(id)) return subtreeMatchCounts.get(id)!;
+      let total = lensMatchedIds.has(id) ? 1 : 0;
+      for (const childId of childrenMap[id] ?? []) {
+        total += countMatches(childId);
+      }
+      subtreeMatchCounts.set(id, total);
+      return total;
+    };
+    countMatches('root');
+  }
 
   const tour = activeTour
     ? GUIDED_TOURS.find((gt) => gt.id === activeTour.tourId)
@@ -190,6 +217,14 @@ export function buildAtlasGraph({
     const isTourVisited =
       activeTour !== null && tourIdx !== undefined && tourIdx < activeTour.stepIndex;
 
+    const subtreeMatches = lensMatchedIds ? (subtreeMatchCounts.get(id) ?? 0) : 0;
+    const isDirectLensMatch = lensMatchedIds ? lensMatchedIds.has(id) : false;
+    const isLensDimmed =
+      lensMatchedIds !== null &&
+      concept.depth >= 1 &&
+      !isDirectLensMatch &&
+      subtreeMatches === 0;
+
     const data: ConceptNodeData = {
       concept,
       locale,
@@ -200,6 +235,12 @@ export function buildAtlasGraph({
       isTourActive,
       isTourVisited,
       tourStepNumber: tourIdx !== undefined ? tourIdx + 1 : undefined,
+      isStarred: starredIds.has(id),
+      learningStatus: statusById[id] ?? 'none',
+      isLensDimmed,
+      lensMatchCount: isDirectLensMatch
+        ? Math.max(0, subtreeMatches - 1)
+        : subtreeMatches,
     };
 
     nodes.push({

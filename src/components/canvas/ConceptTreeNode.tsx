@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Handle, Position, type NodeProps, type Node } from '@xyflow/react';
-import { ChevronDown, ChevronUp, Sparkles, GitCompareArrows } from 'lucide-react';
+import { ChevronDown, ChevronUp, Sparkles, GitCompareArrows, Star, CheckCircle2, Bookmark } from 'lucide-react';
 import type { ConceptNodeData } from '../../lib/treeLayout';
 import { getPillarMeta } from '../../lib/pillars';
 import { t, UI_TEXT } from '../../lib/i18n';
@@ -21,6 +21,10 @@ function ConceptTreeNodeInner({ data }: NodeProps<ConceptTreeNodeType>) {
     isTourActive,
     isTourVisited,
     tourStepNumber,
+    isStarred,
+    learningStatus,
+    isLensDimmed,
+    lensMatchCount,
   } = data;
 
   const selectNode = useAtlasStore((s) => s.selectNode);
@@ -41,6 +45,7 @@ function ConceptTreeNodeInner({ data }: NodeProps<ConceptTreeNodeType>) {
         'group relative w-full h-full rounded-xl border px-3.5 py-2.5 cursor-pointer select-none',
         'transition-all duration-200 backdrop-blur-md',
         'bg-white/95 dark:bg-[#11192c]/95 shadow-sm hover:shadow-lg',
+        isLensDimmed ? 'opacity-30 hover:opacity-95' : '',
         isSelected
           ? `ring-2 ${meta.ringClass} border-transparent shadow-lg scale-[1.02]`
           : isTourActive
@@ -129,18 +134,29 @@ function ConceptTreeNodeInner({ data }: NodeProps<ConceptTreeNodeType>) {
             </h3>
           </div>
 
-          {hasSimulator ? (
-            <span
-              title={t(UI_TEXT.interactiveBadge, locale)}
-              className="shrink-0 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30"
-            >
-              <Sparkles className="w-2.5 h-2.5" />
-            </span>
-          ) : hasVisual ? (
-            <span className="shrink-0 text-slate-400 dark:text-slate-500 pt-0.5">
-              <GitCompareArrows className="w-3 h-3" />
-            </span>
-          ) : null}
+          <div className="flex items-center gap-1 shrink-0">
+            {isStarred && (
+              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+            )}
+            {learningStatus === 'learned' && (
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+            )}
+            {learningStatus === 'review' && (
+              <Bookmark className="w-3.5 h-3.5 text-amber-500" />
+            )}
+            {hasSimulator ? (
+              <span
+                title={t(UI_TEXT.interactiveBadge, locale)}
+                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30"
+              >
+                <Sparkles className="w-2.5 h-2.5" />
+              </span>
+            ) : hasVisual ? (
+              <span className="text-slate-400 dark:text-slate-500 pt-0.5">
+                <GitCompareArrows className="w-3 h-3" />
+              </span>
+            ) : null}
+          </div>
         </div>
 
         <p className="pl-0.5 text-[11px] leading-tight text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">
@@ -175,6 +191,11 @@ function ConceptTreeNodeInner({ data }: NodeProps<ConceptTreeNodeType>) {
           ) : (
             <>
               <span>+{childCount}</span>
+              {lensMatchCount > 0 && (
+                <span className="px-1 rounded-full bg-sky-500 text-slate-950 text-[9px] font-bold">
+                  {lensMatchCount}
+                </span>
+              )}
               <ChevronDown className="w-3 h-3" />
             </>
           )}

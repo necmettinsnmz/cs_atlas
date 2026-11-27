@@ -1,0 +1,78 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { CHILDREN_MAP, NODE_MAP } from '../../data';
+import { buildAtlasGraph, type ConceptNodeData } from '../../lib/treeLayout';
+import { PROGRESS_STORAGE_KEY } from '../../lib/progressStorage';
+import { useAtlasStore } from '../useAtlasStore';
+
+describe('Phase 3 Personalization & Lenses', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    useAtlasStore.getState().resetProgress();
+    useAtlasStore.getState().setActiveLens('all');
+  });
+
+  it('persists stars, learning status, and personal notes to localStorage', () => {
+    const store = useAtlasStore.getState();
+    store.toggleStar('hash-tables');
+    store.setNodeStatus('hash-tables', 'learned');
+    store.setNodeStatus('tcp-udp', 'review');
+    store.setNodeNote('hash-tables', 'O(1) average, watch out for collisions');
+
+    const updated = useAtlasStore.getState();
+    expect(updated.starredIds.has('hash-tables')).toBe(true);
+    expect(updated.statusById['hash-tables']).toBe('learned');
+    expect(updated.statusById['tcp-udp']).toBe('review');
+    expect(updated.notesById['hash-tables']).toContain('O(1)');
+
+    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+    expect(raw).not.toBeNull();
+    expect(raw!).toContain('hash-tables');
+  });
+
+  it('supports JSON export -> reset -> import round-trip and rejects invalid JSON safely', () => {
+    const store = useAtlasStore.getState();
+    store.toggleStar('dns');
+    store.setNodeStatus('dns', 'learned');
+    store.setNodeNote('dns', 'UDP port 53 + TTL caching');
+
+    const exported = useAtlasStore.getState().exportProgressJson();
+    useAtlasStore.getState().resetProgress();
+
+    expect(useAtlasStore.getState().starredIds.size).toBe(0);
+    expect(Object.keys(useAtlasStore.getState().statusById)).toHaveLength(0);
+
+    const bad = useAtlasStore.getState().importProgressJson('{ invalid json');
+    expect(bad.ok).toBe(false);
+
+    const ok = useAtlasStore.getState().importProgressJson(exported);
+    expect(ok.ok).toBe(true);
+
+    const restored = useAtlasStore.getState();
+    expect(restored.starredIds.has('dns')).toBe(true);
+    expect(restored.statusById['dns']).toBe('learned');
+    expect(restored.notesById['dns']).toBe('UDP port 53 + TTL caching');
+  });
+
+  it('dims non-matching branches and propagates lensMatchCount to collapsed parent pillars', () => {
+    const { nodes } = buildAtlasGraph({
+      nodeMap: NODE_MAP,
+      childrenMap: CHILDREN_MAP,
+      expandedIds: new Set(['root']),
+      selectedNodeId: null,
+      showCrossLinks: true,
+      activeTour: null,
+      locale: 'tr',
+      activeLens: 'role-ai',
+      starredIds: new Set(),
+      statusById: {},
+    });
+
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n.data as ConceptNodeData]));
+    // AI & Security and Architecture match role-ai; OS has 0 matches in role-ai
+    expect(byId['ai-security'].isLensDimmed).toBe(false);
+    expect(byId['ai-security'].lensMatchCount).toBeGreaterThan(0);
+    expect(byId['architecture'].isLensDimmed).toBe(false);
+    expect(byId['os'].isLensDimmed).toBe(true);
+    expect(byId['os'].lensMatchCount).toBe(0);
+  });
+});

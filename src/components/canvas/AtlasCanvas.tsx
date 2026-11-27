@@ -34,6 +34,9 @@ export function AtlasCanvas() {
   const selectedNodeId = useAtlasStore((s) => s.selectedNodeId);
   const showCrossLinks = useAtlasStore((s) => s.showCrossLinks);
   const activeTour = useAtlasStore((s) => s.activeTour);
+  const activeLens = useAtlasStore((s) => s.activeLens);
+  const starredIds = useAtlasStore((s) => s.starredIds);
+  const statusById = useAtlasStore((s) => s.statusById);
   const cameraRequest = useAtlasStore((s) => s.cameraRequest);
   const selectNode = useAtlasStore((s) => s.selectNode);
 
@@ -49,8 +52,20 @@ export function AtlasCanvas() {
         showCrossLinks,
         activeTour,
         locale,
+        activeLens,
+        starredIds,
+        statusById,
       }),
-    [expandedIds, selectedNodeId, showCrossLinks, activeTour, locale],
+    [
+      expandedIds,
+      selectedNodeId,
+      showCrossLinks,
+      activeTour,
+      locale,
+      activeLens,
+      starredIds,
+      statusById,
+    ],
   );
 
   // Smooth camera transitions when focusing, expanding, or stepping through a tour

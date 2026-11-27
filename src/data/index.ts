@@ -14,6 +14,8 @@ import { OS_AND_NET_DEPTH3 } from './pillars/depth3/osAndNet';
 import { DB_AND_AI_DEPTH3 } from './pillars/depth3/dbAndAi';
 
 export { GUIDED_TOURS } from './tours';
+export { ATLAS_LENSES, LENS_MAP, getLensMatchedIds } from './lenses';
+export { CONCEPT_QUIZZES, QUIZ_MAP } from './quizzes';
 
 export const ALL_NODES: ConceptNode[] = [
   ROOT_NODE,

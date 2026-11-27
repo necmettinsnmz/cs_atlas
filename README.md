@@ -3,7 +3,7 @@
 **Bilgisayar Bilimi & Bilgisayar Mühendisliği için Etkileşimli Görsel El Kitabı**  
 *Interactive Visual Computer Science Handbook (TR / EN)*
 
-CS Atlas; global Computer Science (ACM/IEEE CS2023) ve Türkiye Bilgisayar Mühendisliği çekirdek müfredatındaki temel kavramları, kavramlar arası ilişkileri, günlük hayat analojilerini, güncel endüstri örneklerini ve canlı mikro-simülatörleri tek bir etkileşimli harita üzerinde sunan açık yapılı bir öğrenme atlasıdır.
+CS Atlas; global Computer Science (ACM/IEEE CS2023) ve Türkiye Bilgisayar Mühendisliği çekirdek müfredatındaki temel kavramları, kavramlar arası ilişkileri, günlük hayat analojilerini, güncel endüstri örneklerini, canlı mikro-simülatörleri ve kişisel öğrenme takibini tek bir etkileşimli harita üzerinde sunan açık yapılı bir öğrenme atlasıdır.
 
 ---
 
@@ -15,23 +15,17 @@ CS Atlas; global Computer Science (ACM/IEEE CS2023) ve Türkiye Bilgisayar Mühe
   - *Sezgi Modu:* Hiç bilmeyen birine anlatır gibi sade dil ve günlük hayat analojileri.
   - *Mühendis Modu:* Karmaşıklık/ölçütler, ödünleşimler (*tradeoffs*), güncel araç örnekleri (*PostgreSQL, Redis, Linux, Docker, Git, Kafka, PyTorch, vLLM...*) ve *"Bunu bilmezsen ne olur?"* tuzak uyarıları.
 - **12 İnteraktif Simülatör & Evrensel Görsel Motor:**
-  - `BigOSimulator` — Veri boyutu `n` değiştikçe büyüme eğrileri
-  - `BinarySearchSimulator` — Sıralı dizide Linear vs Binary Search yarışı
-  - `StackQueueSimulator` — LIFO vs FIFO canlı animasyonu
-  - `HashTableSimulator` — Canlı hash hesabı ve *Collision Chaining*
-  - `CpuCycleSimulator` — *Fetch → Decode → Execute → Writeback* döngüsü
-  - `TcpHandshakeSimulator` — *SYN → SYN-ACK → ACK* ve paket kaybı simülasyonu
-  - `BTreeSimulator` — B+Tree kök & yaprak sayfa araması
-  - `DeadlockSimulator` — Sırasız kilit (Deadlock) vs Sabit Sıra (`1→2`)
-  - `VirtualMemorySimulator` — TLB Hit (~1ns), Page Table (~80ns), Page Fault (~50µs)
-  - `GitDagSimulator` — Commit DAG üzerinde `Merge` vs `Rebase` farkı
-  - `NeuralNetSimulator` — Ağırlık/girdi kaydırıcıları, ReLU ve Sigmoid çıktısı
-  - `PublicKeySimulator` — Açık anahtarla şifreleme ve Dijital İmza (*Tamper* tespiti)
+  - `BigOSimulator`, `BinarySearchSimulator`, `StackQueueSimulator`, `HashTableSimulator`, `CpuCycleSimulator`, `TcpHandshakeSimulator`
+  - `BTreeSimulator`, `DeadlockSimulator`, `VirtualMemorySimulator`, `GitDagSimulator`, `NeuralNetSimulator`, `PublicKeySimulator`
   - `FlowAnimator` & `CompareVisual` — Bildirimsel adım adım akış ve karşılaştırma kartları
 - **3 Uçtan Uca X-Ray Yolculuğu:**
   1. *"Tarayıcıya URL yazıp Enter'a bastığında ne olur?"* (7 adım)
   2. *"Bir `x = a + b` Kodu Elektrik Sinyaline Nasıl Dönüşür?"* (6 adım)
   3. *"Bir SQL Sorgusu Diskteki Baytlara Nasıl Ulaşır?"* (6 adım)
+- **Kişiselleştirme, İlerleme Takibi & Kendini Sına:**
+  - Her kavram için **Yıldızlama (Bookmark)**, 3 durumlu öğrenme takibi (*Keşfedilmedi / Tekrar Et / Öğrendim*), otomatik kaydedilen **Kişisel Notlar** (`localStorage`) ve **JSON Dışa/İçe Aktarım (Export/Import)** destekli *İlerlemem* paneli.
+  - 8 dalın tamamını kapsayan 30 adet **"Kendini Sına (Quick Check)"** sezgi testi.
+  - **Müfredat & Kariyer Lensleri:** *1.–4. Sınıf Müfredatı*, *Sadece Yıldızlılarım*, *Backend & Systems* ve *AI & ML Mühendisi* odak filtreleri.
 - **Akıllı Arama (`Ctrl+K`) & Tema:** Türkçe (`İ/ı` uyumlu), İngilizce veya teknoloji adıyla anlık arama; Koyu Atlas / Açık Tema desteği.
 
 ---
@@ -54,7 +48,7 @@ npm install
 # Geliştirme sunucusunu başlat (http://localhost:5173)
 npm run dev
 
-# Şema, bağlantı bütünlüğü ve yerleşim testlerini çalıştır
+# Şema, bağlantı bütünlüğü, yerleşim ve kişiselleştirme testlerini çalıştır
 npm run test
 
 # TypeScript kontrolü ve üretim derlemesi
@@ -70,16 +64,18 @@ src/
 ├── components/
 │   ├── canvas/         # React Flow düğümleri, Bridge Portal, Cross-Link kenarları
 │   ├── common/         # RichText vb. ortak bileşenler
-│   ├── drawer/         # Sayfa değiştirmeyen yan detay çekmecesi
-│   ├── hud/            # TopBar (X-Ray Turları menüsü), SearchModal (Ctrl+K), TourOverlay
+│   ├── drawer/         # Yan detay çekmecesi + QuickCheckCard + Kişisel Not
+│   ├── hud/            # TopBar (Lensler & Turlar), SearchModal, ProgressModal, TourOverlay
 │   └── visuals/        # FlowAnimator, CompareVisual ve 12 interaktif simülatör
 ├── data/
 │   ├── pillars/        # 8 ana dal + depth3/ alt kavram modülleri (TR/EN)
+│   ├── lenses.ts       # 1-4. sınıf ve kariyer rolü filtre lensleri
+│   ├── quizzes.ts      # 30 adet kavramsal Kendini Sına sorusu
 │   ├── root.ts         # Kök düğüm verisi
 │   ├── tours.ts        # 3 rehberli X-Ray turu
 │   └── __tests__/      # Zod şema ve kırık bağlantı bütünlük testleri
-├── lib/                # Dagre ağaç yerleşimi, tema paleti, i18n yardımcıları
-├── store/              # Zustand uygulama durumu
+├── lib/                # Dagre ağaç yerleşimi, progressStorage, tema paleti, i18n
+├── store/              # Zustand uygulama durumu ve testleri
 └── types/              # TypeScript veri tipleri
 ```
 
@@ -91,7 +87,7 @@ Yeni bir kavram eklemek için ilgili dalın `src/data/pillars/` dosyasına `Conc
 
 - [x] **Faz 1 (v0.1.0):** İskelet, 8 ana dal, 42 çekirdek kavram, 6 simülatör, X-Ray köprüleri, URL Yolculuğu turu, TR/EN & Koyu/Açık tema.
 - [x] **Faz 2 (v0.2.0):** Tüm 8 dalın 3. seviye alt kavramlara genişletilmesi (102 toplam düğüm), 6 yeni interaktif simülatör (*B+Tree, Deadlock, Sanal Bellek, Git DAG, Neural Net, Public Key*), 2 yeni X-Ray Turu ve çoklu tur menüsü.
-- [ ] **Faz 3 (v0.3.0):** Yıldızlama (Favorites), ilerleme takibi (`localStorage` + JSON Export/Import) ve müfredat/rol filtre lensleri.
+- [x] **Faz 3 (v0.3.0):** Yıldızlama, 3 durumlu öğrenme takibi, kişisel notlar (`localStorage` + Zod JSON Export/Import), 8 dalı kapsayan 30 Quick Check sezgi sorusu ve müfredat/kariyer filtre lensleri.
 
 ---
 

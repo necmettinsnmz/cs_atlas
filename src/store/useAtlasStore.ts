@@ -1,6 +1,12 @@
 import { create } from 'zustand';
-import type { Locale, ReadingMode, Theme } from '../types/atlas';
+import type { LearningStatus, LensId, Locale, ReadingMode, Theme } from '../types/atlas';
 import { ALL_NODES, GUIDED_TOURS, getAncestors } from '../data';
+import {
+  loadProgress,
+  parseProgressImport,
+  saveProgress,
+  serializeProgress,
+} from '../lib/progressStorage';
 
 export interface ActiveTourState {
   tourId: string;
@@ -20,7 +26,12 @@ interface AtlasState {
   selectedNodeId: string | null;
   showCrossLinks: boolean;
   searchOpen: boolean;
+  progressOpen: boolean;
   activeTour: ActiveTourState | null;
+  activeLens: LensId;
+  starredIds: Set<string>;
+  statusById: Record<string, LearningStatus>;
+  notesById: Record<string, string>;
   cameraRequest: CameraRequest;
 
   setLocale: (locale: Locale) => void;
@@ -28,6 +39,14 @@ interface AtlasState {
   setReadingMode: (mode: ReadingMode) => void;
   toggleCrossLinks: () => void;
   setSearchOpen: (open: boolean) => void;
+  setProgressOpen: (open: boolean) => void;
+  setActiveLens: (lensId: LensId) => void;
+  toggleStar: (id: string) => void;
+  setNodeStatus: (id: string, status: LearningStatus) => void;
+  setNodeNote: (id: string, note: string) => void;
+  exportProgressJson: () => string;
+  importProgressJson: (jsonText: string) => { ok: true } | { ok: false; error: string };
+  resetProgress: () => void;
   toggleExpand: (id: string) => void;
   expandAll: () => void;
   collapseToOverview: () => void;
@@ -58,6 +77,7 @@ function applyThemeClass(theme: Theme) {
 
 const initialTheme = getInitialTheme();
 applyThemeClass(initialTheme);
+const initialProgress = loadProgress();
 
 export const useAtlasStore = create<AtlasState>((set, get) => ({
   locale: getInitialLocale(),
@@ -67,7 +87,12 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   selectedNodeId: null,
   showCrossLinks: true,
   searchOpen: false,
+  progressOpen: false,
   activeTour: null,
+  activeLens: 'all',
+  starredIds: initialProgress.starredIds,
+  statusById: initialProgress.statusById,
+  notesById: initialProgress.notesById,
   cameraRequest: { targetId: 'fit', seq: 1 },
 
   setLocale: (locale) => {
@@ -91,6 +116,89 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   toggleCrossLinks: () => set((s) => ({ showCrossLinks: !s.showCrossLinks })),
 
   setSearchOpen: (searchOpen) => set({ searchOpen }),
+
+  setProgressOpen: (progressOpen) => set({ progressOpen }),
+
+  setActiveLens: (activeLens) =>
+    set((s) => ({
+      activeLens,
+      cameraRequest: { targetId: 'fit', seq: s.cameraRequest.seq + 1 },
+    })),
+
+  toggleStar: (id) =>
+    set((s) => {
+      const next = new Set(s.starredIds);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      saveProgress({
+        starredIds: next,
+        statusById: s.statusById,
+        notesById: s.notesById,
+      });
+      return { starredIds: next };
+    }),
+
+  setNodeStatus: (id, status) =>
+    set((s) => {
+      const next = { ...s.statusById };
+      if (status === 'none') {
+        delete next[id];
+      } else {
+        next[id] = status;
+      }
+      saveProgress({
+        starredIds: s.starredIds,
+        statusById: next,
+        notesById: s.notesById,
+      });
+      return { statusById: next };
+    }),
+
+  setNodeNote: (id, note) =>
+    set((s) => {
+      const next = { ...s.notesById };
+      if (note.trim().length === 0) {
+        delete next[id];
+      } else {
+        next[id] = note;
+      }
+      saveProgress({
+        starredIds: s.starredIds,
+        statusById: s.statusById,
+        notesById: next,
+      });
+      return { notesById: next };
+    }),
+
+  exportProgressJson: () => {
+    const { starredIds, statusById, notesById } = get();
+    return serializeProgress({ starredIds, statusById, notesById });
+  },
+
+  importProgressJson: (jsonText) => {
+    const parsed = parseProgressImport(jsonText);
+    if (!parsed.ok) return parsed;
+    saveProgress(parsed.data);
+    set({
+      starredIds: parsed.data.starredIds,
+      statusById: parsed.data.statusById,
+      notesById: parsed.data.notesById,
+    });
+    return { ok: true };
+  },
+
+  resetProgress: () => {
+    const empty = {
+      starredIds: new Set<string>(),
+      statusById: {} as Record<string, LearningStatus>,
+      notesById: {} as Record<string, string>,
+    };
+    saveProgress(empty);
+    set(empty);
+  },
 
   toggleExpand: (id) =>
     set((s) => {
@@ -133,6 +241,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
         expandedIds: next,
         selectedNodeId: id,
         searchOpen: false,
+        progressOpen: false,
         cameraRequest: { targetId: id, seq: s.cameraRequest.seq + 1 },
       };
     }),

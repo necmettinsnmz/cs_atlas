@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-11-27
+
+### Added
+- **Personalization & Local Persistence:** Added concept bookmarking (`starredIds`), 3-state progress tracking (`Unmarked` / `Review` / `Learned`), and auto-saved personal study notes (`notesById`) persisted to `localStorage` (`src/lib/progressStorage.ts`).
+- **Progress Modal & JSON Portability:** Added `ProgressModal` (`src/components/hud/ProgressModal.tsx`) showing overall completion, 8-pillar progress bars, filter tabs (*Starred / Review / Learned / Notes*), Zod-validated JSON Export/Import, and two-step Reset confirmation.
+- **Curriculum & Career Role Lenses:** Added `src/data/lenses.ts` (`Year 1–4`, `Starred Only`, `Backend & Systems`, `AI & ML Engineer`) with smart canvas dimming and subtree match-count badges on collapsed parent nodes.
+- **Quick Check Intuition Quizzes:** Added 30 bilingual conceptual self-check questions across all 8 pillars (`src/data/quizzes.ts` + `QuickCheckCard.tsx`) with instant feedback, explanations, and 1-click *"Mark as Learned"* action.
+- **Automated Personalization Tests:** Added `src/store/__tests__/personalization.test.ts` plus lens and quiz Zod validation in `atlasIntegrity.test.ts`.
+
 ## [0.2.0] - 2026-11-27
 
 ### Added

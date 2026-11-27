@@ -3,6 +3,7 @@ import { AtlasCanvas } from './components/canvas/AtlasCanvas';
 import { TopBar } from './components/hud/TopBar';
 import { SearchModal } from './components/hud/SearchModal';
 import { TourOverlay } from './components/hud/TourOverlay';
+import { ProgressModal } from './components/hud/ProgressModal';
 import { ConceptDrawer } from './components/drawer/ConceptDrawer';
 
 export function App() {
@@ -13,6 +14,7 @@ export function App() {
         <AtlasCanvas />
         <ConceptDrawer />
         <SearchModal />
+        <ProgressModal />
         <TourOverlay />
       </main>
     </ReactFlowProvider>

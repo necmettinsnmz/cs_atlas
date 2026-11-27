@@ -129,3 +129,39 @@ export interface GuidedTour {
   description: BilingualText;
   steps: TourStep[];
 }
+
+export type LearningStatus = 'none' | 'review' | 'learned';
+
+export type LensId =
+  | 'all'
+  | 'starred'
+  | 'year-1'
+  | 'year-2'
+  | 'year-3'
+  | 'year-4'
+  | 'role-backend'
+  | 'role-ai';
+
+export interface AtlasLens {
+  id: LensId;
+  category: 'general' | 'semester' | 'role';
+  title: BilingualText;
+  description: BilingualText;
+  nodeIds: string[];
+}
+
+export interface ConceptQuiz {
+  nodeId: string;
+  question: BilingualText;
+  options: BilingualText[];
+  correctIndex: number;
+  explanation: BilingualText;
+}
+
+export interface UserProgressExport {
+  version: 1;
+  exportedAt: string;
+  starredIds: string[];
+  statusById: Record<string, Exclude<LearningStatus, 'none'>>;
+  notesById: Record<string, string>;
+}
