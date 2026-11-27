@@ -34,6 +34,15 @@
 }
 
 /* React Flow visual overrides */
+.react-flow {
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.space-panning .react-flow__node {
+  pointer-events: none !important;
+}
+
 .react-flow__node {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }

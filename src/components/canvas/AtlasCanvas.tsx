@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ReactFlow,
   Background,
@@ -43,6 +43,41 @@ export function AtlasCanvas() {
 
   const { setCenter, fitView, getViewport, setViewport } = useReactFlow();
   const containerRef = useRef<HTMLDivElement>(null);
+  const [spaceHeld, setSpaceHeld] = useState(false);
+
+  // Spacebar + drag 360-degree panning (bypasses Windows Precision Touchpad wheel axis-locking)
+  useEffect(() => {
+    const isTypingTarget = (target: EventTarget | null) => {
+      const el = target as HTMLElement | null;
+      if (!el) return false;
+      const tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code === 'Space' && !e.repeat && !isTypingTarget(e.target)) {
+        e.preventDefault();
+        setSpaceHeld(true);
+      }
+    };
+
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.code === 'Space') {
+        setSpaceHeld(false);
+      }
+    };
+
+    const onBlur = () => setSpaceHeld(false);
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+    };
+  }, []);
 
   const { nodes, edges } = useMemo(
     () =>
@@ -153,7 +188,13 @@ export function AtlasCanvas() {
   }, [cameraRequest.seq]);
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen bg-slate-50 dark:bg-[#0b1120]">
+    <div
+      ref={containerRef}
+      className={[
+        'relative w-full h-screen bg-slate-50 dark:bg-[#0b1120] overscroll-none touch-none',
+        spaceHeld ? 'space-panning cursor-grab active:cursor-grabbing' : '',
+      ].join(' ')}
+    >
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -163,6 +204,8 @@ export function AtlasCanvas() {
         fitViewOptions={{ padding: 0.16 }}
         minZoom={0.12}
         maxZoom={1.8}
+        panOnDrag
+        nodesDraggable={false}
         panOnScroll
         panOnScrollMode={PanOnScrollMode.Free}
         panOnScrollSpeed={0.9}

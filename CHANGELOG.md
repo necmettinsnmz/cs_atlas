@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-11-27
+
+### Added
+- **9th Pillar — Engineering Craft & Industry (+24 Beginner-First Nodes → 151 Total Nodes):** Added `src/data/pillars/industry.ts` covering Software Roles (*Frontend/Backend/Mobile, DevOps/SRE/Platform, Data/AI/AppSec*), Engineering Culture (*Code Review & PRs, Design Docs & RFC/ADR, Technical Debt, Blameless Postmortems*), Developer Tooling (*Terminal & CLI Pipes, CI/CD & Safe Deploys, Observability Logs/Metrics/Traces, Systematic Debugging & Flamegraphs, Feature Flags, OpenTelemetry*), Production Reality (*Capacity Estimation, SLI/SLO/SLA & Error Budgets, Open-Source Licenses & Build vs Buy*), and Modern Tech Shifts (*AI-Assisted Engineering vs Vibe Coding, Cloud FinOps & Simplicity*).
+- **Real-World Tool Alternatives (`alternatives` / İkame Araçlar):** Extended `RealWorldExample` schema, `ConceptDrawer`, and `SearchModal` indexing so major tools display explained substitutes (e.g. *Linux ↔ Windows/macOS/FreeBSD, Docker ↔ Podman/containerd, PostgreSQL ↔ MySQL/SQLite/DuckDB, Redis ↔ Valkey/Memcached, GitHub ↔ GitLab/Bitbucket/Gitea, NGINX ↔ HAProxy/Caddy, Kafka ↔ RabbitMQ/NATS/SQS, Gemini ↔ Claude/GPT/open-weight models*).
+- **13th Interactive Simulator (`CanaryDeploySimulator`):** Wired into `cicd-deployment`, letting learners compare **Big Bang**, **Blue-Green**, and **Canary (0–100%)**, inject a hidden `v2` bug, watch blast radius, and trigger 1-click **Instant Rollback**.
+- **4th Guided X-Ray Tour (`feature-to-prod`):** 6-step walkthrough *"From Idea to Production: How Real Teams Ship"*.
+- **Industry Readiness Lens & 4 New Quizzes:** Added `role-industry` lens (9 lenses total) and 4 quick-check quizzes covering CI/CD Canary, `p99` latency, `99.9%` Error Budget, and Blameless Postmortems (34 quizzes total across all 9 pillars).
+- **Space + Drag 360° Canvas Panning:** Added `overscroll-none touch-none` compositor styling and global **Spacebar + drag** pointer panning in `AtlasCanvas.tsx` (bypassing Windows Precision Touchpad wheel axis-locking).
+
 ## [0.4.0] - 2026-11-27
 
 ### Added

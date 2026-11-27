@@ -340,6 +340,28 @@ export function ConceptDrawer() {
                       <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         <RichText text={t(ex.usage, locale)} />
                       </p>
+                      {ex.alternatives && ex.alternatives.length > 0 && (
+                        <div className="mt-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800/90 space-y-1.5">
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            {t(UI_TEXT.alternativesLabel, locale)}
+                          </div>
+                          <ul className="space-y-1">
+                            {ex.alternatives.map((alt) => (
+                              <li
+                                key={alt.name}
+                                className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300"
+                              >
+                                <span className="inline-flex items-center px-1.5 py-0.5 rounded-md font-semibold text-[10px] bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 shrink-0">
+                                  {alt.name}
+                                </span>
+                                <span>
+                                  <RichText text={t(alt.note, locale)} />
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

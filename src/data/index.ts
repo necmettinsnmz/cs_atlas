@@ -8,6 +8,7 @@ import { OS_NODES } from './pillars/os';
 import { NETWORKING_NODES } from './pillars/networking';
 import { DATABASES_NODES } from './pillars/databases';
 import { AI_SECURITY_NODES } from './pillars/aiSecurity';
+import { INDUSTRY_NODES } from './pillars/industry';
 import { THEORY_AND_PROG_DEPTH3 } from './pillars/depth3/theoryAndProg';
 import { DSA_AND_ARCH_DEPTH3 } from './pillars/depth3/dsaAndArch';
 import { OS_AND_NET_DEPTH3 } from './pillars/depth3/osAndNet';
@@ -31,6 +32,7 @@ export const ALL_NODES: ConceptNode[] = [
   ...NETWORKING_NODES,
   ...DATABASES_NODES,
   ...AI_SECURITY_NODES,
+  ...INDUSTRY_NODES,
   ...THEORY_AND_PROG_DEPTH3,
   ...DSA_AND_ARCH_DEPTH3,
   ...OS_AND_NET_DEPTH3,

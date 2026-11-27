@@ -412,6 +412,22 @@ export const AI_SECURITY_NODES: ConceptNode[] = [
           tr: 'Büyük bağlam penceresi ve araç çağrısı (Tool Calling) ile kod depolarını analiz edip düzenler.',
           en: 'Combines long-context attention and tool calling to reason over codebases and media.',
         },
+        alternatives: [
+          {
+            name: 'Claude (Anthropic) / GPT (OpenAI)',
+            note: {
+              tr: 'Kodlama, akıl yürütme ve sohbet görevlerinde kullanılan başlıca diğer öncü büyük dil modeli aileleri.',
+              en: 'Competing frontier LLM families widely used for coding, reasoning, and agentic workflows.',
+            },
+          },
+          {
+            name: 'Llama / Qwen / DeepSeek / Gemma (Açık Ağırlıklı)',
+            note: {
+              tr: 'Ağırlıkları indirilebilen ve veri gizliliği için şirketin kendi GPU sunucularında (Ollama/vLLM) çalıştırılabilen açık modeller.',
+              en: 'Open-weight models you can self-host via vLLM or Ollama for full privacy and local inference.',
+            },
+          },
+        ],
       },
       {
         name: 'RAG (Vector Search + LLM)',

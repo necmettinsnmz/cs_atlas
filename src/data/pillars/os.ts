@@ -50,6 +50,29 @@ export const OS_NODES: ConceptNode[] = [
           tr: 'Dünyadaki bulut sunucularının, Android cihazların ve süper bilgisayarların büyük çoğunluğunu çalıştırır.',
           en: 'Powers the vast majority of cloud servers, containers, Android phones, and supercomputers.',
         },
+        alternatives: [
+          {
+            name: 'Windows (NT Kernel)',
+            note: {
+              tr: 'Masaüstü bilgisayarlarda, kurumsal iş istasyonlarında ve PC oyunlarında baskın olan Microsoft işletim sistemi.',
+              en: 'Microsoft’s dominant OS for desktops, enterprise PCs, and gaming via DirectX.',
+            },
+          },
+          {
+            name: 'macOS (XNU / Darwin)',
+            note: {
+              tr: 'Apple donanımları için geliştirilmiş UNIX tabanlı masaüstü işletim sistemi; geliştirici bilgisayarlarında çok yaygındır.',
+              en: 'Apple’s UNIX-based desktop OS prized by developers for hardware-software integration.',
+            },
+          },
+          {
+            name: 'FreeBSD',
+            note: {
+              tr: 'Güçlü ağ yığını ve ZFS dosya sistemiyle bilinen açık kaynak UNIX türevi (PlayStation ve Netflix CDN çekirdeğinde kullanılır).',
+              en: 'Rock-solid UNIX OS famed for networking and ZFS (powers PlayStation OS and Netflix edge servers).',
+            },
+          },
+        ],
       },
       {
         name: 'Docker / Kubernetes',
@@ -58,6 +81,15 @@ export const OS_NODES: ConceptNode[] = [
           tr: 'Linux cgroups ve namespaces özelliklerini kullanarak izole uygulama kutuları çalıştırır.',
           en: 'Uses Linux namespaces and cgroups to isolate applications without full VM overhead.',
         },
+        alternatives: [
+          {
+            name: 'Podman',
+            note: {
+              tr: 'Docker’ın birebir ikamesi: aynı komutları kullanır ama arka planda root yetkili servis (daemon) olmadan daha güvenli çalışır.',
+              en: 'Drop-in daemonless, rootless alternative to Docker supporting the exact same container images & commands.',
+            },
+          },
+        ],
       },
     ],
     prerequisites: ['root'],
@@ -609,6 +641,29 @@ export const OS_NODES: ConceptNode[] = [
           tr: 'Uygulamaları tek bir imajda paketler ve yüzlerce sunucuya otomatik dağıtıp ölçekler.',
           en: 'Packages immutable app images and orchestrates scaling/failover across server clusters.',
         },
+        alternatives: [
+          {
+            name: 'Podman',
+            note: {
+              tr: 'Docker ile aynı imajları çalıştıran, root yetkisi ve arka plan servisi istemeyen açık kaynak konteyner motoru.',
+              en: 'Daemonless, rootless OCI container engine compatible with Dockerfiles and Compose.',
+            },
+          },
+          {
+            name: 'containerd / CRI-O',
+            note: {
+              tr: 'Kubernetes’in arka planda Docker olmadan konteynerleri doğrudan başlattığı hafif çekirdek çalışma zamanları.',
+              en: 'Lean industry-standard container runtimes used underneath Kubernetes nodes.',
+            },
+          },
+          {
+            name: 'HashiCorp Nomad / Docker Swarm',
+            note: {
+              tr: 'Kubernetes’in karmaşıklığını istemeyen ekipler için daha sade konteyner dağıtım alternatifleri.',
+              en: 'Simpler cluster schedulers for teams avoiding full Kubernetes operational overhead.',
+            },
+          },
+        ],
       },
       {
         name: 'AWS Lambda (Firecracker microVMs)',

@@ -591,6 +591,15 @@ export const NETWORKING_NODES: ConceptNode[] = [
           tr: 'TLS sonlandırma, rate limiting ve sağlıklı backend sunuculara trafik yönlendirme yapar.',
           en: 'Terminates TLS, enforces rate limits, and routes traffic to healthy backend instances.',
         },
+        alternatives: [
+          {
+            name: 'HAProxy / Caddy / Traefik',
+            note: {
+              tr: 'HAProxy ultra hızlı L4/L7 yük dengeleyicidir; Caddy ve Traefik ise otomatik HTTPS sertifikası çıkaran modern proxy alternatifleridir.',
+              en: 'HAProxy is famed for raw TCP/HTTP speed; Caddy and Traefik automate TLS certs out of the box.',
+            },
+          },
+        ],
       },
       {
         name: 'Apache Kafka / RabbitMQ',
@@ -599,6 +608,15 @@ export const NETWORKING_NODES: ConceptNode[] = [
           tr: 'Sipariş, bildirim ve analitik olaylarını milyonlarca mesaj/sn ölçeğinde dayanıklı biçimde taşır.',
           en: 'Buffers and fans out order, telemetry, and notification events across microservices.',
         },
+        alternatives: [
+          {
+            name: 'NATS / AWS SQS / Redis Streams',
+            note: {
+              tr: 'AWS SQS sunucu kurmadan yönetilen kuyruk sunar; NATS hafif mikroservis mesajlaşması, Redis Streams ise mevcut Redis üzerinde hızlı kuyruk içindir.',
+              en: 'AWS SQS gives zero-ops managed queues; NATS delivers lightweight pub/sub; Redis Streams handles fast embedded logs.',
+            },
+          },
+        ],
       },
     ],
     prerequisites: ['http-https', 'stack-queue'],

@@ -17,7 +17,8 @@ export interface PillarMeta {
     | 'Layers'
     | 'Globe'
     | 'Database'
-    | 'ShieldCheck';
+    | 'ShieldCheck'
+    | 'Briefcase';
 }
 
 export const PILLAR_META: Record<PillarId | 'root', PillarMeta> = {
@@ -110,6 +111,16 @@ export const PILLAR_META: Record<PillarId | 'root', PillarMeta> = {
     badgeClass: 'bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/30',
     ringClass: 'ring-fuchsia-500/50',
     iconName: 'ShieldCheck',
+  },
+  industry: {
+    id: 'industry',
+    accentHex: '#14b8a6',
+    softBgClass: 'bg-teal-500/10',
+    borderClass: 'border-teal-500/50',
+    textClass: 'text-teal-600 dark:text-teal-400',
+    badgeClass: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30',
+    ringClass: 'ring-teal-500/50',
+    iconName: 'Briefcase',
   },
 };
 

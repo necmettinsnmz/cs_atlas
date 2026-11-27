@@ -41,6 +41,7 @@ export const UI_TEXT = {
   tradeoffsLabel: { tr: 'Ödünleşimler (Tradeoffs)', en: 'Tradeoffs' },
   pitfallLabel: { tr: 'Bunu Bilmezsen Ne Olur?', en: 'Common Pitfall' },
   examplesLabel: { tr: 'Güncel & Popüler Örnekler', en: 'Real-World Examples' },
+  alternativesLabel: { tr: 'Benzer / İkame Araçlar', en: 'Similar / Alternative Tools' },
   prerequisitesLabel: { tr: 'Önce Bilmen Gerekenler', en: 'Prerequisites' },
   relatedLinksLabel: { tr: 'Diğer Dallarla İlişkisi (X-Ray)', en: 'Cross-Branch Connections (X-Ray)' },
   bridgePortalHint: {
@@ -58,8 +59,8 @@ export const UI_TEXT = {
   expandBranch: { tr: 'Dalı aç', en: 'Expand branch' },
   collapseBranch: { tr: 'Dalı daralt', en: 'Collapse branch' },
   hintBar: {
-    tr: 'Düğümün altındaki rozete tıklayarak dalı açabilir, karta tıklayarak anlatımı açabilirsin.',
-    en: 'Click a node card to read & experiment, or click its bottom pill to expand subtopics.',
+    tr: 'Karta tıkla: anlatımı aç · Alt rozet: dalı aç/kapa · Space+sürükle veya 2 parmakla kaydır',
+    en: 'Click card: read · Bottom pill: expand/collapse · Space+drag or 2-finger pan',
   },
   // Phase 3: Personalization, Lenses & Quick Check
   lensLabel: { tr: 'Lens', en: 'Lens' },

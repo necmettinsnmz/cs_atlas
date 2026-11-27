@@ -3,10 +3,10 @@ import { CHILDREN_MAP, NODE_MAP } from '../../data';
 import { buildAtlasGraph, computeVisibleNodeIds } from '../treeLayout';
 
 describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
-  it('shows only root + 8 pillars in initial collapsed state', () => {
+  it('shows only root + 9 pillars in initial collapsed state', () => {
     const visible = computeVisibleNodeIds(new Set(['root']), CHILDREN_MAP, 'root');
     expect(visible).toContain('root');
-    expect(visible).toHaveLength(9); // 1 root + 8 pillars
+    expect(visible).toHaveLength(10); // 1 root + 9 pillars
   });
 
   it('places children strictly below parents in Top-to-Bottom (TB) layout', () => {
@@ -67,6 +67,9 @@ describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
       'databases',
       'relational-sql',
       'ai-security',
+      'industry',
+      'dev-tooling',
+      'cicd-deployment',
     ]);
     const { nodes, edges } = buildAtlasGraph({
       nodeMap: NODE_MAP,

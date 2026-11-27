@@ -249,4 +249,83 @@ export const GUIDED_TOURS: GuidedTour[] = [
       },
     ],
   },
+  {
+    id: 'feature-to-prod',
+    title: {
+      tr: 'Bir Özelliğin Fikirden Canlıya (Production) Yolculuğu',
+      en: 'From Idea to Production: How Real Teams Ship',
+    },
+    description: {
+      tr: 'Tasarım belgesinden kod incelemesine, Canary yayınından izlemeye ve hata derslerine gerçek sektör akışı.',
+      en: 'Follow one feature through Design Docs, Code Review, CI/CD Canary rollout, Observability, SLOs, and Postmortems.',
+    },
+    steps: [
+      {
+        nodeId: 'design-docs-rfc',
+        title: {
+          tr: '1. Önce 1 Sayfa Tasarım (RFC)',
+          en: '1. Align with a Short RFC',
+        },
+        narrative: {
+          tr: 'Ekip kod yazmaya dalmadan önce problemi, alternatifleri ve geri dönüş risklerini 1 sayfalık tasarım notunda tartışır.',
+          en: 'Before writing heavy code, teammates align on scope, non-goals, and alternatives in a 1-page RFC.',
+        },
+      },
+      {
+        nodeId: 'code-review-pr',
+        title: {
+          tr: '2. Küçük PR & Kod İnceleme',
+          en: '2. Small PR & Peer Review',
+        },
+        narrative: {
+          tr: 'Değişiklikler ~200 satırlık odaklı Pull Request’ler halinde arkadaşların gözünden geçer; bug’lar daha birleşmeden yakalanır.',
+          en: 'Focused ~200-line Pull Requests get reviewed early to catch blind spots and spread context.',
+        },
+      },
+      {
+        nodeId: 'cicd-deployment',
+        title: {
+          tr: '3. CI Testi & %5 Canary Yayın',
+          en: '3. CI Gate & 5% Canary Rollout',
+        },
+        narrative: {
+          tr: 'Otomatik testler geçince kod önce sadece %5 kullanıcıya (Canary) açılır; sorun çıkarsa tek tıkla 1 saniyede geri alınır.',
+          en: 'Automated CI validates tests, then Canary deploys expose v2 to 5% of traffic first with instant rollback ready.',
+        },
+      },
+      {
+        nodeId: 'observability-pillars',
+        title: {
+          tr: '4. Canlı Röntgen (Metrics & Traces)',
+          en: '4. Watch Logs, Metrics & Traces',
+        },
+        narrative: {
+          tr: 'Yayın sırasında `p99` gecikme ve 500 hata sayaçları Grafana/Datadog üzerinden canlı takip edilir.',
+          en: 'Dashboards track live `p99` tail latency, error counters, and distributed traces across services.',
+        },
+      },
+      {
+        nodeId: 'sla-slo-budget',
+        title: {
+          tr: '5. Hata Bütçesi Kontrolü (SLO)',
+          en: '5. Check the SLO Error Budget',
+        },
+        narrative: {
+          tr: 'Aylık %99.9 erişilebilirlik hedefinin hata bütçesi sağlıklıysa yeni özellikler güvenle tam %100’e çıkar.',
+          en: 'While the monthly error budget stays healthy, traffic ramps confidently from 5% to 100%.',
+        },
+      },
+      {
+        nodeId: 'incident-postmortem',
+        title: {
+          tr: '6. Aksaklık Olursa Suçsuz Öğrenme',
+          en: '6. Mitigate & Blameless Postmortem',
+        },
+        narrative: {
+          tr: 'Eğer gizli bir bug kaçtıysa önce Rollback ile sistem kurtarılır, ardından kişileri suçlamadan emniyet kemeri eklenir!',
+          en: 'If a bug slips through, mitigate first via rollback, then run a blameless postmortem to add automated guardrails!',
+        },
+      },
+    ],
+  },
 ];

@@ -58,7 +58,10 @@ export function SearchModal() {
           node.shortSummary.tr,
           node.shortSummary.en,
           ...node.tags,
-          ...node.examples.map((ex) => ex.name),
+          ...node.examples.flatMap((ex) => [
+            ex.name,
+            ...(ex.alternatives ?? []).flatMap((alt) => [alt.name, alt.note.tr, alt.note.en]),
+          ]),
         ].join(' '),
       );
       return haystack.includes(q);

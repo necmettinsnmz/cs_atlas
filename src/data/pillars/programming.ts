@@ -50,6 +50,22 @@ export const PROGRAMMING_NODES: ConceptNode[] = [
           tr: 'JavaScript’e statik tip güvenliği ekleyerek büyük ekiplerde çalışma anı hatalarını derleme anında yakalar.',
           en: 'Adds static type checking over JavaScript to catch bugs at compile time in large teams.',
         },
+        alternatives: [
+          {
+            name: 'Python',
+            note: {
+              tr: 'Okunması en kolay sözdizimine sahip, yapay zekâ, veri bilimi ve hızlı prototiplemenin bir numaralı dili.',
+              en: 'Readable general-purpose language dominating AI/ML, scripting, and fast backend prototypes.',
+            },
+          },
+          {
+            name: 'Java / C#',
+            note: {
+              tr: 'Bankacılık, büyük kurumsal backend’ler ve oyun motorlarında (Unity-C#) yıllardır güvenilen güçlü tipli diller.',
+              en: 'Strongly typed virtual-machine workhorses powering enterprise backends and Unity games (C#).',
+            },
+          },
+        ],
       },
       {
         name: 'Rust',
@@ -58,6 +74,22 @@ export const PROGRAMMING_NODES: ConceptNode[] = [
           tr: 'Garbage Collector olmadan derleme anında bellek güvenliği (Ownership) sağlar.',
           en: 'Guarantees memory safety at compile time via ownership rules without a garbage collector.',
         },
+        alternatives: [
+          {
+            name: 'C / C++',
+            note: {
+              tr: 'İşletim sistemleri, oyun motorları ve gömülü cihazların temelini atan ama bellek güvenliğini programcıya bırakan klasik sistem dilleri.',
+              en: 'Classic systems languages powering OS kernels and game engines with manual memory control.',
+            },
+          },
+          {
+            name: 'Go / Zig',
+            note: {
+              tr: 'Go öğrenmesi çok kolay bulut/API diliyken, Zig C/C++’ın modern ve sade düşük seviyeli alternatifidir.',
+              en: 'Go excels at simple concurrent cloud services; Zig offers a clean modern alternative to C.',
+            },
+          },
+        ],
       },
     ],
     prerequisites: ['root'],
@@ -412,6 +444,22 @@ export const PROGRAMMING_NODES: ConceptNode[] = [
           tr: 'Pull Request, kod inceleme (Code Review) ve CI/CD otomasyonlarını Git dalları etrafında yürütür.',
           en: 'Drives Pull Requests, code reviews, and CI/CD pipelines directly from Git branches.',
         },
+        alternatives: [
+          {
+            name: 'Bitbucket / Gitea / Forgejo',
+            note: {
+              tr: 'Bitbucket Atlassian/Jira kullanan kurumsal ekiplerde; Gitea/Forgejo ise kendi sunucunda hafif Git barındırmak için popülerdir.',
+              en: 'Bitbucket pairs with Atlassian Jira; Gitea/Forgejo offer ultra-lightweight self-hosted Git forges.',
+            },
+          },
+          {
+            name: 'Jujutsu (`jj`) / Mercurial',
+            note: {
+              tr: 'Git ile uyumlu çalışabilen daha ergonomik yeni nesil (`jj`) veya klasik (`hg`) alternatif versiyon kontrol araçları.',
+              en: 'Alternative VCS tools—Jujutsu (`jj`) wraps Git repos with effortless rebasing; Mercurial excels at monorepos.',
+            },
+          },
+        ],
       },
       {
         name: 'Git Bisect',

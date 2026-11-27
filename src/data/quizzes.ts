@@ -526,6 +526,82 @@ export const CONCEPT_QUIZZES: ConceptQuiz[] = [
       en: 'KV-Cache caches past K/V tensors to avoid quadratic recomputation per decode step.',
     },
   },
+
+  // Engineering Craft & Industry (9th Pillar)
+  {
+    nodeId: 'cicd-deployment',
+    question: {
+      tr: 'Riskli yeni bir `v2` sürümünü aynı anda tüm sunuculara basmak yerine önce **%5 Canary** ile açmanın temel avantajı nedir?',
+      en: 'What is the main benefit of a **5% Canary rollout** before pushing `v2` to 100% of users?',
+    },
+    options: [
+      {
+        tr: 'Gizli bir hata varsa etki alanını (Blast Radius) %5 ile sınırlar ve anında geri alma (Rollback) sağlar',
+        en: 'Caps blast radius to 5% if a bug slips through and enables instant rollback',
+      },
+      { tr: 'Sunucuların elektrik tüketimini sıfırlar', en: 'Eliminates all server electricity usage' },
+      { tr: 'Veritabanı indeksine gerek bırakmaz', en: 'Removes the need for database indexes' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      tr: 'Canary yayınında `v1` sıcak beklediği için hata grafiği yükseldiği an trafik saniyeler içinde `v1`’e döndürülür.',
+      en: 'Because `v1` stays running alongside the 5% canary, traffic shifts back to `v1` in seconds on any spike.',
+    },
+  },
+  {
+    nodeId: 'observability-pillars',
+    question: {
+      tr: '99 kullanıcı yanıtı 10 ms alıp 1 kullanıcı 4 saniye bekliyorsa, sistemdeki gerçek acıyı ortalama yerine hangi metrik yakalar?',
+      en: 'If 99 requests finish in 10 ms and 1 request stalls for 4 seconds, which metric exposes the hidden user pain?',
+    },
+    options: [
+      { tr: '`p99` Kuyruk Gecikmesi (Tail Latency)', en: '`p99` Tail Latency' },
+      { tr: 'Ortalama Yanıt Süresi (Mean)', en: 'Mean Average Latency' },
+      { tr: 'Toplam CPU Çekirdek Sayısı', en: 'CPU Core Count' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      tr: 'Ortalama (~50 ms) yanıltıcı derecede güzel görünürken `p99` (4.000 ms) en kötü %1’in yaşadığı donmayı net gösterir.',
+      en: 'Averages (~50 ms) hide outliers, whereas `p99` (4,000 ms) immediately reveals the slowest 1% stall.',
+    },
+  },
+  {
+    nodeId: 'sla-slo-budget',
+    question: {
+      tr: 'Aylık **%99.9** ("Three Nines") erişilebilirlik hedefi bir sisteme ayda yaklaşık ne kadar kesinti (**Error Budget**) hakkı tanır?',
+      en: 'Roughly how much downtime (**Error Budget**) does a **99.9%** monthly availability SLO permit?',
+    },
+    options: [
+      { tr: 'Yaklaşık ~43 dakika / ay', en: 'Roughly ~43 minutes / month' },
+      { tr: 'Tam 0 saniye', en: 'Zero seconds ever' },
+      { tr: 'Haftada 3 gün', en: '3 days per week' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      tr: '30 günde 43.200 dakikanın %0.1’i ≈ 43.2 dakikadır; hiç hata harcamadıysan yeni özellikleri cesurca yayınlayabilirsin!',
+      en: '0.1% of ~43,200 minutes in a month is ~43.2 minutes of safe budget for deploys and blameless learning.',
+    },
+  },
+  {
+    nodeId: 'incident-postmortem',
+    question: {
+      tr: 'Canlı sistem çöktüğünde **Blameless Postmortem** (suçsuz inceleme) kültürünün ilk adımı ve temel amacı nedir?',
+      en: 'During and after a live outage, what is the core principle of Incident Response & Blameless Postmortems?',
+    },
+    options: [
+      {
+        tr: 'Önce Rollback ile sistemi ayağa kaldır, sonra "sistem neden izin verdi?" diyerek otomatik koruma ekle',
+        en: 'Mitigate/rollback first to restore service, then add systemic guardrails without blaming individuals',
+      },
+      { tr: 'Hemen hatayı yapan mühendisi işten çıkar', en: 'Immediately fire whoever ran the last deploy' },
+      { tr: 'Kullanıcılar fark etmeden veritabanını sil', en: 'Drop the database before users notice' },
+    ],
+    correctIndex: 0,
+    explanation: {
+      tr: 'İnsan hata yapar; sağlam mühendislik o hatayı üretim öncesi yakalayacak otomatik emniyet kemerleri inşa eder.',
+      en: 'Humans inevitably make mistakes—resilient systems rely on automated guardrails, never fear.',
+    },
+  },
 ];
 
 export const QUIZ_MAP: Record<string, ConceptQuiz> = Object.fromEntries(

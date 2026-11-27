@@ -50,6 +50,29 @@ export const DATABASES_NODES: ConceptNode[] = [
           tr: 'ACID garantisi, güçlü indeksleme, JSONB ve eklenti ekosistemiyle modern endüstrinin varsayılan veritabanıdır.',
           en: 'Industry workhorse offering rock-solid ACID transactions, rich indexing, and JSONB.',
         },
+        alternatives: [
+          {
+            name: 'MySQL / MariaDB',
+            note: {
+              tr: 'Dünyanın en yaygın web veritabanlarından biri (WordPress, Uber, Shopify geçmişi); MariaDB topluluk tarafından sürdürülen açık ikamesidir.',
+              en: 'Ubiquitous web relational DB powering classic LAMP stacks; MariaDB is its community-led drop-in fork.',
+            },
+          },
+          {
+            name: 'SQLite',
+            note: {
+              tr: 'Ayrı sunucu gerektirmeyen, tek bir dosya olarak uygulama içinde çalışan dünyanın en çok kurulu gömülü veritabanı.',
+              en: 'Serverless single-file embedded database running inside phones, browsers, and edge apps.',
+            },
+          },
+          {
+            name: 'MS SQL Server / Oracle',
+            note: {
+              tr: 'Özellikle bankacılık, ERP ve kurumsal Windows ekosistemlerinde köklü ticari ilişkisel veritabanları.',
+              en: 'Enterprise commercial RDBMS engines deeply rooted in banking, ERP, and .NET stacks.',
+            },
+          },
+        ],
       },
       {
         name: 'Redis',
@@ -58,6 +81,22 @@ export const DATABASES_NODES: ConceptNode[] = [
           tr: 'Veritabanının önündeki sıcak veriyi RAM’den mikrosaniyede sunarak yükü %90 azaltır.',
           en: 'Serves hot data from RAM in sub-milliseconds to shield primary databases from traffic spikes.',
         },
+        alternatives: [
+          {
+            name: 'Valkey (Redis İkamesi)',
+            note: {
+              tr: 'Redis’in lisans değişikliği sonrası Linux Foundation çatısında devam eden tam uyumlu açık kaynak devam projesi.',
+              en: 'Linux Foundation-backed open-source drop-in successor to Redis after licensing shifts.',
+            },
+          },
+          {
+            name: 'Memcached',
+            note: {
+              tr: 'Redis’ten daha basit, çok çekirdekli çalışan saf anahtar-değer RAM önbelleği.',
+              en: 'Simpler multi-threaded in-memory key-value cache without complex data structures.',
+            },
+          },
+        ],
       },
     ],
     prerequisites: ['root'],
@@ -117,6 +156,22 @@ export const DATABASES_NODES: ConceptNode[] = [
           tr: 'SaaS ürünlerinden bankacılığa ve mobil uygulamalara kadar en güvenilir veri omurgasıdır.',
           en: 'Powers everything from mobile local storage (SQLite) to banking backends (PostgreSQL).',
         },
+        alternatives: [
+          {
+            name: 'MySQL / MariaDB',
+            note: {
+              tr: 'Çok hızlı basit okumalar ve yaygın barındırma desteğiyle bilinen ilişkisel SQL motorları.',
+              en: 'Battle-tested relational SQL engines known for fast reads and universal hosting.',
+            },
+          },
+          {
+            name: 'DuckDB',
+            note: {
+              tr: 'Analitik sorgular için SQLite benzeri tek dosyada çalışan sütun tabanlı (OLAP) süper hızlı SQL motoru.',
+              en: 'In-process columnar SQL engine ("SQLite for analytics") blazing fast on Parquet/CSV files.',
+            },
+          },
+        ],
       },
       {
         name: 'Prisma / Drizzle ORM',
@@ -443,6 +498,22 @@ COMMIT;`,
           tr: 'Esnek kataloglar, kullanıcı profilleri ve yüksek trafikli sunucusuz uygulamalarda kullanılır.',
           en: 'Stores dynamic product catalogs and scales serverless key-value workloads.',
         },
+        alternatives: [
+          {
+            name: 'Firebase Firestore / Couchbase',
+            note: {
+              tr: 'Mobil uygulamalarla anlık canlı senkronizasyon (real-time sync) sunan belge veritabanları.',
+              en: 'Document stores specializing in real-time mobile sync and offline-first apps.',
+            },
+          },
+          {
+            name: 'Apache Cassandra / ScyllaDB',
+            note: {
+              tr: 'Çok yüksek yazma hacmi için tek lider olmadan (leaderless) çalışan geniş sütunlu (Wide-Column) NoSQL sistemleri.',
+              en: 'Leaderless wide-column engines built for extreme multi-region write throughput.',
+            },
+          },
+        ],
       },
       {
         name: 'pgvector / Qdrant',
@@ -451,6 +522,15 @@ COMMIT;`,
           tr: 'LLM uygulamalarında metin embedding vektörlerini saklayıp anlamsal benzerlik araması yapar.',
           en: 'Stores AI embeddings for fast semantic similarity search in RAG pipelines.',
         },
+        alternatives: [
+          {
+            name: 'Pinecone / Milvus / Weaviate',
+            note: {
+              tr: 'Milyarlarca AI vektörünü yönetmek için özel olarak tasarlanmış bulut veya açık kaynak vektör veritabanları.',
+              en: 'Dedicated cloud-managed or open-source vector databases scaling to billions of embeddings.',
+            },
+          },
+        ],
       },
     ],
     prerequisites: ['relational-sql'],
@@ -536,6 +616,15 @@ COMMIT;`,
           tr: 'Oturum verileri, API yanıt önbelleği, Rate Limiting sayaçları ve liderlik tabloları (Sorted Sets) için standarttır.',
           en: 'Industry standard for response caching, rate limiters, sessions, and real-time leaderboards.',
         },
+        alternatives: [
+          {
+            name: 'Memcached / Dragonfly',
+            note: {
+              tr: 'Memcached ultra sade çok çekirdekli önbellektir; Dragonfly ise modern donanımda çok çekirdeği verimli kullanan Redis uyumlu motordur.',
+              en: 'Memcached is a minimal multi-threaded cache; Dragonfly is a modern multi-core Redis-compatible store.',
+            },
+          },
+        ],
       },
       {
         name: 'CDN Edge Caching (Cloudflare)',

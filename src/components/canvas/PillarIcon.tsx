@@ -8,6 +8,7 @@ import {
   Globe,
   Database,
   ShieldCheck,
+  Briefcase,
 } from 'lucide-react';
 import type { PillarMeta } from '../../lib/pillars';
 
@@ -36,5 +37,7 @@ export function PillarIcon({ name, className = 'w-4 h-4' }: PillarIconProps) {
       return <Database className={className} />;
     case 'ShieldCheck':
       return <ShieldCheck className={className} />;
+    case 'Briefcase':
+      return <Briefcase className={className} />;
   }
 }

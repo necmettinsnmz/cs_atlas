@@ -13,6 +13,7 @@ import { VirtualMemorySimulator } from './simulators/VirtualMemorySimulator';
 import { GitDagSimulator } from './simulators/GitDagSimulator';
 import { NeuralNetSimulator } from './simulators/NeuralNetSimulator';
 import { PublicKeySimulator } from './simulators/PublicKeySimulator';
+import { CanaryDeploySimulator } from './simulators/CanaryDeploySimulator';
 
 interface VisualRendererProps {
   visual: VisualSpec;
@@ -67,6 +68,8 @@ export function VisualRenderer({ visual, locale, accentHex }: VisualRendererProp
           return <NeuralNetSimulator locale={locale} />;
         case 'public-key':
           return <PublicKeySimulator locale={locale} />;
+        case 'canary-deploy':
+          return <CanaryDeploySimulator locale={locale} />;
       }
   }
 }

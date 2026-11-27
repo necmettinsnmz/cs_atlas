@@ -64,6 +64,7 @@ const ConceptNodeSchema = z.object({
     'networking',
     'databases',
     'ai-security',
+    'industry',
   ]),
   depth: z.number().int().min(0),
   title: BilingualSchema,
@@ -88,6 +89,15 @@ const ConceptNodeSchema = z.object({
         name: z.string().min(1),
         category: z.string().min(1),
         usage: BilingualSchema,
+        alternatives: z
+          .array(
+            z.object({
+              name: z.string().min(1),
+              note: BilingualSchema,
+            }),
+          )
+          .min(1)
+          .optional(),
       }),
     )
     .min(1),
@@ -169,7 +179,7 @@ describe('CS Atlas Data Integrity', () => {
   });
 
   it('has valid guided tours pointing to existing nodes', () => {
-    expect(GUIDED_TOURS.length).toBeGreaterThanOrEqual(3);
+    expect(GUIDED_TOURS.length).toBeGreaterThanOrEqual(4);
     for (const tour of GUIDED_TOURS) {
       expect(tour.steps.length).toBeGreaterThanOrEqual(3);
       for (const step of tour.steps) {
@@ -178,18 +188,18 @@ describe('CS Atlas Data Integrity', () => {
     }
   });
 
-  it('meets Phase 2 & Depth-4 coverage: 125+ nodes, all 8 pillars at depth 3 & 4, and all 12 simulators wired', () => {
-    expect(ALL_NODES.length).toBeGreaterThanOrEqual(125);
+  it('meets v0.5.0 coverage: 145+ nodes, all 9 pillars at depth 3 & 4, 13 simulators wired, and 20+ alternatives', () => {
+    expect(ALL_NODES.length).toBeGreaterThanOrEqual(145);
 
     const pillarsWithDepth3 = new Set(
       ALL_NODES.filter((n) => n.depth === 3).map((n) => n.pillarId),
     );
-    expect(pillarsWithDepth3.size).toBe(8);
+    expect(pillarsWithDepth3.size).toBe(9);
 
     const pillarsWithDepth4 = new Set(
       ALL_NODES.filter((n) => n.depth === 4).map((n) => n.pillarId),
     );
-    expect(pillarsWithDepth4.size).toBe(8);
+    expect(pillarsWithDepth4.size).toBe(9);
 
     const usedSimulators = new Set(
       ALL_NODES.flatMap((n) =>
@@ -199,10 +209,15 @@ describe('CS Atlas Data Integrity', () => {
     for (const simId of SIMULATOR_IDS) {
       expect(usedSimulators.has(simId), `Unused simulator "${simId}"`).toBe(true);
     }
+
+    const examplesWithAlternatives = ALL_NODES.flatMap((n) => n.examples).filter(
+      (ex) => (ex.alternatives?.length ?? 0) > 0,
+    );
+    expect(examplesWithAlternatives.length).toBeGreaterThanOrEqual(20);
   });
 
   it('validates all curriculum/role lenses and quick-check quizzes', () => {
-    expect(ATLAS_LENSES.length).toBeGreaterThanOrEqual(8);
+    expect(ATLAS_LENSES.length).toBeGreaterThanOrEqual(9);
     for (const lens of ATLAS_LENSES) {
       expect(lens.title.tr.trim().length).toBeGreaterThan(0);
       expect(lens.title.en.trim().length).toBeGreaterThan(0);
@@ -219,7 +234,7 @@ describe('CS Atlas Data Integrity', () => {
       explanation: BilingualSchema,
     });
 
-    expect(CONCEPT_QUIZZES.length).toBeGreaterThanOrEqual(24);
+    expect(CONCEPT_QUIZZES.length).toBeGreaterThanOrEqual(34);
     const quizPillars = new Set<string>();
     for (const quiz of CONCEPT_QUIZZES) {
       const parsed = QuizSchema.safeParse(quiz);
@@ -229,6 +244,6 @@ describe('CS Atlas Data Integrity', () => {
       expect(node, `Missing node "${quiz.nodeId}" for quiz`).toBeDefined();
       quizPillars.add(node.pillarId);
     }
-    expect(quizPillars.size).toBe(8);
+    expect(quizPillars.size).toBe(9);
   });
 });

@@ -12,7 +12,8 @@ export type PillarId =
   | 'os'
   | 'networking'
   | 'databases'
-  | 'ai-security';
+  | 'ai-security'
+  | 'industry';
 
 export const SIMULATOR_IDS = [
   'big-o',
@@ -27,6 +28,7 @@ export const SIMULATOR_IDS = [
   'git-dag',
   'neural-net',
   'public-key',
+  'canary-deploy',
 ] as const;
 
 export type SimulatorId = (typeof SIMULATOR_IDS)[number];
@@ -36,10 +38,16 @@ export interface BilingualText {
   en: string;
 }
 
+export interface ToolAlternative {
+  name: string;
+  note: BilingualText;
+}
+
 export interface RealWorldExample {
   name: string;
   category: string;
   usage: BilingualText;
+  alternatives?: ToolAlternative[];
 }
 
 export interface FlowNodeSpec {
@@ -146,7 +154,8 @@ export type LensId =
   | 'year-3'
   | 'year-4'
   | 'role-backend'
-  | 'role-ai';
+  | 'role-ai'
+  | 'role-industry';
 
 export interface AtlasLens {
   id: LensId;

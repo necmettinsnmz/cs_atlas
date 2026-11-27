@@ -29,8 +29,8 @@ export const ROOT_NODE: ConceptNode = {
   },
   engineering: {
     explanation: {
-      tr: 'Modern sistem mühendisliği bu 8 sütunun katmanlı soyutlamaları (abstraction layers) üzerine kuruludur. Bir katmanda aldığın tasarım kararı (ör. veri yapısı seçimi veya tutarlılık modeli) diğer katmanların maliyetini doğrudan belirler.',
-      en: 'Modern systems engineering rests on layered abstractions across these 8 pillars. A design choice in one layer (such as a data structure or consistency model) directly dictates performance and cost in the others.',
+      tr: 'Modern sistem mühendisliği bu 9 sütunun katmanlı soyutlamaları (abstraction layers) üzerine kuruludur. Bir katmanda aldığın tasarım kararı (ör. veri yapısı seçimi veya tutarlılık modeli) diğer katmanların maliyetini doğrudan belirler.',
+      en: 'Modern systems engineering rests on layered abstractions across these 9 pillars. A design choice in one layer (such as a data structure or consistency model) directly dictates performance and cost in the others.',
     },
     tradeoffs: {
       tr: 'Soyutlama geliştirme hızını artırır ama her ekstra katman bellek, gecikme (latency) veya hata ayıklama zorluğu ekler.',
