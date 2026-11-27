@@ -1,0 +1,172 @@
+import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
+import { ALL_NODES, GUIDED_TOURS, NODE_MAP } from '../index';
+import { SIMULATOR_IDS } from '../../types/atlas';
+
+const BilingualSchema = z.object({
+  tr: z.string().trim().min(1),
+  en: z.string().trim().min(1),
+});
+
+const VisualSpecSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('simulator'),
+    simulatorId: z.enum(SIMULATOR_IDS),
+  }),
+  z.object({
+    type: z.literal('flow'),
+    nodes: z.array(z.object({ id: z.string().min(1), label: BilingualSchema })).min(2),
+    edges: z.array(
+      z.object({
+        id: z.string().min(1),
+        from: z.string().min(1),
+        to: z.string().min(1),
+        label: BilingualSchema.optional(),
+      }),
+    ),
+    steps: z
+      .array(
+        z.object({
+          label: BilingualSchema,
+          description: BilingualSchema,
+          activeNodeIds: z.array(z.string().min(1)).min(1),
+          activeEdgeIds: z.array(z.string()).optional(),
+        }),
+      )
+      .min(2),
+  }),
+  z.object({
+    type: z.literal('compare'),
+    leftTitle: BilingualSchema,
+    rightTitle: BilingualSchema,
+    rows: z
+      .array(
+        z.object({
+          aspect: BilingualSchema,
+          left: BilingualSchema,
+          right: BilingualSchema,
+        }),
+      )
+      .min(2),
+  }),
+]);
+
+const ConceptNodeSchema = z.object({
+  id: z.string().min(1),
+  parentId: z.string().min(1).nullable(),
+  pillarId: z.enum([
+    'root',
+    'theory',
+    'programming',
+    'dsa',
+    'architecture',
+    'os',
+    'networking',
+    'databases',
+    'ai-security',
+  ]),
+  depth: z.number().int().min(0),
+  title: BilingualSchema,
+  shortSummary: BilingualSchema,
+  tags: z.array(z.string().min(1)).min(1),
+  intuition: z.object({
+    explanation: BilingualSchema,
+    analogy: z.object({
+      title: BilingualSchema,
+      story: BilingualSchema,
+    }),
+  }),
+  engineering: z.object({
+    explanation: BilingualSchema,
+    complexityOrMetrics: BilingualSchema.optional(),
+    tradeoffs: BilingualSchema,
+    pitfall: BilingualSchema,
+  }),
+  examples: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        category: z.string().min(1),
+        usage: BilingualSchema,
+      }),
+    )
+    .min(1),
+  prerequisites: z.array(z.string()),
+  crossLinks: z.array(
+    z.object({
+      targetId: z.string().min(1),
+      relation: BilingualSchema,
+    }),
+  ),
+  visual: VisualSpecSchema.optional(),
+});
+
+describe('CS Atlas Data Integrity', () => {
+  it('contains unique IDs and a single root node', () => {
+    const ids = ALL_NODES.map((n) => n.id);
+    expect(new Set(ids).size).toBe(ids.length);
+
+    const roots = ALL_NODES.filter((n) => n.parentId === null);
+    expect(roots).toHaveLength(1);
+    expect(roots[0].id).toBe('root');
+  });
+
+  it('validates every concept node against the bilingual Zod schema', () => {
+    for (const node of ALL_NODES) {
+      const parsed = ConceptNodeSchema.safeParse(node);
+      if (!parsed.success) {
+        throw new Error(`Invalid node "${node.id}": ${parsed.error.message}`);
+      }
+      if (node.depth >= 2) {
+        expect(node.visual, `Concept "${node.id}" should define a visual`).toBeDefined();
+      }
+    }
+  });
+
+  it('has valid parentId chains with accurate depth and no cycles', () => {
+    for (const node of ALL_NODES) {
+      if (node.parentId === null) {
+        expect(node.depth).toBe(0);
+        continue;
+      }
+      const parent = NODE_MAP[node.parentId];
+      expect(parent, `Missing parent "${node.parentId}" for "${node.id}"`).toBeDefined();
+      expect(node.depth).toBe(parent.depth + 1);
+
+      // Cycle detection
+      const seen = new Set<string>([node.id]);
+      let curr = parent;
+      while (curr) {
+        expect(seen.has(curr.id)).toBe(false);
+        seen.add(curr.id);
+        curr = curr.parentId ? NODE_MAP[curr.parentId] : (undefined as never);
+      }
+    }
+  });
+
+  it('has valid prerequisites and crossLinks without self-references', () => {
+    for (const node of ALL_NODES) {
+      for (const preId of node.prerequisites) {
+        expect(preId).not.toBe(node.id);
+        expect(NODE_MAP[preId], `Broken prerequisite "${preId}" in "${node.id}"`).toBeDefined();
+      }
+      for (const link of node.crossLinks) {
+        expect(link.targetId).not.toBe(node.id);
+        expect(
+          NODE_MAP[link.targetId],
+          `Broken crossLink "${link.targetId}" in "${node.id}"`,
+        ).toBeDefined();
+      }
+    }
+  });
+
+  it('has valid guided tours pointing to existing nodes', () => {
+    expect(GUIDED_TOURS.length).toBeGreaterThanOrEqual(1);
+    for (const tour of GUIDED_TOURS) {
+      expect(tour.steps.length).toBeGreaterThanOrEqual(3);
+      for (const step of tour.steps) {
+        expect(NODE_MAP[step.nodeId], `Broken tour node "${step.nodeId}"`).toBeDefined();
+      }
+    }
+  });
+});

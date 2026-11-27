@@ -1,0 +1,125 @@
+export type Locale = 'tr' | 'en';
+
+export type ReadingMode = 'intuition' | 'engineering';
+
+export type Theme = 'dark' | 'light';
+
+export type PillarId =
+  | 'theory'
+  | 'programming'
+  | 'dsa'
+  | 'architecture'
+  | 'os'
+  | 'networking'
+  | 'databases'
+  | 'ai-security';
+
+export const SIMULATOR_IDS = [
+  'big-o',
+  'binary-search',
+  'stack-queue',
+  'hash-table',
+  'cpu-cycle',
+  'tcp-handshake',
+] as const;
+
+export type SimulatorId = (typeof SIMULATOR_IDS)[number];
+
+export interface BilingualText {
+  tr: string;
+  en: string;
+}
+
+export interface RealWorldExample {
+  name: string;
+  category: string;
+  usage: BilingualText;
+}
+
+export interface FlowNodeSpec {
+  id: string;
+  label: BilingualText;
+}
+
+export interface FlowEdgeSpec {
+  id: string;
+  from: string;
+  to: string;
+  label?: BilingualText;
+}
+
+export interface FlowStep {
+  label: BilingualText;
+  description: BilingualText;
+  activeNodeIds: string[];
+  activeEdgeIds?: string[];
+}
+
+export interface CompareRow {
+  aspect: BilingualText;
+  left: BilingualText;
+  right: BilingualText;
+}
+
+export type VisualSpec =
+  | {
+      type: 'simulator';
+      simulatorId: SimulatorId;
+    }
+  | {
+      type: 'flow';
+      nodes: FlowNodeSpec[];
+      edges: FlowEdgeSpec[];
+      steps: FlowStep[];
+    }
+  | {
+      type: 'compare';
+      leftTitle: BilingualText;
+      rightTitle: BilingualText;
+      rows: CompareRow[];
+    };
+
+export interface CrossLink {
+  targetId: string;
+  relation: BilingualText;
+}
+
+export interface ConceptNode {
+  id: string;
+  parentId: string | null;
+  pillarId: PillarId | 'root';
+  depth: number;
+  title: BilingualText;
+  shortSummary: BilingualText;
+  tags: string[];
+  intuition: {
+    explanation: BilingualText;
+    analogy: {
+      title: BilingualText;
+      story: BilingualText;
+    };
+  };
+  engineering: {
+    explanation: BilingualText;
+    complexityOrMetrics?: BilingualText;
+    tradeoffs: BilingualText;
+    pitfall: BilingualText;
+  };
+  examples: RealWorldExample[];
+  prerequisites: string[];
+  crossLinks: CrossLink[];
+  visual?: VisualSpec;
+}
+
+export interface TourStep {
+  nodeId: string;
+  title: BilingualText;
+  narrative: BilingualText;
+}
+
+export interface GuidedTour {
+  id: string;
+  title: BilingualText;
+  description: BilingualText;
+  steps: TourStep[];
+}
