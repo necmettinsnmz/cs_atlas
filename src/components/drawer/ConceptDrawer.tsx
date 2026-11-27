@@ -15,6 +15,8 @@ import {
   Bookmark,
   Circle,
   StickyNote,
+  Check,
+  Terminal,
 } from 'lucide-react';
 import { NODE_MAP, QUIZ_MAP, getAncestors } from '../../data';
 import { getPillarMeta } from '../../lib/pillars';
@@ -341,6 +343,48 @@ export function ConceptDrawer() {
                     </div>
                   ))}
                 </div>
+              </section>
+            )}
+
+            {/* Key Takeaways */}
+            {concept.keyTakeaways && concept.keyTakeaways.length > 0 && (
+              <section className="rounded-xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-3.5 space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                  {t(UI_TEXT.keyTakeawaysLabel, locale)}
+                </div>
+                <ul className="space-y-1.5">
+                  {concept.keyTakeaways.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"
+                    >
+                      <Check className="w-3.5 h-3.5 text-sky-500 shrink-0 mt-0.5" />
+                      <span>
+                        <RichText text={t(item, locale)} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Practical Code Snippet */}
+            {concept.codeSnippet && (
+              <section className="rounded-xl border border-slate-200 dark:border-slate-700/80 overflow-hidden bg-slate-950 text-slate-100">
+                <div className="flex items-center justify-between px-3 py-2 bg-slate-900 border-b border-slate-800 text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-slate-200">
+                    <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>
+                      {t(UI_TEXT.codeSnippetLabel, locale)}: {t(concept.codeSnippet.title, locale)}
+                    </span>
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-[10px] text-sky-300 uppercase">
+                    {concept.codeSnippet.language}
+                  </span>
+                </div>
+                <pre className="p-3 text-[11px] font-mono leading-relaxed overflow-x-auto text-emerald-300">
+                  <code>{concept.codeSnippet.code}</code>
+                </pre>
               </section>
             )}
 

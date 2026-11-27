@@ -9,8 +9,8 @@ CS Atlas; global Computer Science (ACM/IEEE CS2023) ve Türkiye Bilgisayar Mühe
 
 ## Temel Özellikler (Key Features)
 
-- **Yukarıdan Aşağıya 3 Seviyeli Ağaç + X-Ray Çapraz Bağlantılar:** Kök (`Bilgisayar Bilimi`) düğümünden 8 ana dala, oradan temel konulara ve yaprak kavramlara kademeli olarak açılan temiz ağaç yerleşimi (`@dagrejs/dagre`). Seçili kavramın diğer dallardaki ilişkileri animasyonlu çapraz çizgilerle, kapalı dallardaki hedefler ise altta beliren **Bridge Portal** kartlarıyla gösterilir.
-- **102 Düğümlü Çift Dilli İçerik (TR & EN):** 1 kök + 8 ana dal + 42 temel konu + 51 derinleştirilmiş alt kavram (*Kuram, Programlama, Veri Yapıları & Algoritmalar, Bilgisayar Mimarisi, İşletim Sistemleri, Ağlar & Dağıtık Sistemler, Veritabanları, Yapay Zeka & Güvenlik*).
+- **Yukarıdan Aşağıya 4 Seviyeli Ağaç + Akıllı Kamera + X-Ray Çapraz Bağlantılar:** Kök (`Bilgisayar Bilimi`) düğümünden 8 ana dala, oradan derinleştirilmiş 4. seviye kavramlara kademeli açılan temiz ağaç yerleşimi (`@dagrejs/dagre`). Alt dallar açıldığında açılan dalı, geri kapatıldığında ise bir üstteki dalı otomatik ortalar; dizüstü trackpad'de iki parmak kaydırma haritayı gezdirir, iki parmakla yakınlaştırma (pinch-to-zoom) yüksek hassasiyetle imleç etrafında yakınlaştırır.
+- **127 Düğümlü Çift Dilli İçerik (TR & EN):** 1 kök + 8 ana dal + 42 temel konu + 51 seviye-3 + 25 seviye-4 derinleştirilmiş kavram; pratik kod/komut örnekleri (`codeSnippet`) ve **Akılda Kalacak Önemli Noktalar** (`keyTakeaways`) özetleriyle zenginleştirilmiştir.
 - **Çift Katmanlı Anlatım (Sezgi ↔ Mühendis Modu):**
   - *Sezgi Modu:* Hiç bilmeyen birine anlatır gibi sade dil ve günlük hayat analojileri.
   - *Mühendis Modu:* Karmaşıklık/ölçütler, ödünleşimler (*tradeoffs*), güncel araç örnekleri (*PostgreSQL, Redis, Linux, Docker, Git, Kafka, PyTorch, vLLM...*) ve *"Bunu bilmezsen ne olur?"* tuzak uyarıları.
@@ -88,6 +88,7 @@ Yeni bir kavram eklemek için ilgili dalın `src/data/pillars/` dosyasına `Conc
 - [x] **Faz 1 (v0.1.0):** İskelet, 8 ana dal, 42 çekirdek kavram, 6 simülatör, X-Ray köprüleri, URL Yolculuğu turu, TR/EN & Koyu/Açık tema.
 - [x] **Faz 2 (v0.2.0):** Tüm 8 dalın 3. seviye alt kavramlara genişletilmesi (102 toplam düğüm), 6 yeni interaktif simülatör (*B+Tree, Deadlock, Sanal Bellek, Git DAG, Neural Net, Public Key*), 2 yeni X-Ray Turu ve çoklu tur menüsü.
 - [x] **Faz 3 (v0.3.0):** Yıldızlama, 3 durumlu öğrenme takibi, kişisel notlar (`localStorage` + Zod JSON Export/Import), 8 dalı kapsayan 30 Quick Check sezgi sorusu ve müfredat/kariyer filtre lensleri.
+- [x] **Faz 4 / Derinleşme & Trackpad UX (v0.4.0):** 4. seviye uzmanlık kavramları (127 toplam düğüm), `keyTakeaways` & `codeSnippet` blokları, trackpad pan/pinch hassasiyet ayarı ve daraltmada üst dala otomatik odaklama.
 
 ---
 

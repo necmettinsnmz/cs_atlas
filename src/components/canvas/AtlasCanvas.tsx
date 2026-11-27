@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
   BackgroundVariant,
   Controls,
   MiniMap,
+  PanOnScrollMode,
   useReactFlow,
   type NodeTypes,
   type EdgeTypes,
@@ -40,7 +41,8 @@ export function AtlasCanvas() {
   const cameraRequest = useAtlasStore((s) => s.cameraRequest);
   const selectNode = useAtlasStore((s) => s.selectNode);
 
-  const { setCenter, fitView } = useReactFlow();
+  const { setCenter, fitView, getViewport, setViewport } = useReactFlow();
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const { nodes, edges } = useMemo(
     () =>
@@ -68,12 +70,70 @@ export function AtlasCanvas() {
     ],
   );
 
-  // Smooth camera transitions when focusing, expanding, or stepping through a tour
+  // High-sensitivity trackpad pinch-to-zoom (ctrlKey wheel) while two-finger scroll pans smoothly
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const onWheelCapture = (e: WheelEvent) => {
+      // Only intercept pinch-zoom (ctrlKey=true on Windows/macOS trackpads & Ctrl+wheel)
+      if (!e.ctrlKey) return;
+      const targetEl = e.target as HTMLElement | null;
+      if (targetEl?.closest('.nowheel')) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const { x, y, zoom } = getViewport();
+      const rawDelta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      const clampedDelta = Math.max(-50, Math.min(50, rawDelta));
+      // Responsive zoom sensitivity (~6x snappier than default Windows d3-zoom pinch)
+      const zoomFactor = Math.pow(2, -clampedDelta * 0.022);
+      const nextZoom = Math.min(1.8, Math.max(0.12, zoom * zoomFactor));
+
+      const rect = el.getBoundingClientRect();
+      const cursorX = e.clientX - rect.left;
+      const cursorY = e.clientY - rect.top;
+
+      const scaleRatio = nextZoom / zoom;
+      const nextX = cursorX - (cursorX - x) * scaleRatio;
+      const nextY = cursorY - (cursorY - y) * scaleRatio;
+
+      setViewport({ x: nextX, y: nextY, zoom: nextZoom }, { duration: 0 });
+    };
+
+    el.addEventListener('wheel', onWheelCapture, { capture: true, passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheelCapture, { capture: true });
+    };
+  }, [getViewport, setViewport]);
+
+  // Smooth camera transitions when focusing, expanding, collapsing (re-centers parent branch), or stepping through a tour
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (cameraRequest.targetId === 'fit') {
+      if (cameraRequest.targetId === 'fit' || cameraRequest.mode === 'fit') {
         fitView({ padding: 0.16, duration: 420 });
         return;
+      }
+
+      if (cameraRequest.mode === 'subtree') {
+        const visibleSet = new Set(nodes.map((n) => n.id));
+        const groupIds = [cameraRequest.targetId];
+        for (const childId of CHILDREN_MAP[cameraRequest.targetId] ?? []) {
+          if (visibleSet.has(childId)) {
+            groupIds.push(childId);
+          }
+        }
+        const fitTargets = groupIds.filter((gid) => visibleSet.has(gid)).map((id) => ({ id }));
+        if (fitTargets.length > 0) {
+          fitView({
+            nodes: fitTargets,
+            padding: 0.26,
+            maxZoom: 1.05,
+            duration: 420,
+          });
+          return;
+        }
       }
 
       const target = nodes.find((n) => n.id === cameraRequest.targetId);
@@ -93,7 +153,7 @@ export function AtlasCanvas() {
   }, [cameraRequest.seq]);
 
   return (
-    <div className="relative w-full h-screen bg-slate-50 dark:bg-[#0b1120]">
+    <div ref={containerRef} className="relative w-full h-screen bg-slate-50 dark:bg-[#0b1120]">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -102,7 +162,12 @@ export function AtlasCanvas() {
         fitView
         fitViewOptions={{ padding: 0.16 }}
         minZoom={0.12}
-        maxZoom={1.7}
+        maxZoom={1.8}
+        panOnScroll
+        panOnScrollMode={PanOnScrollMode.Free}
+        panOnScrollSpeed={0.9}
+        zoomOnScroll={false}
+        zoomOnPinch
         proOptions={{ hideAttribution: true }}
         onPaneClick={() => {
           if (!activeTour) {

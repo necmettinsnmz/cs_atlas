@@ -142,6 +142,20 @@ export const DSA_NODES: ConceptNode[] = [
       type: 'simulator',
       simulatorId: 'big-o',
     },
+    keyTakeaways: [
+      { tr: 'Big-O gerçek milisaniyeyi değil, `n` büyüdükçe büyüme hızını ölçer.', en: 'Big-O measures scaling growth rate as `n` grows, not raw milliseconds.' },
+      { tr: 'Döngü içinde dizi araması (`includes`) gizli `O(n²)` tuzağıdır; `Set` kullan.', en: 'Linear search inside a loop creates hidden `O(n²)`—swap for a `Set`.' },
+      { tr: 'Sabit çarpanlar elenir ama pratikte CPU cache yerelliği yine de belirleyicidir.', en: 'Constants drop asymptotically, yet CPU cache locality matters hugely in practice.' },
+    ],
+    codeSnippet: {
+      language: 'ts',
+      title: { tr: 'O(n²) yerine O(n) Tekrar Kontrolü', en: 'O(n) Duplicate Check vs O(n²)' },
+      code: `const seen = new Set<string>();
+for (const id of userIds) {
+  if (seen.has(id)) return true; // O(1) per lookup -> O(n) total!
+  seen.add(id);
+}`,
+    },
   },
   {
     id: 'arrays-linked-lists',
@@ -392,6 +406,19 @@ export const DSA_NODES: ConceptNode[] = [
     visual: {
       type: 'simulator',
       simulatorId: 'hash-table',
+    },
+    keyTakeaways: [
+      { tr: 'Ortalama O(1) arama/ekleme verir; sıralama veya aralık sorgusu yapmaz.', en: 'O(1) average lookup/insert, but no sorted iteration or range scans.' },
+      { tr: 'Çakışmalar Chaining veya Open Addressing (SwissTable) ile çözülür.', en: 'Collisions resolve via Chaining or Open Addressing (SwissTable).' },
+      { tr: 'Load Factor > ~0.75 olduğunda tablo büyütülüp yeniden hash’lenir.', en: 'Rehashes to 2x capacity once Load Factor passes ~0.75.' },
+    ],
+    codeSnippet: {
+      language: 'ts',
+      title: { tr: 'O(1) Frekans Haritası', en: 'O(1) Frequency Map' },
+      code: `const freq = new Map<string, number>();
+for (const word of tokens) {
+  freq.set(word, (freq.get(word) ?? 0) + 1);
+}`,
     },
   },
   {

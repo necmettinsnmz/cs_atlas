@@ -99,6 +99,14 @@ const ConceptNodeSchema = z.object({
     }),
   ),
   visual: VisualSpecSchema.optional(),
+  keyTakeaways: z.array(BilingualSchema).min(1).optional(),
+  codeSnippet: z
+    .object({
+      language: z.string().min(1),
+      title: BilingualSchema,
+      code: z.string().min(1),
+    })
+    .optional(),
 });
 
 describe('CS Atlas Data Integrity', () => {
@@ -170,13 +178,18 @@ describe('CS Atlas Data Integrity', () => {
     }
   });
 
-  it('meets Phase 2 coverage: 100+ nodes, all 8 pillars at depth 3, and all 12 simulators wired', () => {
-    expect(ALL_NODES.length).toBeGreaterThanOrEqual(100);
+  it('meets Phase 2 & Depth-4 coverage: 125+ nodes, all 8 pillars at depth 3 & 4, and all 12 simulators wired', () => {
+    expect(ALL_NODES.length).toBeGreaterThanOrEqual(125);
 
     const pillarsWithDepth3 = new Set(
       ALL_NODES.filter((n) => n.depth === 3).map((n) => n.pillarId),
     );
     expect(pillarsWithDepth3.size).toBe(8);
+
+    const pillarsWithDepth4 = new Set(
+      ALL_NODES.filter((n) => n.depth === 4).map((n) => n.pillarId),
+    );
+    expect(pillarsWithDepth4.size).toBe(8);
 
     const usedSimulators = new Set(
       ALL_NODES.flatMap((n) =>

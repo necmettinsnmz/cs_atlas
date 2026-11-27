@@ -115,6 +115,12 @@ export interface ConceptNode {
   prerequisites: string[];
   crossLinks: CrossLink[];
   visual?: VisualSpec;
+  keyTakeaways?: BilingualText[];
+  codeSnippet?: {
+    language: string;
+    title: BilingualText;
+    code: string;
+  };
 }
 
 export interface TourStep {

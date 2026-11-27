@@ -12,6 +12,10 @@ import { THEORY_AND_PROG_DEPTH3 } from './pillars/depth3/theoryAndProg';
 import { DSA_AND_ARCH_DEPTH3 } from './pillars/depth3/dsaAndArch';
 import { OS_AND_NET_DEPTH3 } from './pillars/depth3/osAndNet';
 import { DB_AND_AI_DEPTH3 } from './pillars/depth3/dbAndAi';
+import { THEORY_AND_PROG_DEPTH4 } from './pillars/depth4/theoryAndProg4';
+import { DSA_AND_ARCH_DEPTH4 } from './pillars/depth4/dsaAndArch4';
+import { OS_AND_NET_DEPTH4 } from './pillars/depth4/osAndNet4';
+import { DB_AND_AI_DEPTH4 } from './pillars/depth4/dbAndAi4';
 
 export { GUIDED_TOURS } from './tours';
 export { ATLAS_LENSES, LENS_MAP, getLensMatchedIds } from './lenses';
@@ -31,6 +35,10 @@ export const ALL_NODES: ConceptNode[] = [
   ...DSA_AND_ARCH_DEPTH3,
   ...OS_AND_NET_DEPTH3,
   ...DB_AND_AI_DEPTH3,
+  ...THEORY_AND_PROG_DEPTH4,
+  ...DSA_AND_ARCH_DEPTH4,
+  ...OS_AND_NET_DEPTH4,
+  ...DB_AND_AI_DEPTH4,
 ];
 
 export const NODE_MAP: Record<string, ConceptNode> = Object.fromEntries(

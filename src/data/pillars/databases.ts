@@ -264,6 +264,17 @@ export const DATABASES_NODES: ConceptNode[] = [
         },
       ],
     },
+    keyTakeaways: [
+      { tr: 'İndeks `SELECT`’i 100x hızlandırır ama her `INSERT/UPDATE`’i biraz yavaşlatır.', en: 'Indexes speed up `SELECT` 100x while adding write overhead.' },
+      { tr: '`WHERE LOWER(col)` gibi fonksiyonlar normal B+Tree indeksini devre dışı bırakır.', en: 'Wrapping columns in functions (`LOWER(col)`) bypasses standard B+Tree indexes.' },
+      { tr: 'Her yavaş sorguda ilk iş `EXPLAIN ANALYZE` çıktısına bak.', en: 'Always run `EXPLAIN ANALYZE` on slow queries before guessing.' },
+    ],
+    codeSnippet: {
+      language: 'sql',
+      title: { tr: 'Sorgu Planını Ölçme (PostgreSQL)', en: 'Checking Index Usage (PostgreSQL)' },
+      code: `EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, email FROM users WHERE email = 'ada@cs.dev';`,
+    },
   },
   {
     id: 'acid-transactions',
@@ -368,6 +379,19 @@ export const DATABASES_NODES: ConceptNode[] = [
           activeEdgeIds: ['ac3'],
         },
       ],
+    },
+    keyTakeaways: [
+      { tr: 'Atomicity: yarım kalan çok adımlı işleri tamamen geri sarar (`Rollback`).', en: 'Atomicity rolls back multi-step failures cleanly.' },
+      { tr: 'Durability: onaylı yazmayı WAL dosyasına `fsync` ile mühürler.', en: 'Durability seals committed data sequentially to the WAL.' },
+      { tr: 'Bakiye kontrolünü uygulama kodunda değil DB Transaction içinde atomik yap.', en: 'Enforce balance invariants atomically inside the DB transaction.' },
+    ],
+    codeSnippet: {
+      language: 'sql',
+      title: { tr: 'Güvenli Atomik Transfer', en: 'Atomic SQL Transfer' },
+      code: `BEGIN;
+UPDATE accounts SET balance = balance - 500 WHERE id = 1 AND balance >= 500;
+UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+COMMIT;`,
     },
   },
   {

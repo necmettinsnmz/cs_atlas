@@ -75,4 +75,39 @@ describe('Phase 3 Personalization & Lenses', () => {
     expect(byId['os'].isLensDimmed).toBe(true);
     expect(byId['os'].lensMatchCount).toBe(0);
   });
+
+  it('re-centers camera on parent branch when collapsing a child branch', () => {
+    const store = useAtlasStore.getState();
+
+    // Expand 'dsa' -> centers subtree on 'dsa'
+    store.toggleExpand('dsa');
+    expect(useAtlasStore.getState().expandedIds.has('dsa')).toBe(true);
+    expect(useAtlasStore.getState().cameraRequest).toMatchObject({
+      targetId: 'dsa',
+      mode: 'subtree',
+    });
+
+    // Expand 'hash-tables' -> centers subtree on 'hash-tables'
+    store.toggleExpand('hash-tables');
+    expect(useAtlasStore.getState().cameraRequest).toMatchObject({
+      targetId: 'hash-tables',
+      mode: 'subtree',
+    });
+
+    // Collapse 'hash-tables' -> re-centers on parent branch 'dsa'
+    store.toggleExpand('hash-tables');
+    expect(useAtlasStore.getState().expandedIds.has('hash-tables')).toBe(false);
+    expect(useAtlasStore.getState().cameraRequest).toMatchObject({
+      targetId: 'dsa',
+      mode: 'subtree',
+    });
+
+    // Collapse 'dsa' -> re-centers on parent branch 'root'
+    store.toggleExpand('dsa');
+    expect(useAtlasStore.getState().expandedIds.has('dsa')).toBe(false);
+    expect(useAtlasStore.getState().cameraRequest).toMatchObject({
+      targetId: 'root',
+      mode: 'subtree',
+    });
+  });
 });

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { LearningStatus, LensId, Locale, ReadingMode, Theme } from '../types/atlas';
-import { ALL_NODES, GUIDED_TOURS, getAncestors } from '../data';
+import { ALL_NODES, GUIDED_TOURS, NODE_MAP, getAncestors } from '../data';
 import {
   loadProgress,
   parseProgressImport,
@@ -15,6 +15,7 @@ export interface ActiveTourState {
 
 export interface CameraRequest {
   targetId: string | 'fit';
+  mode: 'fit' | 'node' | 'subtree';
   seq: number;
 }
 
@@ -93,7 +94,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   starredIds: initialProgress.starredIds,
   statusById: initialProgress.statusById,
   notesById: initialProgress.notesById,
-  cameraRequest: { targetId: 'fit', seq: 1 },
+  cameraRequest: { targetId: 'fit', mode: 'fit', seq: 1 },
 
   setLocale: (locale) => {
     if (typeof window !== 'undefined') {
@@ -122,7 +123,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   setActiveLens: (activeLens) =>
     set((s) => ({
       activeLens,
-      cameraRequest: { targetId: 'fit', seq: s.cameraRequest.seq + 1 },
+      cameraRequest: { targetId: 'fit', mode: 'fit', seq: s.cameraRequest.seq + 1 },
     })),
 
   toggleStar: (id) =>
@@ -203,21 +204,29 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   toggleExpand: (id) =>
     set((s) => {
       const next = new Set(s.expandedIds);
-      if (next.has(id)) {
+      const isCollapsing = next.has(id);
+      if (isCollapsing) {
         next.delete(id);
       } else {
         next.add(id);
       }
+      // When collapsing a branch, smoothly re-center on its parent branch above
+      const parentId = NODE_MAP[id]?.parentId;
+      const focusTargetId = isCollapsing ? (parentId ?? id) : id;
       return {
         expandedIds: next,
-        cameraRequest: { targetId: id, seq: s.cameraRequest.seq + 1 },
+        cameraRequest: {
+          targetId: focusTargetId,
+          mode: 'subtree',
+          seq: s.cameraRequest.seq + 1,
+        },
       };
     }),
 
   expandAll: () =>
     set((s) => ({
       expandedIds: new Set(ALL_NODES.map((n) => n.id)),
-      cameraRequest: { targetId: 'fit', seq: s.cameraRequest.seq + 1 },
+      cameraRequest: { targetId: 'fit', mode: 'fit', seq: s.cameraRequest.seq + 1 },
     })),
 
   collapseToOverview: () =>
@@ -225,7 +234,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       expandedIds: new Set(['root']),
       selectedNodeId: null,
       activeTour: null,
-      cameraRequest: { targetId: 'fit', seq: s.cameraRequest.seq + 1 },
+      cameraRequest: { targetId: 'fit', mode: 'fit', seq: s.cameraRequest.seq + 1 },
     })),
 
   selectNode: (id) => set({ selectedNodeId: id }),
@@ -242,7 +251,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
         selectedNodeId: id,
         searchOpen: false,
         progressOpen: false,
-        cameraRequest: { targetId: id, seq: s.cameraRequest.seq + 1 },
+        cameraRequest: { targetId: id, mode: 'node', seq: s.cameraRequest.seq + 1 },
       };
     }),
 
@@ -263,7 +272,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
         expandedIds: next,
         activeTour: { tourId, stepIndex: 0 },
         selectedNodeId: null,
-        cameraRequest: { targetId: firstNodeId, seq: s.cameraRequest.seq + 1 },
+        cameraRequest: { targetId: firstNodeId, mode: 'node', seq: s.cameraRequest.seq + 1 },
       };
     });
   },
@@ -279,6 +288,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       activeTour: { ...activeTour, stepIndex: nextIdx },
       cameraRequest: {
         targetId: tour.steps[nextIdx].nodeId,
+        mode: 'node',
         seq: cameraRequest.seq + 1,
       },
     });
@@ -295,6 +305,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       activeTour: { ...activeTour, stepIndex: prevIdx },
       cameraRequest: {
         targetId: tour.steps[prevIdx].nodeId,
+        mode: 'node',
         seq: cameraRequest.seq + 1,
       },
     });

@@ -101,4 +101,6 @@ export const UI_TEXT = {
   confirmResetBtn: { tr: 'Emin misin? Sıfırla', en: 'Confirm Reset?' },
   importSuccessMsg: { tr: 'İlerleme başarıyla içe aktarıldı.', en: 'Progress imported successfully.' },
   importErrorMsg: { tr: 'Geçersiz ilerleme JSON dosyası.', en: 'Invalid progress JSON file.' },
+  keyTakeawaysLabel: { tr: 'Akılda Kalacak Önemli Noktalar', en: 'Key Takeaways' },
+  codeSnippetLabel: { tr: 'Pratik Kod / Komut', en: 'In Practice' },
 } as const;

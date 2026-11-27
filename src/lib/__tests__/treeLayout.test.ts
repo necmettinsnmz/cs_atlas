@@ -110,4 +110,30 @@ describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
     expect(byId['btree-internals'].position.y).toBeGreaterThan(byId['db-indexing'].position.y);
     expect(byId['collision-resolution'].position.y).toBeGreaterThan(byId['hash-tables'].position.y);
   });
+
+  it('maintains strictly increasing Top-to-Bottom y coordinates down to depth 4', () => {
+    const expanded = new Set([
+      'root',
+      'databases',
+      'db-indexing',
+      'btree-internals',
+    ]);
+    const { nodes } = buildAtlasGraph({
+      nodeMap: NODE_MAP,
+      childrenMap: CHILDREN_MAP,
+      expandedIds: expanded,
+      selectedNodeId: null,
+      showCrossLinks: true,
+      activeTour: null,
+      locale: 'tr',
+    });
+
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    expect(byId['databases'].position.y).toBeGreaterThan(byId['root'].position.y);
+    expect(byId['db-indexing'].position.y).toBeGreaterThan(byId['databases'].position.y);
+    expect(byId['btree-internals'].position.y).toBeGreaterThan(byId['db-indexing'].position.y);
+    expect(byId['covering-composite-index'].position.y).toBeGreaterThan(
+      byId['btree-internals'].position.y,
+    );
+  });
 });

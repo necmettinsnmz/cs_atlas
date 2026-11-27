@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-11-27
+
+### Added
+- **Depth-4 Deepening (+25 Concepts → 127 Total Nodes):** Added `src/data/pillars/depth4/` covering A* Heuristics, ReDoS Defense, DI/IoC, V8 Hidden Classes & Inline Caching, Distributed Sagas & Outbox, Robin Hood & SwissTable, Radix/Patricia Trees, Knapsack & Edit Distance, False Sharing Padding, Spectre Side-Channels, FlashAttention Tiling, Futex vs Spinlock, HugePages/CoW/`mmap`, eBPF/XDP, BGP/RPKI, BBR Congestion Control, Exponential Backoff + Jitter, Composite/Covering Indexes, Write Skew & SSI, CDC/Debezium, Bloom Filters, Post-Quantum ECC (ML-KEM), OWASP SQLi/XSS/CSRF, LoRA/Quantization, and HNSW Hybrid Search + Reranking.
+- **Structured Takeaways & Code Snippets:** Added optional `keyTakeaways` checklist and `codeSnippet` blocks to `ConceptNode` and `ConceptDrawer`, including flagship depth-2 concepts (`big-o`, `hash-tables`, `db-indexing`, `acid-transactions`).
+- **Trackpad Panning & Responsive Pinch Zoom:** Configured `panOnScroll` (two-finger scroll pans horizontally & vertically without zooming) and added a high-sensitivity cursor-centered pinch-to-zoom handler (`ctrlKey` wheel).
+- **Upper-Branch Collapse Centering:** Collapsing an expanded branch now smoothly re-centers the viewport on its parent branch and visible siblings (`mode: 'subtree'`).
+
 ## [0.3.0] - 2026-11-27
 
 ### Added
