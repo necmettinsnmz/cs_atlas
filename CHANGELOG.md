@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-11-28
+
+### Fixed
+- **Chrome Zoom / DPI Resilient Mouse-vs-Trackpad Auto-Detection (`src/lib/inputMode.ts`, `AtlasCanvas.tsx`):** Replaced strict `wheelDeltaY % 120` / `>= 100` thresholds with a Chromium 3x trackpad-ratio check plus zoomed mouse-delta support (`>= 48px`) and stateful gesture locking (`createWheelGestureClassifier`), preventing Chrome browser zoom or Windows scaling from misclassifying physical mouse wheel ticks as trackpad panning.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

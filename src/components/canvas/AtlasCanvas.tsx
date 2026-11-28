@@ -14,7 +14,7 @@ import { buildAtlasGraph, type ConceptNodeData } from '../../lib/treeLayout';
 import { getPillarMeta } from '../../lib/pillars';
 import { t, UI_TEXT } from '../../lib/i18n';
 import {
-  isMouseWheelEvent,
+  createWheelGestureClassifier,
   loadInputMode,
   saveInputMode,
   type CanvasInputMode,
@@ -49,6 +49,7 @@ export function AtlasCanvas() {
 
   const { setCenter, fitView, getViewport, setViewport } = useReactFlow();
   const containerRef = useRef<HTMLDivElement>(null);
+  const wheelClassifierRef = useRef(createWheelGestureClassifier());
   const [spaceHeld, setSpaceHeld] = useState(false);
   const [inputMode, setInputMode] = useState<CanvasInputMode>(() => loadInputMode());
 
@@ -162,7 +163,8 @@ export function AtlasCanvas() {
       const wheelEvent = e as WheelEvent & WheelLikeEvent;
       const shouldMouseZoom =
         !e.shiftKey &&
-        (inputMode === 'mouse' || (inputMode === 'auto' && isMouseWheelEvent(wheelEvent)));
+        (inputMode === 'mouse' ||
+          (inputMode === 'auto' && wheelClassifierRef.current.classify(wheelEvent) === 'mouse'));
 
       if (shouldMouseZoom && e.deltaY !== 0) {
         const rawStep = e.deltaMode === 1 ? e.deltaY / 3 : e.deltaY / 100;
