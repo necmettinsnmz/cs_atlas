@@ -59,8 +59,8 @@ export const UI_TEXT = {
   expandBranch: { tr: 'Dalı aç', en: 'Expand branch' },
   collapseBranch: { tr: 'Dalı daralt', en: 'Collapse branch' },
   hintBar: {
-    tr: 'Karta tıkla: anlatımı aç · Alt rozet: dalı aç/kapa · Space+sürükle veya 2 parmakla kaydır',
-    en: 'Click card: read · Bottom pill: expand/collapse · Space+drag or 2-finger pan',
+    tr: 'Fare tekerleği: yakınlaştır · Trackpad 2 parmak / Space+sürükle: gez · Karta tıkla: anlatımı aç',
+    en: 'Mouse wheel: zoom · 2-finger / Space+drag: pan · Click card: read details',
   },
   // Phase 3: Personalization, Lenses & Quick Check
   lensLabel: { tr: 'Lens', en: 'Lens' },
@@ -104,4 +104,12 @@ export const UI_TEXT = {
   importErrorMsg: { tr: 'Geçersiz ilerleme JSON dosyası.', en: 'Invalid progress JSON file.' },
   keyTakeawaysLabel: { tr: 'Akılda Kalacak Önemli Noktalar', en: 'Key Takeaways' },
   codeSnippetLabel: { tr: 'Pratik Kod / Komut', en: 'In Practice' },
+  whenToUseLabel: { tr: 'Karar Rehberi (Ne Zaman Seçilir?)', en: 'Engineering Decision Guide' },
+  useWhenLabel: { tr: 'Ne Zaman Kullan?', en: 'Use When' },
+  avoidWhenLabel: { tr: 'Ne Zaman Kaçın?', en: 'Avoid / Reconsider When' },
+  drawerExpandTooltip: { tr: 'Paneli genişlet', en: 'Widen panel' },
+  drawerRestoreTooltip: { tr: 'Normal boyuta dön', en: 'Restore panel width' },
+  inputModeAuto: { tr: 'Oto', en: 'Auto' },
+  inputModeMouse: { tr: 'Fare', en: 'Mouse' },
+  inputModeTrackpad: { tr: 'Trackpad', en: 'Trackpad' },
 } as const;

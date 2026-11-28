@@ -17,8 +17,8 @@ export const THEORY_NODES: ConceptNode[] = [
     tags: ['theory', 'kuram', 'matematik', 'logic', 'mantık'],
     intuition: {
       explanation: {
-        tr: 'Teknolojiler her 5 yılda bir değişir ama bu daldaki fikirler 50 yıldır aynıdır. Bir problemin çözülebilir olup olmadığını, iki sistemin mantıksal olarak aynı davranıp davranmadığını anlamamızı sağlar.',
-        en: 'Frameworks change every 5 years, but these ideas last for decades. Theory tells us whether a problem is solvable at all and lets us reason precisely about complex systems.',
+        tr: 'Yazılım dünyasında popüler araçlar ve kütüphaneler her birkaç yılda bir değişir; bugün herkesin konuştuğu bir çatı (framework) beş yıl sonra unutulabilir. Peki on yıllardır hiç eskimeden ayakta kalan şey nedir? Bilgisayarların nasıl düşündüğünü ve hangi problemlerin aslında çözülebilir olduğunu anlatan temel matematiksel ilkeler.\n\nKuramsal bilgisayar bilimi, bize sadece formül ezberletmez; bir problemi çözmeye başlamadan önce pusula verir. Örneğin elimizdeki sorunun harita üzerindeki en kısa yol mu, bir metin kalıbı eşleştirme mi, yoksa çözümsüz bir bulmaca mı olduğunu daha ilk satır kodu yazmadan görmemizi sağlar.\n\nBu temeli öğrendiğinde "neden benim yazdığım kod 10 kullanıcıda hızlıyken 1.000 kullanıcıda dondu?" gibi gizemli sorunlar bir anda netleşir. Aynı fikirler hem basit bir form doğrulamasında hem de dev bulut sistemlerinin güvenilir çalışmasında kullanılır.',
+        en: 'In software, trendy libraries and frameworks rotate every few years, yet the core mathematical rules underneath have stayed solid for fifty years. Before you pick a tool or write a single function, theory gives you a compass for what computers can actually solve—and how fast.\n\nInstead of guessing in the dark, theoretical foundations let you look at a messy real-world task and recognize its shape. Is it a routing puzzle on a network of roads, a rule-driven sequence of states, or a combinatorial problem that explodes as data grows?\n\nWith this lens, mysterious failures—like code that runs smoothly for 10 items and freezes forever at 100—make immediate sense. The exact same ideas quietly power everyday features like search bars, SQL queries, and reliable distributed databases.',
       },
       analogy: {
         title: { tr: 'Fizik Kanunları Gibi', en: 'The Physics of Computing' },
@@ -30,8 +30,8 @@ export const THEORY_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'Ayrık matematik, graf modelleri, sonlu durum makineleri (FSM) ve karmaşıklık teorisi; derleyicilerden veritabanı sorgu planlayıcılarına ve dağıtık uzlaşma (consensus) protokollerine kadar her şeyin temelidir.',
-        en: 'Discrete math, graph models, finite state machines, and complexity classes underpin compilers, query planners, regex engines, and distributed consensus protocols.',
+        tr: '**Temel Mekanizma:** Kuramsal bilgisayar bilimi, gerçek dünyadaki yazılım problemlerini belirsizlikten arındırıp kesin matematiksel modellere (kümeler, graflar, durum makineleri ve hesaplama modelleri) dönüştürür. Bu modeller sayesinde bir algoritmanın doğruluğunu ve büyüme hızını donanımdan bağımsız biçimde kanıtlayabiliriz.\n\n**Perde Arkasında Adım Adım:** Üç ana araç seti günlük mühendisliğin omurgasını oluşturur: Birincisi, **Ayrık Matematik (Discrete Math)** ile mantıksal koşullar sadeleştirilir ve veri ilişkileri küme teorisiyle kurulur. İkincisi, **Otomata (Automata)** ve **Graf Teorisi (Graph Theory)** ile metin ayrıştırıcılar (Parser), ağ yönlendiricileri ve bağımlılık ağaçları modellenir. Üçüncüsü, **Karmaşıklık Teorisi (Complexity Theory)** ile çözümün girdi büyüdükçe polinom zamanda mı yoksa üstel zamanda mı patlayacağı ölçülür.\n\n**Ölçek ve Pratik Etki:** Veritabanı sorgu planlayıcıları (Query Planner) en hızlı indeks yolunu seçerken graf ve küme cebri kullanır; AWS gibi bulut devleri dağıtık protokollerdeki yarış durumlarını (Race Condition) TLA+ gibi biçimsel doğrulama (Formal Verification) araçlarıyla daha kod yazmadan yakalar.',
+        en: '**Core Mechanism:** Theoretical computer science strips away hardware noise and translates software problems into exact mathematical models—sets, graphs, state machines, and formal models of computation. Once modeled, we can prove whether a solution is always correct and how it scales before writing production code.\n\n**Under the Hood Step-by-Step:** Three foundational toolkits drive everyday systems. First, **Discrete Math** simplifies boolean guards and defines relational set operations. Second, **Graph Theory** and **Automata** power compiler lexers, dependency resolvers, and network routers. Third, **Complexity Theory** classifies whether a problem stays tractable in polynomial time or blows up exponentially as inputs grow.\n\n**Scale & Practical Impact:** Database query planners rely on relational algebra and graph search to pick execution plans in microseconds, while cloud teams use formal verification tools like TLA+ to catch subtle consensus bugs in distributed storage designs long before shipping.',
       },
       tradeoffs: {
         tr: 'Teorik olarak en iyi (optimal) çözüm bazen aşırı karmaşıktır; pratikte sezgisel (heuristic) veya yaklaşık çözümler tercih edilir.',
@@ -84,8 +84,8 @@ export const THEORY_NODES: ConceptNode[] = [
     tags: ['discrete math', 'ayrık matematik', 'boolean', 'mantık', 'sets', 'kümeler'],
     intuition: {
       explanation: {
-        tr: 'Bilgisayarlarda "1.5 adet piksel" veya "yarım açık şalter" yoktur; her şey ya vardır ya yoktur (0 veya 1). Ayrık matematik tam olarak bu kesikli dünyayı, VE/VEYA mantığını ve olasılıkları saymayı öğretir.',
-        en: 'Computers do not have half a bit or 1.5 instructions—everything happens in distinct steps (0 or 1). Discrete math teaches boolean logic, sets, and counting combinations.',
+        tr: 'Günlük hayatta suyun sıcaklığı ya da bir arabanın hızı kesintisiz biçimde değişir; 20,1 derece ile 20,2 derece arasında sonsuz ara değer vardır. Ancak bilgisayarların içinde "yarım elektrik sinyali" ya da "1,5 adet buton tıklaması" yoktur; her şey tek tek sayılabilen, birbirinden net çizgilerle ayrılmış adımlardan oluşur.\n\nAyrık matematik, tam olarak bu kesikli ve sayılabilir dünyanın dilidir. İki durumun aynı anda doğru olmasını isteyen "VE" kuralları, iki farklı listenin ortak elemanlarını bulma (kümeler) ve "10 kişilik ekipten kaç farklı 3’lü nöbet grubu çıkar?" gibi sayma soruları bu alanın temelidir.\n\nKod yazarken kurduğun her `if` koşulu, veritabanında birleştirdiğin her kullanıcı-sipariş tablosu ve şifrelerini koruyan her matematik işlemi aslında ayrık matematiğin pratik birer yansımasıdır.',
+        en: 'In the physical world, quantities like temperature or speed flow smoothly—there are infinitely many values between 20.1 and 20.2 degrees. Inside a computer, however, there is no "half a bit" or "1.5 instructions." Everything happens in sharp, countable, distinct steps.\n\nDiscrete math is the language of that countable world. It teaches you how to combine true/false rules using logic, compare groups of items using sets, and count combinations accurately without missing edge cases.\n\nEvery `if` condition in your code, every SQL table join connecting users to orders, and every hash function protecting passwords is a direct, everyday application of discrete math.',
       },
       analogy: {
         title: { tr: 'Lego Parçaları vs Oyun Hamuru', en: 'Lego Bricks vs Clay' },
@@ -97,8 +97,18 @@ export const THEORY_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'Önermeler mantığı (Boolean algebra), De Morgan kuralları, küme işlemleri (SQL JOIN mantığı), permütasyon/kombinasyon ve modüler aritmetik (hashing & kriptografi) günlük mühendisliğin parçasıdır.',
-        en: 'Boolean algebra, De Morgan laws, set operations (behind SQL JOINs), combinatorics, and modular arithmetic (behind hashing and cryptography) show up in daily code.',
+        tr: '**Temel Mekanizma:** Ayrık matematik; **Önermeler Mantığı (Boolean Algebra)**, **Küme Teorisi (Set Theory)**, **Kombinatorik (Combinatorics)** ve **Modüler Aritmetik (Modular Arithmetic)** olmak üzere dört ana sütun üzerinde çalışır. Sürekli reel sayılar yerine sonlu veya sayılabilir tam sayı uzaylarında kesin eşitlikler üretir.\n\n**Perde Arkasında Adım Adım:** Bir koşul bloğu yazdığında derleyici veya sorgu motoru **De Morgan Yasaları** (`!(A && B) === !A || !B`) ile mantıksal dalları sadeleştirir. Veritabanında iki tabloyu `INNER JOIN` veya `UNION` ile birleştirdiğinde motor arka planda küme kesişimi ve birleşimi çalıştırır. Bir veriyi `hash % N` işlemiyle N adet sunucuya dağıttığında ise modüler aritmetik devreye girer.\n\n**Ölçek ve Pratik Etki:** Mantıksal ifadeleri doğruluk tablolarıyla (Truth Table) sadeleştirmek yetkilendirme açıklarını önler; kombinatorik hesaplar ise bir şifre alanının veya veritabanı ID uzayının (ör. UUID vs 32-bit int) çakışma (Collision) olasılığını sayısal olarak öngörmeni sağlar.',
+        en: '**Core Mechanism:** Discrete math operates across four engineering pillars: **Boolean Algebra**, **Set Theory**, **Combinatorics**, and **Modular Arithmetic**. Instead of continuous calculus approximations, it delivers exact guarantees over finite and countable integer domains.\n\n**Under the Hood Step-by-Step:** Whenever you simplify complex conditional guards, **De Morgan’s Laws** (`!(A && B) === !A || !B`) transform negated branches cleanly. When SQL runs `INNER JOIN`, `INTERSECT`, or `UNION`, the database engine executes set operations over tuples. When a load balancer or hash table maps keys via `hash(key) % N`, modular arithmetic guarantees deterministic bucket placement.\n\n**Scale & Practical Impact:** Checking edge cases with truth tables eliminates subtle authorization bypasses, while combinatorics lets you calculate collision probabilities (such as the Birthday Paradox for 32-bit vs 128-bit IDs) before an ID space fills up in production.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Yetkilendirme kuralları, çoklu filtre sorguları, şema/ID kapasite hesabı ve hash tabanlı veri dağıtımı tasarlarken doğrudan uygula.',
+          en: 'Apply directly when designing authorization rules, multi-condition filters, ID space sizing, or hash-based partitioning.',
+        },
+        avoidWhen: {
+          tr: 'Fizik simülasyonu, ses/görüntü sinyal işleme veya gradyan inişi (Gradient Descent) gibi sürekli optimizasyon problemlerinde ayrık modeller yerine sürekli matematik (Calculus/Lineer Cebir) kullan.',
+          en: 'Avoid forcing purely discrete models onto continuous optimization problems like physics engines, signal processing, or neural network gradient descent.',
+        },
       },
       tradeoffs: {
         tr: 'İç içe karmaşık boolean koşulları kısa görünse de okunabilirliği düşürür; doğruluk tablolarıyla sadeleştirmek hata oranını azaltır.',
@@ -177,8 +187,8 @@ export const THEORY_NODES: ConceptNode[] = [
     tags: ['graph', 'graf', 'bfs', 'dfs', 'dijkstra', 'sosyal ağ', 'harita'],
     intuition: {
       explanation: {
-        tr: 'Bir şeyi diğerine bağlayan her sistem aslında bir graftır: şehirler ve yollar, arkadaşlık ağları, web sayfaları arasındaki linkler, hatta şu an baktığın bu CS Atlas haritası!',
-        en: 'Any system where things connect to other things is a graph: cities and roads, friendships, web links, package dependencies, and even this CS Atlas you are exploring.',
+        tr: 'Bir şeyi başka bir şeye bağlayan her sistem aslında bir ağdır. Sosyal medyada kimin kimi takip ettiği, şehirler arasındaki yollar, yazılımların birbirine bağlı paketleri ya da uçuş rotaları düz bir liste olarak değil, noktalar ve çizgilerle anlatılır.\n\nGraf teorisi bu ilişkileri iki basit parçaya ayırır: **Düğüm (Node)** adını verdiğimiz noktalar ve onları birbirine bağlayan **Kenar (Edge)** adını verdiğimiz çizgiler. Bağlantılar bazen tek yönlüdür ("Ali Ayşe’yi takip ediyor ama Ayşe etmiyor"), bazen de üzerine "bu yol 15 dakika sürer" gibi bir maliyet etiketi taşır.\n\nBir problemi graf olarak görmeye başladığında, "en az aktarmayla hedefe nasıl giderim?" ya da "bu paketi kurmadan önce hangi alt paketleri kurmalıyım?" gibi birbirinden çok farklı görünen sorunları aynı kanıtlanmış yöntemlerle çözebilirsin.',
+        en: 'Almost any system built out of connections is really a network. Friendships on social apps, roads linking neighborhoods, software packages depending on each other, and airline routes cannot be captured cleanly in a flat list—they naturally form dots and lines.\n\nGraph theory models these relationships with two simple building blocks: **Nodes** (the entities) and **Edges** (the links between them). Links can be one-way (following someone online) or carry costs such as travel time or distance.\n\nOnce you recognize a problem as a graph, wildly different tasks—finding the shortest driving route, resolving install order for libraries, or tracing circular dependencies—suddenly share the exact same battle-tested algorithms.',
       },
       analogy: {
         title: { tr: 'Metro Haritası', en: 'Subway Transit Map' },
@@ -190,12 +200,22 @@ export const THEORY_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'Graflar bellekte Bitişiklik Listesi (Adjacency List — seyrek graflarda O(V+E)) veya Bitişiklik Matrisi (Adjacency Matrix — O(V²)) olarak tutulur. Yönlü/yönsüz, ağırlıklı ve DAG (Directed Acyclic Graph) türleri vardır.',
-        en: 'Graphs are typically stored as an Adjacency List (O(V+E) for sparse graphs) or Adjacency Matrix (O(V²)). Key variants include directed, weighted, and DAGs.',
+        tr: '**Temel Mekanizma:** Bir graf $G = (V, E)$ şeklinde $V$ adet düğüm (Vertex) ve $E$ adet kenardan (Edge) oluşur. Kenarların yönlü olup olmaması (Directed/Undirected), ağırlık taşıması (Weighted) ve döngü içermemesi (DAG — Directed Acyclic Graph) seçilecek algoritmayı belirler.\n\n**Perde Arkasında Adım Adım:** Graflar bellekte genellikle iki biçimde tutulur: **Bitişiklik Listesi (Adjacency List)** her düğüm için yalnızca kendi komşularının listesini saklar ve `O(V + E)` bellek harcar. **Bitişiklik Matrisi (Adjacency Matrix)** ise `V x V` boyutunda bir tablo tutarak iki düğümün bağlı olup olmadığını `O(1)` sürede söyler ama `O(V²)` RAM tüketir. Gezinme sırasında sonsuz döngüye girmemek için ziyaret edilen düğümler bir `visited` kümesinde işaretlenir.\n\n**Ölçek ve Pratik Etki:** Gerçek dünya graflarının (sosyal ağlar, yol haritaları) çoğu seyrektir (Sparse), yani her düğüm yalnızca birkaç komşuya bağlıdır; bu nedenle sistemlerin %99’u Adjacency List kullanır. Örneğin 1 milyon düğümlü bir yol ağında matris ~1 TB RAM isterken, liste sadece birkaç yüz megabayta sığar.',
+        en: '**Core Mechanism:** A graph $G = (V, E)$ consists of vertices $V$ and edges $E$. Whether edges are directed, carry numeric weights, or avoid cycles (forming a **DAG — Directed Acyclic Graph**) dictates which traversal and ordering algorithms apply.\n\n**Under the Hood Step-by-Step:** In memory, graphs are primarily stored either as an **Adjacency List** (each node stores an array of its neighbors, using `O(V + E)` memory) or an **Adjacency Matrix** (a `V x V` grid giving `O(1)` edge-existence checks at `O(V²)` space cost). During traversal, algorithms maintain a `visited` set so cyclic paths never cause infinite loops.\n\n**Scale & Practical Impact:** Most real-world graphs—roads, web links, dependency trees—are sparse, meaning each node connects to only a tiny fraction of all nodes. For 1 million nodes, a dense matrix would burn roughly a terabyte of RAM, whereas an adjacency list fits comfortably in a few hundred megabytes.',
       },
       complexityOrMetrics: {
         tr: 'BFS / DFS: O(V + E) | Dijkstra (Heap): O((V + E) log V)',
         en: 'BFS / DFS: O(V + E) | Dijkstra (Heap): O((V + E) log V)',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Varlıklar arası çoktan-çoğa (many-to-many) ilişkiler, bağımlılık sırası (DAG), rota bulma veya öneri ağları modellediğinde graf yapısını seç.',
+          en: 'Choose graph models whenever data centers on many-to-many relationships, dependency ordering (DAGs), routing, or network reachability.',
+        },
+        avoidWhen: {
+          tr: 'Veri sıkı bir hiyerarşiye uyuyorsa (tek ebeveyn) daha basit olan Ağaç (Tree) yapısını; sadece satır-sütun birleşimi gerekiyorsa ilişkisel tabloları tercih et.',
+          en: 'Avoid general graph engines if your data is strictly hierarchical (use a Tree) or easily served by simple relational joins without multi-hop traversal.',
+        },
       },
       tradeoffs: {
         tr: 'Adjacency Matrix iki düğümün bağlı olup olmadığını O(1) sürede söyler ama 1 milyon düğümde terabaytlarca RAM tüketir; gerçek sistemlerin %99’u Adjacency List kullanır.',
@@ -295,8 +315,8 @@ export const THEORY_NODES: ConceptNode[] = [
     tags: ['automata', 'fsm', 'state machine', 'regex', 'turing', 'durum makinesi'],
     intuition: {
       explanation: {
-        tr: 'Bir sistemin aynı anda yalnızca tek bir "durumda" (ör. Beklemede, Ödeniyor, Tamamlandı) olabileceğini ve olaylara göre diğer duruma geçtiğini hayal et. Otomata kuramı bu geçişlerin hatasız kurallarını çizer.',
-        en: 'Imagine a system that can only be in one state at a time (Idle, Paying, Paid) and moves between states only on valid events. Automata theory formalizes these exact transitions.',
+        tr: 'Bir e-ticaret siparişini düşün: "Ödeme Bekleniyor", "Hazırlanıyor", "Kargoda" ve "Teslim Edildi". Bir sipariş aynı anda hem "Kargoda" hem "İptal Edildi" olamaz; ayrıca yalnızca belirli olaylar gerçekleştiğinde bir sonraki adıma geçebilir.\n\nOtomata ve Durum Makineleri (State Machines), bir sistemin hangi durumlarda bulunabileceğini ve hangi olayın hangi yeni duruma yol açacağını tek bir kurallar tablosuna bağlar. Böylece sistemin "ne yapacağını şaşırması" veya imkansız bir ara duruma düşmesi en baştan engellenir.\n\nBu sade fikir sadece sipariş akışlarında değil; klavyeden yazdığın metni tarayan arama kutularından tarayıcının ağ bağlantılarını yönetmesine kadar bilgisayarların kalbinde çalışır.',
+        en: 'Think about an online order: it can be "Awaiting Payment," "Packing," "Shipped," or "Delivered." It can never be both "Shipped" and "Canceled" at the same time, and it can only move from one stage to the next when a valid event happens.\n\nAutomata and State Machines capture all allowed stages and transitions in one explicit rulebook. By listing every valid state and every legal move between them, you make confusing half-broken states impossible.\n\nThis clean idea powers far more than checkout screens—it runs inside search patterns, programming language parsers, and the network protocols keeping your browser connected.',
       },
       analogy: {
         title: { tr: 'Metro Turnikesi', en: 'Subway Turnstile' },
@@ -308,8 +328,18 @@ export const THEORY_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'Sonlu Durum Makineleri (FSM) düzenli dilleri (Regular Languages / Regex) tanır; Yığıtlı Otomata (Pushdown Automata) parantez eşleme gibi bağlamdan bağımsız gramerleri (HTML/JSON ayrıştırma) çözer; Turing Makinesi ise genel amaçlı hesaplamanın modelidir.',
-        en: 'Finite State Machines recognize regular languages (Regex); Pushdown Automata handle context-free grammars (parsing JSON/HTML); Turing Machines model general computation.',
+        tr: '**Temel Mekanizma:** Otomata teorisi, bellek kapasitesine göre kademeli bir hiyerarşi (Chomsky Hiyerarşisi) tanımlar. En basit düzeyde **Sonlu Durum Makinesi (FSM — Finite State Machine)** yalnızca mevcut durumu tutar ve geçmişi unutur; buna karşın **Yığıtlı Otomata (Pushdown Automata)** bir yığın (Stack) belleği ekleyerek iç içe yapıları sayabilir.\n\n**Perde Arkasında Adım Adım:** Bir FSM çalıştırıldığında sistem `(Mevcut Durum, Gelen Girdi) -> Yeni Durum` geçiş fonksiyonunu uygular. Düzenli İfadeler (Regex) ve derleyici sözcük tarayıcıları (Lexer) FSM olarak derlenir ve metni tek geçişte `O(n)` sürede tarar. JSON veya HTML gibi iç içe parantez ve etiket açıp kapatan dillerde ise FSM yetmez; yığın kullanan Pushdown Automata tabanlı ayrıştırıcılar (Parser) devreye girer.\n\n**Ölçek ve Pratik Etki:** İş akışlarını (ör. TCP soket yaşam döngüsü veya ödeme adımları) açık bir FSM tablosu olarak modellemek, 4-5 ayrı `boolean` bayrağının yarattığı `2ⁿ` olası durum karmaşasını yalnızca geçerli 5-6 duruma indirir.',
+        en: '**Core Mechanism:** Automata theory organizes abstract machines by memory power (the Chomsky Hierarchy). At the base, a **Finite State Machine (FSM)** remembers only its current state; adding a **Stack** yields a **Pushdown Automaton**, while an unbounded tape creates a full **Turing Machine**.\n\n**Under the Hood Step-by-Step:** An FSM executes a deterministic transition function `(CurrentState, Event) -> NextState`. Regular expressions and compiler lexers compile into FSMs that scan text in a single `O(n)` pass. When syntax nests—like matching arbitrary HTML tags or JSON braces—an FSM runs out of memory, so parsers step up to Pushdown Automata using a stack.\n\n**Scale & Practical Impact:** Modeling business workflows or network sockets (such as TCP’s `LISTEN -> SYN_RCVD -> ESTABLISHED`) as explicit state machines collapses `2ⁿ` messy boolean flag combinations down to a verifiable handful of legal states.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Kesin aşamaları ve kurallı geçişleri olan iş akışlarında (ödeme, kimlik doğrulama, protokol yaşam döngüsü, UI adımları) mutlaka kullan.',
+          en: 'Use explicit state machines for workflows with strict lifecycles and transition rules such as checkouts, auth flows, protocols, and multi-step UI.',
+        },
+        avoidWhen: {
+          tr: 'Durum sayısı çok az (tek bir açık/kapalı ayarı) olduğunda veya birbirinden tamamen bağımsız ayar bayraklarını bir arada tutarken gereksiz şablon (Boilerplate) ekleme.',
+          en: 'Skip formal state-machine libraries for trivial single-boolean toggles or independent configuration flags that do not transition together.',
+        },
       },
       tradeoffs: {
         tr: 'State Machine kullanmak başta biraz daha fazla şema kodu gerektirir ama "imkansız ara durumları" (ör. iptal edilmiş siparişin kargolanması) tamamen engeller.',
@@ -398,8 +428,8 @@ export const THEORY_NODES: ConceptNode[] = [
     tags: ['p vs np', 'halting problem', 'np-complete', 'karmaşıklık', 'turing'],
     intuition: {
       explanation: {
-        tr: 'Bazı problemler (ör. "Bu program sonsuz döngüye girer mi?" sorusunu her program için çözen evrensel bir araç yazmak) matematiksel olarak İMKANSIZDIR. Bazıları ise çözülebilir ama en iyi cevabı bulmak evrenin yaşından uzun sürer—oysa verilen bir cevabın doğru olup olmadığını saniyede kontrol edebilirsin.',
-        en: 'Some problems—like building a universal tool that checks if ANY program ever halts—are mathematically impossible. Others are solvable, yet finding the answer takes ages while checking a proposed answer takes milliseconds.',
+        tr: 'Donanım ne kadar hızlanırsa hızlansın, her problemi daha hızlı bir işlemci alarak çözebilir miyiz? Şaşırtıcı gerçek şu ki, bazı problemlerin çözümü matematiksel olarak **imkansızdır**—örneğin başka herhangi bir programın sonsuz döngüye girip girmeyeceğini her zaman kesin bilen evrensel bir kontrol aracı yazılamaz.\n\nÇözülebilen problemler arasında da dev bir uçurum vardır. Kimi sorunları (örneğin bir listeyi sıralamayı) veriler büyüse bile makul sürede çözeriz. Kimi sorunlarda ise (örneğin 50 şehri en kısa rotayla gezmek) en iyi cevabı sıfırdan bulmak milyarlarca yıl sürebilir; oysa birisi sana hazır bir rota verdiğinde bunun kurallara uyup uymadığını saniyeler içinde kontrol edebilirsin.\n\nBu ayrımı bilmek, bir mühendisi "mükemmel ama asla bitmeyen" bir kod yazmaktan kurtarır. Sorunun doğasını anladığında mükemmeliyet yerine yeterince iyi ve hızlı çalışan akıllı yaklaşımlar seçebilirsin.',
+        en: 'No matter how fast chips get, can buying a stronger CPU solve every problem? Surprisingly, no. Some problems—like building a universal checker that predicts whether *any* arbitrary program will loop forever—are mathematically impossible.\n\nEven among solvable problems, there is a dramatic divide. Some tasks, like sorting a list, scale smoothly as inputs grow. Others, like finding the absolute shortest tour across 50 cities, explode combinatorially—yet if a friend hands you a candidate route, verifying its total distance takes a split second.\n\nUnderstanding this boundary saves engineers from chasing impossible perfection. Once you spot an intractable problem, you stop trying every combination and switch to smart approximations that finish in milliseconds.',
       },
       analogy: {
         title: { tr: 'Dev Bir Sudoku Bulmacası', en: 'A Giant Sudoku Puzzle' },
@@ -411,8 +441,18 @@ export const THEORY_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'P sınıfı polinom zamanda çözülebilen problemlere (sıralama, en kısa yol), NP ise polinom zamanda doğrulanabilenlere karşılık gelir. Gezgin Satıcı (TSP) ve Çanta Problemi (Knapsack) NP-Complete problemlere örnektir.',
-        en: 'P holds problems solvable in polynomial time (sorting, shortest path); NP holds problems verifiable in polynomial time. Traveling Salesperson (TSP) and Knapsack are classic NP-Complete problems.',
+        tr: '**Temel Mekanizma:** Hesaplanabilirlik teorisi karar verilebilir (Decidable) ve karar verilemez (Undecidable) problemleri ayırırken; karmaşıklık teorisi çözülebilir problemleri çalışma süresine göre sınıflar. **P (Polynomial Time)** sınıfı `O(n^k)` gibi makul sürede çözülebilen problemleri, **NP (Nondeterministic Polynomial Time)** ise verilen bir çözümün `O(n^k)` sürede doğrulanabildiği problemleri kapsar.\n\n**Perde Arkasında Adım Adım:** Bir problemi **NP-Complete** olarak sınıflandırmak için bilinen bir NP-Complete problemden (ör. SAT veya Gezgin Satıcı — TSP) polinom zamanda indirgeme (Reduction) yapılır. Bu indirgeme, "eğer benim problemimi hızlı çözebilirsen, tüm NP sınıfını da hızlı çözersin" anlamına gelir. Pratikte binlerce araç rotalama, ders çizelgeleme veya çanta doldurma (Knapsack) problemi bu sınıfa düşer.\n\n**Ölçek ve Pratik Etki:** $n = 20$ öğede `2^n` yaklaşık 1 milyon adımken, $n = 60$ olduğunda `10^18` adımı geçer ve tüm sunucu kümesini kilitler. Bu nedenle mühendisler NP-Hard problemleri kesin çözmek yerine **Sezgisel Yöntemler (Heuristics)**, **Yaklaşım Algoritmaları (Approximation)** veya **Kısıt Çözücüler (SAT/MIP Solvers)** ile milisaniye bütçesinde %98 doğruluk hedefler.',
+        en: '**Core Mechanism:** Computability separates decidable tasks from undecidable ones (like the Halting Problem), while complexity theory groups decidable problems by scaling cost. **Class P** holds problems solvable in polynomial time (`O(n^k)`), whereas **Class NP** holds problems whose proposed solutions can be *verified* in polynomial time.\n\n**Under the Hood Step-by-Step:** Engineers identify **NP-Complete** or **NP-Hard** problems via polynomial-time reductions from known hard benchmarks like Boolean Satisfiability (SAT) or the Traveling Salesperson Problem (TSP). If a reduction exists, no known algorithm solves arbitrary large instances exactly without exponential blowup.\n\n**Scale & Practical Impact:** At `n = 20`, `2^n` is roughly one million checks; at `n = 60`, it exceeds `10^18` operations and stalls any cluster. In production routing, scheduling, and bin-packing systems, teams swap brute-force search for **Approximation Algorithms**, **Heuristics**, or bounded **MIP/SAT Solvers** to hit near-optimal answers inside tight latency budgets.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Kargo rotalama, vardiya çizelgeleme veya kaynak yerleştirme gibi problemlerde girdi sayısı büyüyorsa kesin arama yerine yaklaşım/sezgisel çözücü (OR-Tools, Greedy, Simulated Annealing) kullan.',
+          en: 'Switch to approximation algorithms or heuristic solvers (OR-Tools, greedy bounds, local search) whenever routing, scheduling, or packing inputs exceed tiny sizes.',
+        },
+        avoidWhen: {
+          tr: 'Problem P sınıfındaysa (en kısa yol, sıralama, eşleştirme) veya eleman sayısı çok küçük ve sabit (ör. $n \le 12$) ise yaklaşıma başvurma; kesin algoritmayı çalıştır.',
+          en: 'Avoid approximate heuristics when the problem is cleanly in P (sorting, Dijkstra) or when input size is tiny and strictly capped (e.g. `n <= 12`).',
+        },
       },
       tradeoffs: {
         tr: 'NP-Hard problemlerde %100 mükemmel çözümü aramak yerine yaklaşım algoritmaları (approximation) veya sınırlı arama (branch & bound) kullanılır.',

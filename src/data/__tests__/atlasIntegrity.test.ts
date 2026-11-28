@@ -80,6 +80,12 @@ const ConceptNodeSchema = z.object({
   engineering: z.object({
     explanation: BilingualSchema,
     complexityOrMetrics: BilingualSchema.optional(),
+    whenToUse: z
+      .object({
+        useWhen: BilingualSchema,
+        avoidWhen: BilingualSchema,
+      })
+      .optional(),
     tradeoffs: BilingualSchema,
     pitfall: BilingualSchema,
   }),
@@ -245,5 +251,56 @@ describe('CS Atlas Data Integrity', () => {
       quizPillars.add(node.pillarId);
     }
     expect(quizPillars.size).toBe(9);
+  });
+
+  it('enforces multi-paragraph pedagogical depth across all 151 nodes', () => {
+    const splitParas = (s: string) =>
+      s
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+
+    for (const node of ALL_NODES) {
+      expect(
+        splitParas(node.intuition.explanation.tr).length,
+        `${node.id} intuition.tr paragraphs`,
+      ).toBeGreaterThanOrEqual(2);
+      expect(
+        splitParas(node.intuition.explanation.en).length,
+        `${node.id} intuition.en paragraphs`,
+      ).toBeGreaterThanOrEqual(2);
+      expect(
+        node.intuition.explanation.tr.length,
+        `${node.id} intuition.tr length`,
+      ).toBeGreaterThanOrEqual(300);
+      expect(
+        node.intuition.explanation.en.length,
+        `${node.id} intuition.en length`,
+      ).toBeGreaterThanOrEqual(260);
+
+      expect(
+        splitParas(node.engineering.explanation.tr).length,
+        `${node.id} engineering.tr paragraphs`,
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        splitParas(node.engineering.explanation.en).length,
+        `${node.id} engineering.en paragraphs`,
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        node.engineering.explanation.tr.length,
+        `${node.id} engineering.tr length`,
+      ).toBeGreaterThanOrEqual(500);
+      expect(
+        node.engineering.explanation.en.length,
+        `${node.id} engineering.en length`,
+      ).toBeGreaterThanOrEqual(430);
+
+      if (node.depth >= 2) {
+        expect(
+          node.engineering.whenToUse,
+          `${node.id} missing engineering.whenToUse`,
+        ).toBeDefined();
+      }
+    }
   });
 });

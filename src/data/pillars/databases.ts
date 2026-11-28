@@ -17,8 +17,8 @@ export const DATABASES_NODES: ConceptNode[] = [
     tags: ['database', 'veritabanı', 'sql', 'nosql', 'postgres', 'redis', 'index', 'acid'],
     intuition: {
       explanation: {
-        tr: 'Bir değişkeni RAM’de tutmak kolaydır ama sunucu yeniden başladığı an uçar gider. Veritabanları, terabaytlarca veriyi diske güvenli biçimde yazan, aynı anda binlerce kişi güncellerken veriyi bozmayan ve aradığın tek satırı milisaniyede bulan dev kütüphanelerdir.',
-        en: 'Variables in RAM vanish on reboot. Databases safely persist terabytes to disk, coordinate thousands of concurrent edits without corruption, and retrieve any single record in milliseconds.',
+        tr: 'Bir uygulamanın içinde tuttuğun bir değişken ya da liste sadece geçici bellekte (RAM) yaşar; sunucu yeniden başladığında ya da elektrik kesildiğinde o verilerin tamamı bir anda silinir. Gerçek dünyada ise banka bakiyeleri, kullanıcı hesapları veya sipariş kayıtları hiçbir koşulda kaybolmamalıdır.\n\nVeritabanları (Databases), veriyi diske kalıcı biçimde yazan, aynı anda binlerce kullanıcının yaptığı okuma ve yazma işlemlerini birbirini ezmeden sıraya koyan ve aradığın tek bir satırı milyonlarca kayıt içinden milisaniyede bulup getiren özel sistemlerdir.\n\nDoğru veri sistemini kurmak bir yazılımın kaderini belirler: yavaş bir veritabanı bütün uygulamayı kilitlerken, iyi modellenmiş ve indekslenmiş bir veritabanı milyonlarca kullanıcıya akıcı bir deneyim sunar.',
+        en: 'Variables and arrays in your program live in temporary memory (RAM)—the moment a server restarts or loses power, everything vanishes. Real applications cannot afford to lose bank balances, user accounts, or order histories when a machine reboots.\n\nDatabases solve this by persisting terabytes of data safely onto disk, coordinating thousands of simultaneous reads and writes without corrupting records, and locating any single item out of millions in just a few milliseconds.\n\nChoosing and structuring your data layer often determines whether an application scales effortlessly or grinds to a halt under real user traffic.',
       },
       analogy: {
         title: { tr: 'Yanmaz Kasa + Hızlı İndeks Defteri', en: 'Fireproof Vault + Quick Index' },
@@ -30,8 +30,8 @@ export const DATABASES_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'Veri mühendisliği üç temel eksende döner: İlişkisel şema ve SQL, depolama motorları (B+Tree vs LSM-Tree indeksler), işlem güvenliği (ACID & MVCC) ve yüksek hız/ölçek için NoSQL ile bellek içi önbellekleme (Redis).',
-        en: 'Data systems balance relational modeling & SQL, storage engines (B+Trees vs LSM-Trees), transactional safety (ACID & MVCC), and horizontal scale via NoSQL and caching.',
+        tr: '**Temel Mimari:** Modern veri sistemleri üç ana katman üzerinde çalışır: sorguları anlayan ve en ucuz çalışma planını çıkaran **Sorgu Planlayıcı (Query Optimizer)**, veriyi disk sayfalarına yerleştiren **Depolama Motoru (Storage Engine — B+Tree veya LSM-Tree)** ve eşzamanlı işlemleri koruyan **İşlem Yöneticisi (Transaction Manager)**.\n\n**Perde Arkasında Adım Adım:** Bir veri değişikliği geldiğinde veritabanı önce bunu sıralı bir güvenlik defterine (**Write-Ahead Log — WAL**) yazar ve diske mühürler (`fsync`). Ardından bellek içi önbellek sayfalarını (**Buffer Pool**) günceller ve çoklu kullanıcıların birbirini engellememesi için satırların zaman damgalı sürümlerini (**MVCC — Multi-Version Concurrency Control**) yönetir.\n\n**Ölçek ve Pratik Etki:** İş yüküne göre ilişkisel sistemler (PostgreSQL/MySQL) güçlü tutarlılık (**ACID**) ve karmaşık birleştirmeler (**JOIN**) sunarken, dağıtık **NoSQL** sistemleri yatay bölümleme (**Sharding**) ile devasa yazma yükünü karşılar; **Redis** gibi bellek içi depolar ise sıcak veriyi mikrosaniyede sunarak ana veritabanını korur.',
+        en: '**Core Architecture:** Modern data engines coordinate three layers: a **Query Optimizer** that turns declarative queries into fast execution plans, a **Storage Engine** (**B+Tree** or **LSM-Tree**) organizing bytes on SSD pages, and a **Transaction Manager** enforcing safety under concurrency.\n\n**Under the Hood Step-by-Step:** Before modifying data pages in place, the engine appends changes sequentially to a **Write-Ahead Log (WAL)** and flushes to disk (`fsync`) so crashes never lose committed work. Meanwhile, an in-memory **Buffer Pool** caches hot disk pages, and **MVCC (Multi-Version Concurrency Control)** keeps timestamped row versions so readers never block writers.\n\n**Scale & Practical Impact:** Relational engines (PostgreSQL, MySQL) excel at strict **ACID** guarantees and flexible **JOIN**s, **NoSQL** stores trade rigid schemas for horizontal **Sharding** or specialized shapes (documents, vectors), and in-memory stores (**Redis**) absorb hot read traffic in sub-milliseconds.',
       },
       tradeoffs: {
         tr: 'Okuma hızını artıran her ekstra indeks yazma hızını düşürür; güçlü tutarlılık ise coğrafi gecikmeyi artırır.',
@@ -123,8 +123,8 @@ export const DATABASES_NODES: ConceptNode[] = [
     tags: ['sql', 'relational', 'postgres', 'mysql', 'sqlite', 'join', 'foreign key', 'normalization'],
     intuition: {
       explanation: {
-        tr: 'Bir e-ticaret sisteminde müşteri adresini her sipariş satırına tekrar kopyalarsan adres değiştiğinde 50 yeri güncellemen gerekir. **İlişkisel Model**, müşteriyi bir tabloya, siparişleri başka tabloya koyar ve aralarını kimlik numarasıyla (`user_id`) bağlar. **SQL** ise "Nasıl döngü kurayım?" demeden sadece "Bana ne lazım?" diye sorduğun bildirimsel dildir.',
-        en: 'Copying a customer’s full address onto every order row causes chaos when they move. The **Relational Model** stores Users in one table, Orders in another, and links them via `user_id`. **SQL** lets you describe *what* you want rather than writing manual loops.',
+        tr: 'Bir e-ticaret sisteminde müşterinin adını ve teslimat adresini her sipariş satırının içine kopyaladığını düşün. Müşteri adresini değiştirdiğinde geçmişteki 50 ayrı sipariş satırını tek tek bulup güncellemek zorunda kalırsın; birini atlarsan veri birbiriyle çelişir.\n\n**İlişkisel Model (Relational Model)** bu sorunu veriyi temiz tablolara bölerek çözer: müşteriler bir tabloda, siparişler başka bir tabloda durur ve iki tablo birbirine yalnızca kimlik numarasıyla (`user_id`) bağlanır. Bu sayede her bilgi tek bir yerde yaşar.\n\n**SQL** ise veritabanıyla konuşmanın bildirimsel (declarative) yoludur. "Önce şu diziyi döngüye al, sonra eşleştir" gibi adımları tek tek yazmazsın; sadece ne istediğini (`SELECT ... JOIN ... WHERE ...`) söylersin, veritabanı en hızlı yolu kendisi bulur.',
+        en: 'Imagine copying a customer’s full name and address onto every single order row. The day they move, you would have to hunt down and update 50 separate rows—missing even one leaves contradictory records behind.\n\nThe **Relational Model** solves this by splitting entities into clean tables: Customers live in one table, Orders in another, linked purely by an ID reference (`user_id`). Every fact lives in a single authoritative place.\n\n**SQL** is the declarative language used to ask questions across those tables. Instead of writing manual `for` loops to scan files, you simply describe *what* result you want, and the database figures out the fastest way to gather and combine it.',
       },
       analogy: {
         title: { tr: 'Birbirine Bağlı Excel Sayfaları', en: 'Linked Spreadsheet Sheets' },
@@ -136,8 +136,18 @@ export const DATABASES_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'Normalizasyon (1NF-3NF) veri tekrarını ve güncelleme anomalilerini önler. Yabancı Anahtarlar (Foreign Keys) referans bütünlüğünü garanti eder. Sorgu Planlayıcı (Query Optimizer) istatistiklere bakarak Nested Loop, Hash Join veya Merge Join seçer.',
-        en: 'Normalization (1NF–3NF) prevents update anomalies; Foreign Keys enforce referential integrity. The Query Optimizer chooses execution plans (Hash Join, Merge Join, Index Scan) from table statistics.',
+        tr: '**Temel Mekanizma:** İlişkisel tasarım, veri tekrarını ve güncelleme anomalilerini ortadan kaldırmak için **Normalizasyon (Normalization — 1NF, 2NF, 3NF)** kurallarını uygular. Tablolar arası bağlar **Yabancı Anahtar (Foreign Key)** kısıtlarıyla korunur; yani var olmayan bir `user_id` için yetim bir sipariş satırı eklenmesine veritabanı motoru izin vermez.\n\n**Perde Arkasında Adım Adım:** Bir SQL sorgusu sunucuya ulaştığında önce ayrıştırıcı (**Parser**) sözdizimini kontrol eder. Ardından **Sorgu Planlayıcı (Query Optimizer)**, tablo boyutları ve sütun dağılım istatistiklerine (`ANALYZE`) bakarak en düşük maliyetli çalışma ağacını üretir: az satırlı eşleşmelerde **Nested Loop Join**, büyük tablolarda **Hash Join**, önceden sıralı akışlarda ise **Merge Join** seçer.\n\n**Ölçek ve Pratik Etki:** İyi tasarlanmış şema ve `EXPLAIN ANALYZE` ile doğrulanmış sorgu planları sayesinde tek bir PostgreSQL sunucusu on binlerce sorguyu milisaniye altında işleyebilir. Uygulama geliştirmede tip güvenli ORM araçları (Prisma, Drizzle) şemayı doğrudan kod tiplerine bağlayarak derleme anında hata yakalar.',
+        en: '**Core Mechanism:** Relational modeling applies **Normalization (1NF–3NF)** so non-key attributes depend strictly on the table’s primary key, eliminating update anomalies. **Foreign Key** constraints enforce referential integrity at the engine level so orphan child rows cannot be inserted.\n\n**Under the Hood Step-by-Step:** When SQL arrives, the parser validates syntax and semantics, then the cost-based **Query Optimizer** inspects table statistics (`ANALYZE`) to pick the cheapest physical plan—choosing **Nested Loop Join** for selective indexed lookups, **Hash Join** for large unsorted sets, or **Merge Join** for pre-sorted streams.\n\n**Scale & Practical Impact:** Pairing clean schemas with `EXPLAIN ANALYZE` plan inspection lets a single relational node handle tens of thousands of queries per second. Modern type-safe ORMs (Prisma, Drizzle) bridge relational schemas directly to TypeScript types so column mismatches fail at build time.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Sipariş, fatura, kullanıcı ve yetki gibi birbiriyle ilişkili verilerde, veri bütünlüğünün ve esnek raporlamanın kritik olduğu neredeyse tüm projelerde varsayılan seçim olarak kullan.',
+          en: 'Use as the default backbone for almost any application with structured entities, relationships (orders, users, billing), and strict integrity needs.',
+        },
+        avoidWhen: {
+          tr: 'Saniyede yüz binlerce ham sensör/log verisi akan şemasız zaman serilerinde veya tek anahtarla mikrosaniyede okunan geçici önbellek verilerinde tek başına ilişkisel JOIN yüküne girme.',
+          en: 'Avoid forcing rigid relational JOINs on ultra-high-throughput raw telemetry streams or ephemeral key-value session caches better served by time-series or in-memory stores.',
+        },
       },
       tradeoffs: {
         tr: 'Aşırı normalizasyon basit bir ekran için 7 tablo `JOIN` gerektirip sorguları ağırlaştırabilir; analitik veya yüksek okuma alanlarında kontrollü denormalizasyon yapılır.',
@@ -239,8 +249,8 @@ export const DATABASES_NODES: ConceptNode[] = [
     tags: ['index', 'indeks', 'b+tree', 'lsm-tree', 'explain', 'full table scan', 'rocksdb'],
     intuition: {
       explanation: {
-        tr: '1000 sayfalık bir kitapta "B+Tree" kelimesinin geçtiği yeri bulmak için 1. sayfadan başlayıp 1000. sayfaya kadar okur musun (**Full Table Scan**)? Hayır! Kitabın sonundaki **İndeks (Dizin)** bölümüne bakar ve doğrudan 412. sayfayı açarsın.',
-        en: 'To find "B+Tree" in a 1,000-page textbook, you don’t read pages 1 through 1,000 (**Full Table Scan**). You check the **Index** at the back and flip straight to page 412.',
+        tr: '1.000 sayfalık kalın bir kitapta "B+Tree" kavramının geçtiği bölümü bulmak için 1. sayfadan başlayıp 1.000. sayfaya kadar tek tek okur musun? Elbette hayır; kitabın sonundaki alfabetik **İndeks (Dizin)** bölümüne bakar ve doğrudan 412. sayfayı açarsın.\n\nİndeksi olmayan bir veritabanı tablosunda `WHERE email = ...` araması yaptığında veritabanı tam olarak o yavaş yolu izler: baştan sona tüm satırları tek tek okur (**Full Table Scan**). Tabloda 100 satır varken bunu hissetmezsin, ama 10 milyon satıra ulaşınca tek bir sorgu saniyeler sürer ve tüm sistemi kilitler.\n\n**Veritabanı İndeksi**, seçtiğin sütunun değerlerini (örneğin `email` veya `created_at`) sıralı ve çok katmanlı bir arama yapısında ayrıca tutar. Böylece veritabanı 10 milyon satırın tamamını okumak yerine yalnızca 3 veya 4 küçük sıçramayla aradığın satırın diskteki adresine milisaniyede ulaşır.',
+        en: 'If you need to find "B+Tree" inside a 1,000-page textbook, you never read page 1 through page 1,000 from cover to cover. You flip to the **Index** at the back, spot the page number, and jump straight to page 412.\n\nWithout an index, a database answering `WHERE email = ...` is forced to read every single row on disk from start to finish (**Full Table Scan**). That feels instant with 100 rows, yet takes seconds and melts CPU/disk I/O once a table reaches 10 million rows.\n\nA **Database Index** maintains a compact, sorted auxiliary lookup structure pointing directly to row locations. Instead of scanning millions of records, the engine follows just 3 or 4 page hops to pinpoint the exact record in milliseconds.',
       },
       analogy: {
         title: { tr: 'Kitap Arkası Dizin vs Sayfa Sayfa Okumak', en: 'Book Index vs Reading Cover-to-Cover' },
@@ -252,8 +262,18 @@ export const DATABASES_NODES: ConceptNode[] = [
     },
     engineering: {
       explanation: {
-        tr: 'Klasik RDBMS’ler (PostgreSQL/MySQL) yüksek dallanma faktörlü (fanout ~500) **B+Tree** kullanır: 3-4 seviye derinlikle milyarlarca satırı adresler ve aralık sorgularını (`>`, `ORDER BY`) hızlandırır. Yazma-yoğun sistemler (RocksDB/Cassandra) ise sıralı ekleme yapan **LSM-Tree** (MemTable + SSTable) kullanır.',
-        en: 'RDBMS engines use high-fanout **B+Trees** (3–4 levels index billions of rows and range scans). Write-heavy engines (RocksDB, Cassandra) use append-only **LSM-Trees** (MemTable + compacted SSTables).',
+        tr: '**Temel Mekanizma:** Klasik ilişkisel veritabanları (PostgreSQL, MySQL) disk sayfalarına hizalı **B+Tree** yapısını kullanır. Normal ikili ağaçtan farklı olarak her B+Tree düğümü 8–16 KB boyutunda bir disk sayfasıdır ve içinde yüzlerce anahtar (**High Fanout ~400–500**) barındırır; bu sayede sadece 3–4 seviye derinlikle yüz milyonlarca satırı adresler.\n\n**Perde Arkasında Adım Adım:** Bir aralık sorgusu (`WHERE price BETWEEN 100 AND 200` veya `ORDER BY created_at`) geldiğinde B+Tree kökten aşağıya doğru sadece 3–4 sayfa atlar ve en alttaki yaprak katmanına iner. Tüm yaprak sayfalar birbirine çift yönlü bağlı liste gibi bağlandığı için motor geriye dönmeden yan yana sıralı okuyarak sonucu hızla döndürür.\n\n**Yazma Odaklı Alternatif (LSM-Tree):** RocksDB ve Cassandra gibi çok yoğun yazma alan sistemler ise rastgele disk sayfalarını güncellemek yerine önce bellekteki **MemTable**’a yazar, ardından sıralı olarak diske **SSTable** dosyaları halinde döker ve arka planda birleştirme (**Compaction**) yaparak disk yazma hızını katlar.',
+        en: '**Core Mechanism:** Traditional relational databases (PostgreSQL, MySQL) default to **B+Tree** indexes aligned to 8–16 KB disk pages. Because each node packs hundreds of routing keys (fanout ~400–500), just 3–4 tree levels can index hundreds of millions of rows.\n\n**Under the Hood Step-by-Step:** For a point or range query (`WHERE price BETWEEN 100 AND 200`), the engine traverses 3–4 internal pages from root to leaf, lands on the starting key, and slides along doubly linked leaf pages sequentially without climbing back up the tree.\n\n**Write-Heavy Alternative (LSM-Tree):** Engines built for extreme write ingestion (RocksDB, Cassandra) avoid random in-place page writes by buffering inserts in an in-memory **MemTable**, flushing sorted immutable **SSTable** files sequentially to disk, and merging them asynchronously via background **Compaction**.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Sorguların `WHERE`, `JOIN ON`, `ORDER BY` ve `GROUP BY` kısımlarında sıkça filtrelenen yüksek seçiciliğe sahip (`email`, `tenant_id`, `created_at`) sütunlarda mutlaka kullan.',
+          en: 'Index columns frequently targeted by `WHERE`, `JOIN ON`, `ORDER BY`, or `GROUP BY` clauses—especially high-cardinality keys like `email`, `tenant_id`, or timestamps.',
+        },
+        avoidWhen: {
+          tr: 'Çok küçük tablolarda, yalnızca `%1`–`%2` seçiciliği olan boolean sütunlarda veya her eklenen indeksin yazma hızını ciddi düşürdüğü aşırı yazma-yoğun log tablolarında gereksiz indeks biriktirme.',
+          en: 'Avoid over-indexing tiny tables, low-cardinality boolean flags, or write-saturated append logs where maintaining extra indexes hurts ingest throughput.',
+        },
       },
       complexityOrMetrics: {
         tr: 'Full Table Scan: O(n) | B+Tree Index Lookup: O(log n) (~3-4 disk sayfası)',
@@ -347,8 +367,8 @@ SELECT id, email FROM users WHERE email = 'ada@cs.dev';`,
     tags: ['acid', 'transaction', 'atomicity', 'isolation', 'wal', 'mvcc', 'rollback', 'commit'],
     intuition: {
       explanation: {
-        tr: 'Ali’nin hesabından 500 TL düşüp Veli’nin hesabına 500 TL ekleyeceksin. Tam parayı düşmüşken sunucunun fişi çekilirse ne olur? 500 TL buhar olur! **Transaction**, bu iki adımı tek bir paket yapar: ikisi birden başarılı olmazsa sistem başa sarar (**Rollback**), kimse mağdur olmaz.',
-        en: 'Transferring \$500 deducts from Alice and credits Bob. If power dies right after deducting from Alice, \$500 vanishes! A **Transaction** wraps both steps into one indivisible unit: either both succeed (**Commit**) or both undo (**Rollback**).',
+        tr: 'Ali’nin hesabından 500 TL düşüp Veli’nin hesabına 500 TL aktaracaksın. Tam Ali’nin parasını düşmüşken sunucunun fişi çekilirse ya da ikinci adımda bir hata çıkarsa ne olur? 500 TL sistemde buharlaşır!\n\n**Transaction (İşlem)**, birbiriyle bağlantılı birden fazla veritabanı adımını tek bir bölünmez paket haline getirir. Kuralları basittir: ya paketteki tüm adımlar eksiksiz tamamlanıp onaylanır (**Commit**), ya da en ufak bir hatada sistem yapılan her şeyi başa sarar (**Rollback**) ve sanki hiçbir şey olmamış gibi tertemiz kalır.\n\nBu garanti olmasaydı, aynı anda binlerce kişinin bilet aldığı veya ödeme yaptığı hiçbir finansal ya da e-ticaret uygulamasını güvenle çalıştıramazdık.',
+        en: 'Suppose transferring $500 requires two steps: deduct $500 from Alice, then add $500 to Bob. If power cuts out right after the deduction, $500 vanishes into thin air!\n\nA **Transaction** bundles related steps into a single indivisible unit. Its rule is simple: either every step succeeds and seals permanently (**Commit**), or any failure automatically undoes all partial edits (**Rollback**) so the database stays clean.\n\nWithout this guarantee, concurrent payments, inventory reservations, and account transfers would constantly leak money or corrupt shared state.',
       },
       analogy: {
         title: { tr: 'Kargo Teslimatı: İki İmza Olmadan Para Geçmez', en: 'Escrow Contract: All or Nothing' },
@@ -360,8 +380,18 @@ SELECT id, email FROM users WHERE email = 'ada@cs.dev';`,
     },
     engineering: {
       explanation: {
-        tr: '**A**tomicity (ya hep ya hiç), **C**onsistency (kısıt ihlali yok), **I**solation (eşzamanlı işlemler birbirini bozmaz — **MVCC** snapshot veya kilitler), **D**urability (**WAL — Write-Ahead Logging** ile elektrik kesilse de veri kaybolmaz).',
-        en: '**A**tomicity (all-or-nothing), **C**onsistency (invariants hold), **I**solation (concurrent transactions don’t corrupt each other via **MVCC** or locks), **D**urability (**Write-Ahead Log** survives crashes).',
+        tr: '**Temel Mekanizma (ACID):** **Atomicity (Bölünmezlik)** çok adımlı işlerin ya hep ya hiç olmasını, **Consistency (Tutarlılık)** şema ve iş kurallarının (`CHECK`, `FOREIGN KEY`) asla bozulmamasını, **Isolation (Yalıtım)** eşzamanlı işlemlerin birbirinin yarım halini görmemesini, **Durability (Kalıcılık)** ise onaylanan verinin elektrik gitse bile silinmemesini sağlar.\n\n**Perde Arkasında Adım Adım:** `BEGIN` ile başlayan bir transaction içindeki değişiklikler önce kalıcı günlük dosyasına (**Write-Ahead Log — WAL**) eklenir. Eşzamanlı kullanıcıların birbirini kilitlememesi için modern motorlar **MVCC (Multi-Version Concurrency Control)** kullanır: güncellenen satırın eski sürümü saklanır, böylece başka bir sorgu kendi başlangıç anındaki tutarlı fotoğrafı okur; `COMMIT` geldiğinde WAL `fsync` ile diske mühürlenir.\n\n**Ölçek ve Pratik Etki:** Yüksek trafikli sistemlerde `Read Committed`, `Repeatable Read` ve `Serializable` gibi izolasyon seviyeleri arasında bilinçli seçim yapılır. Katı seviyeler yarış koşullarını tamamen önler ama çakışma anında uygulama katmanının işlemi yeniden denemesini (**Retry**) gerektirir.',
+        en: '**Core Mechanism (ACID):** **Atomicity** enforces all-or-nothing execution; **Consistency** guarantees constraints (`CHECK`, `FOREIGN KEY`) remain valid; **Isolation** hides half-finished edits from concurrent sessions; **Durability** ensures committed writes survive crashes.\n\n**Under the Hood Step-by-Step:** Inside `BEGIN ... COMMIT`, edits first append to the **Write-Ahead Log (WAL)**. To keep concurrent readers from blocking writers, engines use **MVCC (Multi-Version Concurrency Control)**, preserving row snapshots while changes are in flight; on `COMMIT`, an `fsync` seals the WAL record onto durable storage.\n\n**Scale & Practical Impact:** Engineers balance safety and throughput via isolation levels (`Read Committed`, `Repeatable Read`, `Serializable`). Stricter isolation prevents subtle concurrency races at the cost of occasional abort-and-retry loops in application code.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Para transferi, stok düşümü, sipariş oluşturma ve birbirine bağlı birden fazla tabloyu tutarlı güncellemen gereken her iş akışında mutlaka Transaction kullan.',
+          en: 'Wrap every multi-step mutation involving balances, inventory, bookings, or cross-table invariants inside an ACID transaction.',
+        },
+        avoidWhen: {
+          tr: 'Dış HTTP API çağrısı veya e-posta gönderimi gibi saniyeler sürebilen ağ işlemlerini açık bir veritabanı Transaction’ı içinde tutma; bu durum bağlantıları ve satır kilitlerini uzun süre rehin alır.',
+          en: 'Never hold a database transaction open across slow external HTTP calls or email sends, as it pins connection pools and row locks for seconds.',
+        },
       },
       tradeoffs: {
         tr: 'En katı izolasyon seviyesi (`Serializable`) tüm anomalileri önler ama çakışan transaction’ları sık sık iptal/retry ettirir; çoğu veritabanı performans için `Read Committed` veya `Repeatable Read` varsayar.',
@@ -465,8 +495,8 @@ COMMIT;`,
     tags: ['nosql', 'mongodb', 'document', 'key-value', 'dynamodb', 'vector db', 'pinecone', 'sharding'],
     intuition: {
       explanation: {
-        tr: 'İlişkisel SQL çoğu iş için harikadır, ama her veri düzenli dikdörtgen tablolara sığmaz. Bazen her ürünün bambaşka özellikleri olan bir JSON belgesi (**Document — MongoDB**), bazen sadece anahtar-değer (**Key-Value — Redis/DynamoDB**), bazen de yapay zekanın anlam koordinatları (**Vector DB**) saklamak istersin.',
-        en: 'Relational tables fit most data, yet not everything is a neat spreadsheet. Sometimes you want nested product JSON (**Document — MongoDB**), raw speed lookups (**Key-Value — DynamoDB**), wide time-series (**Column**), or AI meaning coordinates (**Vector DB**).',
+        tr: 'İlişkisel SQL tabloları pek çok iş için idealdir, fakat dünyadaki her veri düzenli dikdörtgen satır ve sütunlara kolayca sığmaz. Örneğin bir e-ticaret kataloğunda tişörtün bedeni ve rengi varken, dizüstü bilgisayarın işlemcisi, ekran kartı ve batarya kapasitesi vardır; her kategori için yüzlerce boş sütun açmak kullanışsızdır.\n\n**NoSQL** veritabanları tam bu farklı ihtiyaçlar için doğmuştur: bazen iç içe geçmiş esnek JSON belgeleri (**Document — MongoDB**), bazen tek bir anahtarla mikrosaniyede okunan değerler (**Key-Value — DynamoDB/Redis**), bazen de yapay zekanın metinlerden çıkardığı anlam koordinatları (**Vector DB**) saklanır.\n\nAyrıca tek bir sunucunun disk ve yazma sınırını aşan dev uygulamalarda NoSQL sistemleri veriyi baştan birden fazla makineye bölerek (**Sharding**) kolayca yatay büyüme sağlar.',
+        en: 'Relational tables fit structured business records well, yet not every dataset looks like a neat uniform spreadsheet. In a product catalog, a t-shirt has size and fabric while a laptop has CPU, RAM, and battery specs—forcing all of them into identical columns leaves most cells empty.\n\n**NoSQL** databases trade rigid tables for specialized shapes: flexible nested JSON objects (**Document — MongoDB**), ultra-fast lookups by ID (**Key-Value — DynamoDB/Redis**), massive time-series (**Wide-Column**), or AI meaning coordinates (**Vector DB**).\n\nJust as importantly, many NoSQL engines are designed from day one to split data cleanly across dozens of commodity servers (**Sharding**) when traffic outgrows a single machine.',
       },
       analogy: {
         title: { tr: 'Klasör Dolabı vs Etiketli Kutular', en: 'Uniform Filing Forms vs Flexible Folders' },
@@ -478,8 +508,18 @@ COMMIT;`,
     },
     engineering: {
       explanation: {
-        tr: '4 ana NoSQL ailesi: 1) **Key-Value** (Redis, DynamoDB), 2) **Document** (MongoDB), 3) **Wide-Column** (Cassandra — yüksek yazma & Sharding), 4) **Graph & Vector** (Neo4j, pgvector/Qdrant — HNSW ile en yakın komşu araması). Yatay ölçekleme için **Sharding** (veriyi anahtar hash’ine göre sunuculara bölme) kullanılır.',
-        en: 'Four families: **Key-Value** (Redis, DynamoDB), **Document** (MongoDB), **Wide-Column** (Cassandra), and **Graph/Vector** (Neo4j, Qdrant/pgvector using HNSW). Horizontal scale relies on **Sharding** partitions across nodes.',
+        tr: '**Temel Aileler:** NoSQL dört ana mimariye ayrılır: 1) **Key-Value** (Redis, DynamoDB) anahtar hash’i ile `O(1)` erişim sunar; 2) **Document** (MongoDB, Firestore) JSON/BSON belgelerini kendi içinde indeksler; 3) **Wide-Column** (Cassandra, ScyllaDB) lidersiz (**Leaderless**) düğümler ve LSM-Tree ile devasa yazma yükünü taşır; 4) **Graph & Vector** (Neo4j, Qdrant/pgvector) ağ ilişkilerini veya **HNSW** grafıyla en yakın anlamsal komşuları arar.\n\n**Perde Arkasında Dağıtım (Sharding & Replication):** Yatay ölçekleme için veri, seçilen bir bölümleme anahtarına (**Partition / Shard Key**) göre sunuculara dağıtılır. Örneğin `Consistent Hashing` halkası yeni sunucu eklendiğinde taşınan veri miktarını en aza indirir ve her parça yüksek erişilebilirlik için genellikle 3 düğüme kopyalanır.\n\n**Ölçek ve Pratik Etki:** Şema kontrolünü (`Schema-on-Read`) uygulama katmanına devretmek ilk geliştirme hızını artırır, ancak tablolar arası `JOIN` gereksinimi doğduğunda ilişkisel SQL (ve PostgreSQL’in `JSONB` + `pgvector` hibrit yetenekleri) çoğu ekipte çok daha az karmaşıklık üretir.',
+        en: '**Four Core Families:** NoSQL spans four distinct engines: **Key-Value** (Redis, DynamoDB) for `O(1)` hash lookups; **Document** (MongoDB, Firestore) indexing nested JSON/BSON trees; **Wide-Column** (Cassandra, ScyllaDB) pairing leaderless nodes with LSM-Trees for massive ingest; and **Graph/Vector** (Neo4j, Qdrant/pgvector) traversing edges or **HNSW** similarity graphs.\n\n**Under the Hood (Sharding & Replication):** To scale horizontally beyond one server, rows are routed across nodes by a **Partition (Shard) Key**—often using **Consistent Hashing** so adding nodes moves minimal data—while replicating each shard across 3 machines for fault tolerance.\n\n**Scale & Practical Impact:** Deferring schema checks to read time (**Schema-on-Read**) speeds early prototyping, though modern PostgreSQL (`JSONB` + `pgvector`) covers many hybrid document/vector workloads without operating a separate cluster.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Heterojen JSON belgeleri, aşırı yüksek yazma hacimli sensör/telemetri akışları, basit anahtar-değer ölçeklemesi veya AI embedding vektör araması (RAG) gerektiğinde seç.',
+          en: 'Choose when storing polymorphic JSON documents, ingesting extreme write volumes, scaling simple key-value lookups horizontally, or running AI vector similarity search.',
+        },
+        avoidWhen: {
+          tr: 'Veriler arasında çoklu tablo `JOIN`’i, katı finansal ACID tutarlılığı ve sık değişen ad-hoc analitik raporlama gereken projelerde sırf trend diye ilişkisel SQL’den vazgeçme.',
+          en: 'Avoid picking Document/KV NoSQL for heavily interconnected business domains requiring multi-entity `JOIN`s and strict relational constraints.',
+        },
       },
       tradeoffs: {
         tr: 'Şemasızlık hızlı başlangıç verir ama veri kalitesi kontrolünü uygulama koduna yükler; ilişkili (JOIN gereken) verileri NoSQL’de tutmak veri çoğaltmaya ve senkronizasyon yüküne yol açar.',
@@ -583,8 +623,8 @@ COMMIT;`,
     tags: ['cache', 'redis', 'cdn', 'ttl', 'lru', 'cache invalidation', 'önbellek'],
     intuition: {
       explanation: {
-        tr: 'Bir haber sitesinin ana sayfasını aynı dakikada 100.000 kişi açıyorsa, veritabanına 100.000 kez aynı ağır sorguyu sormak çılgınlıktır! Cevabı bir kez hesaplayıp süper hızlı RAM deposuna (**Redis**) koyarsın; sonraki 99.999 kişi cevabı mikrosaniyede oradan alır.',
-        en: 'If 100,000 users open a homepage every minute, running the same heavy SQL query 100,000 times melts your DB. Compute it once, store it in RAM (**Redis**), and serve the next 99,999 users in under a millisecond.',
+        tr: 'Bir haber sitesinin ana sayfasını aynı dakikada 100.000 kişi açtığında, herkesin gördüğü son dakika listesi aslında aynıdır. Buna rağmen veritabanına 100.000 kez aynı ağır `SELECT` + `JOIN` sorgusunu yollamak sunucuyu dakikalar içinde kilitler.\n\n**Önbellekleme (Caching)**, sık sorulan ve maliyeti yüksek sonuçları diske inmeden doğrudan süper hızlı geçici bellekte (**RAM — Redis**) saklama sanatıdır. Cevabı bir kez hesaplayıp RAM’e koyarsın; sonraki 99.999 istek veritabanına hiç uğramadan yanıtı 1 milisaniyenin altında alır.\n\nElbette hız ücretsiz değildir: asıl veritabanındaki bilgi değiştiğinde önbellekteki kopyanın da güncellenmesi veya süresinin dolması (**TTL — Time-To-Live**) gerekir; aksi halde kullanıcılar birkaç saniye veya dakika boyunca eski veriyi görmeye devam eder.',
+        en: 'When 100,000 visitors load the same homepage in a single minute, running the exact same heavy SQL query 100,000 times will quickly overwhelm your database disk and CPU.\n\n**Caching** keeps the computed answers for frequent reads inside ultra-fast memory (**RAM — Redis**). You compute the query once, park the result in RAM, and serve the next 99,999 requests in under a millisecond without touching disk.\n\nThe classic catch is freshness: whenever the underlying database row changes, the cached copy must either expire via a **TTL (Time-To-Live)** or be explicitly invalidated so users do not read stale data.',
       },
       analogy: {
         title: { tr: 'Kütüphane Masasındaki Hazır Fotokopi', en: 'Desk Reference Cheat-Sheet' },
@@ -596,8 +636,18 @@ COMMIT;`,
     },
     engineering: {
       explanation: {
-        tr: 'En yaygın desen **Cache-Aside (Lazy Loading)**: Önce Redis’e bak -> Cache Hit ise dön; Cache Miss ise DB’den oku, Redis’e `TTL` ile yaz ve dön. Bellek dolduğunda **LRU (Least Recently Used)** veya **LFU** ile eski anahtarlar atılır.',
-        en: 'The standard **Cache-Aside** pattern: check Redis -> on Hit return immediately; on Miss query DB, populate Redis with a `TTL`, and return. Full caches evict old keys via **LRU** or **LFU**.',
+        tr: '**Temel Desen (Cache-Aside / Lazy Loading):** Uygulama önce Redis’e sorar. Veri bellekte varsa (**Cache Hit**) doğrudan ~0.5 ms’de döner; yoksa (**Cache Miss**) ana veritabanından okur, sonucu bir **TTL (Time-To-Live)** süresiyle Redis’e yazar ve yanıtı döner.\n\n**Bellek Yönetimi ve Atım (Eviction):** RAM sınırlı ve pahalı olduğu için önbellek dolduğunda hangi anahtarın silineceğine karar verilmelidir. **LRU (Least Recently Used)** en uzun süredir dokunulmayanı, **LFU (Least Frequently Used)** ise en az sıklıkla sorulanı atar; Redis bu yapıları bellek içi **Hash Tablosu** üzerinde `O(1)` hızında yönetir.\n\n**Ölçek ve Pratik Etki:** Doğru kurulan bir önbellek katmanı (CDN + Redis) ana veritabanı yükünü %80–95 oranında azaltır. Ancak sıcak bir anahtarın TTL’i bittiği saniye binlerce isteğin aynı anda DB’ye saldırmasını (**Cache Stampede**) önlemek için istek birleştirme (**Singleflight**) veya rastgele TTL sapması (**Jitter**) eklenmelidir.',
+        en: '**Core Pattern (Cache-Aside):** The API checks Redis first. On a **Cache Hit**, it replies in ~0.5 ms; on a **Cache Miss**, it queries the primary database, writes the payload back into Redis with a **TTL (Time-To-Live)**, and returns the response.\n\n**Eviction Policies:** Because RAM is finite, full caches evict older entries using **LRU (Least Recently Used)** or **LFU (Least Frequently Used)** policies, backed by in-memory **Hash Tables** for `O(1)` lookups.\n\n**Scale & Practical Impact:** Combining edge CDN caching with Redis routinely cuts primary database load by 80–95%. To prevent **Cache Stampedes** when a hot key expires under heavy traffic, engineers coalesce concurrent misses (**Singleflight**) and add random **TTL Jitter**.',
+      },
+      whenToUse: {
+        useWhen: {
+          tr: 'Okuma/yazma oranı yüksek sıcak verilerde, kullanıcı oturumlarında, Rate Limiter sayaçlarında ve pahalı hesaplama/sorgu sonuçlarını hızlandırmak istediğinde kullan.',
+          en: 'Deploy for read-heavy hot endpoints, session stores, sliding-window rate limiters, and expensive aggregations tolerant of brief staleness.',
+        },
+        avoidWhen: {
+          tr: 'Banka bakiyesi gibi her milisaniyede kesin güncel kalması gereken finansal doğrulamalarda veya neredeyse hiç tekrar okunmayan benzersiz verilerde önbellek katmanı ekleme.',
+          en: 'Avoid serving stale cached values for strict financial balance checks or caching one-off unrepeated queries that just pollute RAM.',
+        },
       },
       tradeoffs: {
         tr: 'Önbellek hız ve maliyet tasarrufu sağlar ama tutarsızlık (bayat veri / stale read) riskini getirir. TTL çok kısa olursa veritabanı yükü artar; çok uzun olursa eski veri görünür.',

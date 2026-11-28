@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-11-28
+
+### Added
+- **Unified Mouse Wheel Zoom + Auto Trackpad Pan (`src/lib/inputMode.ts`, `AtlasCanvas.tsx`):** Automatically distinguishes discrete mouse-wheel notches (crisp cursor-centered zoom) from two-finger trackpad scroll streams (2D pan) and `ctrlKey` pinch-to-zoom, alongside a bottom-left `Auto / Mouse / Trackpad` override switcher persisted to `localStorage` and unit-tested in `src/lib/__tests__/inputMode.test.ts`.
+- **Horizontally Resizable Slide-Over Drawer (`ConceptDrawer.tsx`):** Added left-edge drag handle (`440px–1080px`, `localStorage`-persisted) plus a 1-click header **Widen / Restore** toggle (`Maximize2`/`Minimize2`).
+- **Focused Engineering Mode + Decision Guide (`whenToUse`):** Removed `In One Sentence`, `Real-World Examples`, and `Prerequisites` redundancy from **Engineering Mode**, added a structured 2-column **Engineering Decision Guide (*Use When / Avoid When*)**, and rendered `\n\n`-separated multi-paragraph explanations across both modes.
+- **Deep Multi-Paragraph Pedagogical Rewrite Across All 151 Nodes:** Expanded `intuition.explanation` (2–3 clear beginner paragraphs) and `engineering.explanation` (3–4 structured step-by-step paragraphs explaining every technical term in plain engineering prose) plus `engineering.whenToUse` on every depth `>= 2` concept, enforced programmatically by `atlasIntegrity.test.ts`.
+
 ## [0.5.0] - 2026-11-27
 
 ### Added

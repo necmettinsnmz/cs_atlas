@@ -5,7 +5,6 @@ import {
   BackgroundVariant,
   Controls,
   MiniMap,
-  PanOnScrollMode,
   useReactFlow,
   type NodeTypes,
   type EdgeTypes,
@@ -14,6 +13,13 @@ import { NODE_MAP, CHILDREN_MAP } from '../../data';
 import { buildAtlasGraph, type ConceptNodeData } from '../../lib/treeLayout';
 import { getPillarMeta } from '../../lib/pillars';
 import { t, UI_TEXT } from '../../lib/i18n';
+import {
+  isMouseWheelEvent,
+  loadInputMode,
+  saveInputMode,
+  type CanvasInputMode,
+  type WheelLikeEvent,
+} from '../../lib/inputMode';
 import { useAtlasStore } from '../../store/useAtlasStore';
 import { ConceptTreeNode } from './ConceptTreeNode';
 import { BridgePortalNode } from './BridgePortalNode';
@@ -44,6 +50,12 @@ export function AtlasCanvas() {
   const { setCenter, fitView, getViewport, setViewport } = useReactFlow();
   const containerRef = useRef<HTMLDivElement>(null);
   const [spaceHeld, setSpaceHeld] = useState(false);
+  const [inputMode, setInputMode] = useState<CanvasInputMode>(() => loadInputMode());
+
+  const handleModeChange = (mode: CanvasInputMode) => {
+    setInputMode(mode);
+    saveInputMode(mode);
+  };
 
   // Spacebar + drag 360-degree panning (bypasses Windows Precision Touchpad wheel axis-locking)
   useEffect(() => {
@@ -105,43 +117,81 @@ export function AtlasCanvas() {
     ],
   );
 
-  // High-sensitivity trackpad pinch-to-zoom (ctrlKey wheel) while two-finger scroll pans smoothly
+  // Unified capture-phase wheel handler:
+  // 1) ctrlKey pinch -> sensitive cursor-centered zoom
+  // 2) discrete mouse wheel (or Mouse mode) -> crisp cursor-centered zoom
+  // 3) trackpad two-finger scroll (or Trackpad mode / Shift+wheel) -> 2D pan
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
     const onWheelCapture = (e: WheelEvent) => {
-      // Only intercept pinch-zoom (ctrlKey=true on Windows/macOS trackpads & Ctrl+wheel)
-      if (!e.ctrlKey) return;
       const targetEl = e.target as HTMLElement | null;
-      if (targetEl?.closest('.nowheel')) return;
+      if (targetEl?.closest('.nowheel')) {
+        if (e.ctrlKey) {
+          e.preventDefault();
+        }
+        return;
+      }
 
       e.preventDefault();
       e.stopPropagation();
 
       const { x, y, zoom } = getViewport();
-      const rawDelta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-      const clampedDelta = Math.max(-50, Math.min(50, rawDelta));
-      // Responsive zoom sensitivity (~6x snappier than default Windows d3-zoom pinch)
-      const zoomFactor = Math.pow(2, -clampedDelta * 0.022);
-      const nextZoom = Math.min(1.8, Math.max(0.12, zoom * zoomFactor));
 
-      const rect = el.getBoundingClientRect();
-      const cursorX = e.clientX - rect.left;
-      const cursorY = e.clientY - rect.top;
+      const zoomAroundCursor = (zoomFactor: number) => {
+        const nextZoom = Math.min(1.8, Math.max(0.12, zoom * zoomFactor));
+        const rect = el.getBoundingClientRect();
+        const cursorX = e.clientX - rect.left;
+        const cursorY = e.clientY - rect.top;
+        const scaleRatio = nextZoom / zoom;
+        const nextX = cursorX - (cursorX - x) * scaleRatio;
+        const nextY = cursorY - (cursorY - y) * scaleRatio;
+        setViewport({ x: nextX, y: nextY, zoom: nextZoom }, { duration: 0 });
+      };
 
-      const scaleRatio = nextZoom / zoom;
-      const nextX = cursorX - (cursorX - x) * scaleRatio;
-      const nextY = cursorY - (cursorY - y) * scaleRatio;
+      // 1. Trackpad pinch-to-zoom or Ctrl+wheel
+      if (e.ctrlKey) {
+        const rawDelta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        const clampedDelta = Math.max(-50, Math.min(50, rawDelta));
+        zoomAroundCursor(Math.pow(2, -clampedDelta * 0.022));
+        return;
+      }
 
-      setViewport({ x: nextX, y: nextY, zoom: nextZoom }, { duration: 0 });
+      // 2. Discrete mouse wheel zoom (without Shift)
+      const wheelEvent = e as WheelEvent & WheelLikeEvent;
+      const shouldMouseZoom =
+        !e.shiftKey &&
+        (inputMode === 'mouse' || (inputMode === 'auto' && isMouseWheelEvent(wheelEvent)));
+
+      if (shouldMouseZoom && e.deltaY !== 0) {
+        const rawStep = e.deltaMode === 1 ? e.deltaY / 3 : e.deltaY / 100;
+        const clampedStep = Math.max(-2, Math.min(2, rawStep));
+        const step =
+          Math.abs(clampedStep) < 0.6 ? Math.sign(e.deltaY) * 0.85 : clampedStep;
+        zoomAroundCursor(Math.pow(2, -step * 0.24));
+        return;
+      }
+
+      // 3. Trackpad two-finger scroll pan (or Shift+wheel horizontal pan)
+      const deltaNormalize = e.deltaMode === 1 ? 20 : 1;
+      let deltaX = e.deltaX * deltaNormalize;
+      let deltaY = e.deltaY * deltaNormalize;
+      if (e.shiftKey && deltaX === 0) {
+        deltaX = deltaY;
+        deltaY = 0;
+      }
+      setViewport(
+        { x: x - deltaX * 0.9, y: y - deltaY * 0.9, zoom },
+        { duration: 0 },
+      );
     };
 
     el.addEventListener('wheel', onWheelCapture, { capture: true, passive: false });
     return () => {
       el.removeEventListener('wheel', onWheelCapture, { capture: true });
     };
-  }, [getViewport, setViewport]);
+  }, [getViewport, setViewport, inputMode]);
 
   // Smooth camera transitions when focusing, expanding, collapsing (re-centers parent branch), or stepping through a tour
   useEffect(() => {
@@ -206,11 +256,9 @@ export function AtlasCanvas() {
         maxZoom={1.8}
         panOnDrag
         nodesDraggable={false}
-        panOnScroll
-        panOnScrollMode={PanOnScrollMode.Free}
-        panOnScrollSpeed={0.9}
+        panOnScroll={false}
         zoomOnScroll={false}
-        zoomOnPinch
+        zoomOnPinch={false}
         proOptions={{ hideAttribution: true }}
         onPaneClick={() => {
           if (!activeTour) {
@@ -243,9 +291,36 @@ export function AtlasCanvas() {
         )}
       </ReactFlow>
 
+      {/* Compact Mouse vs Trackpad Input Switcher next to Controls */}
+      {!activeTour && (
+        <div className="fixed bottom-4 left-16 z-10 hidden sm:inline-flex items-center rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 p-0.5 shadow-sm backdrop-blur-md text-[11px] font-semibold">
+          {(
+            [
+              { id: 'auto', label: UI_TEXT.inputModeAuto },
+              { id: 'mouse', label: UI_TEXT.inputModeMouse },
+              { id: 'trackpad', label: UI_TEXT.inputModeTrackpad },
+            ] as const
+          ).map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleModeChange(id)}
+              className={[
+                'px-2 py-1 rounded-lg transition-colors cursor-pointer',
+                inputMode === id
+                  ? 'bg-sky-500 text-slate-950 shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200',
+              ].join(' ')}
+            >
+              {t(label, locale)}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Bottom subtle usage hint when nothing is open */}
       {!selectedNodeId && !activeTour && (
-        <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 hidden md:flex items-center px-3.5 py-1.5 rounded-full text-xs bg-white/85 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 backdrop-blur-md shadow-sm">
+        <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 hidden xl:flex items-center px-3.5 py-1.5 rounded-full text-xs bg-white/85 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 backdrop-blur-md shadow-sm">
           {t(UI_TEXT.hintBar, locale)}
         </div>
       )}

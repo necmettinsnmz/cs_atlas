@@ -116,6 +116,10 @@ export interface ConceptNode {
   engineering: {
     explanation: BilingualText;
     complexityOrMetrics?: BilingualText;
+    whenToUse?: {
+      useWhen: BilingualText;
+      avoidWhen: BilingualText;
+    };
     tradeoffs: BilingualText;
     pitfall: BilingualText;
   };

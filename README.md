@@ -9,11 +9,12 @@ CS Atlas; global Computer Science (ACM/IEEE CS2023) ve Türkiye Bilgisayar Mühe
 
 ## Temel Özellikler (Key Features)
 
-- **Yukarıdan Aşağıya 4 Seviyeli Ağaç + Akıllı Kamera + X-Ray Çapraz Bağlantılar:** Kök (`Bilgisayar Bilimi`) düğümünden 9 ana dala, oradan derinleştirilmiş 4. seviye kavramlara kademeli açılan temiz ağaç yerleşimi (`@dagrejs/dagre`). Alt dallar açıldığında açılan dalı, geri kapatıldığında ise bir üstteki dalı otomatik ortalar; dizüstü trackpad'de iki parmak kaydırma, boş alandan veya **`Space + sürükle`** ile her yöne (`360°`) sürükleme haritayı gezdirir, iki parmakla yakınlaştırma (pinch-to-zoom) yüksek hassasiyetle imleç etrafında yakınlaştırır.
-- **151 Düğümlü Çift Dilli İçerik (TR & EN):** 1 kök + 9 ana dal (8 temel CS dalı + *Gerçek Dünya Mühendisliği & Sektör*) + 47 seviye-2 + 67 seviye-3 + 27 seviye-4 kavram; sıfırdan öğretici Sezgi anlatımı, pratik kod/komut örnekleri (`codeSnippet`), **Akılda Kalacak Önemli Noktalar** (`keyTakeaways`) ve popüler araçların **Benzer / İkame Araçlar** (`alternatives`) açıklamalarıyla zenginleştirilmiştir.
-- **Çift Katmanlı Anlatım (Sezgi ↔ Mühendis Modu):**
-  - *Sezgi Modu:* Hiç bilmeyen birine anlatır gibi sade dil, sıfır önkoşulsuz jargon ve günlük hayat analojileri.
-  - *Mühendis Modu:* Karmaşıklık/ölçütler, ödünleşimler (*tradeoffs*), güncel araç örnekleri ve ikameleri (*Linux ↔ Windows/macOS/FreeBSD, Docker ↔ Podman/containerd, PostgreSQL ↔ MySQL/SQLite, Redis ↔ Valkey/Memcached...*) ve *"Bunu bilmezsen ne olur?"* tuzak uyarıları.
+- **Yukarıdan Aşağıya 4 Seviyeli Ağaç + Akıllı Kamera + Akıllı Giriş Modu:** Kök (`Bilgisayar Bilimi`) düğümünden 9 ana dala, oradan 4. seviye kavramlara kademeli açılan temiz ağaç yerleşimi (`@dagrejs/dagre`). **Fare tekerleği** imleç merkezli yakınlaştırır/uzaklaştırır, **trackpad iki parmak** hareketi haritayı kaydırır (alt soldaki `Oto / Fare / Trackpad` anahtarıyla elle kilitlenebilir), boş alandan veya **`Space + sürükle`** ile her yöne (`360°`) kesintisiz sürükleme yapılır.
+- **151 Düğümlü Çift Dilli Derin İçerik (TR & EN):** 1 kök + 9 ana dal (8 temel CS dalı + *Gerçek Dünya Mühendisliği & Sektör*) + 47 seviye-2 + 67 seviye-3 + 27 seviye-4 kavram; tüm düğümlerde çok paragraflı **Sezgi** & adım adım **Mühendis** anlatımları, **Karar Rehberi (*Ne Zaman Kullan / Kaçın?*)**, pratik kod/komut örnekleri (`codeSnippet`), **Akılda Kalacak Önemli Noktalar** ve popüler araçların **Benzer / İkame Araçlar** (`alternatives`) açıklamaları yer alır.
+- **Çift Katmanlı Anlatım & Boyutlandırılabilir Yan Çekmece (`440px–1080px`):**
+  - *Sezgi Modu:* Tek cümlede öz, çok paragraflı sade anlatım, günlük hayat analojisi, güncel örnekler + ikameleri ve önkoşullar.
+  - *Mühendis Modu:* Karmaşık terimleri yığmadan adım adım mekanizma anlatımı, karmaşıklık/ölçütler, **Karar Rehberi**, pratik kod, ödünleşimler (*tradeoffs*) ve *"Bunu bilmezsen ne olur?"* uyarıları.
+  - Sol kenarından sürükleyerek veya başlık butonuyla tek tıkla genişletilebilir (`440px–1080px`).
 - **13 İnteraktif Simülatör & Evrensel Görsel Motor:**
   - `BigOSimulator`, `BinarySearchSimulator`, `StackQueueSimulator`, `HashTableSimulator`, `CpuCycleSimulator`, `TcpHandshakeSimulator`
   - `BTreeSimulator`, `DeadlockSimulator`, `VirtualMemorySimulator`, `GitDagSimulator`, `NeuralNetSimulator`, `PublicKeySimulator`, `CanaryDeploySimulator`
@@ -91,6 +92,7 @@ Yeni bir kavram eklemek için ilgili dalın `src/data/pillars/` dosyasına `Conc
 - [x] **Faz 3 (v0.3.0):** Yıldızlama, 3 durumlu öğrenme takibi, kişisel notlar (`localStorage` + Zod JSON Export/Import), 8 dalı kapsayan 30 Quick Check sezgi sorusu ve müfredat/kariyer filtre lensleri.
 - [x] **Faz 4 / Derinleşme & Trackpad UX (v0.4.0):** 4. seviye uzmanlık kavramları (127 toplam düğüm), `keyTakeaways` & `codeSnippet` blokları, trackpad pan/pinch hassasiyet ayarı ve daraltmada üst dala otomatik odaklama.
 - [x] **Faz 5 / Sektör Gerçekleri, İkame Araçlar & Canary Simülatörü (v0.5.0):** 9. ana dal (*Gerçek Dünya Mühendisliği & Sektör*, 151 toplam düğüm), sıfırdan jargonsuz anlatım, tüm büyük araçlar için açıklamalı *Benzer / İkame Araçlar*, 13. simülatör (`CanaryDeploySimulator`), 4. X-Ray Turu (*Fikirden Canlıya*), *Sektöre Hazırlık* lensi ve `Space + sürükle` 360° kaydırma.
+- [x] **Faz 6 / Fare Tekerleği Zoom, Genişletilebilir Panel & Derin Anlatım (v0.6.0):** Fare tekerleği ile yakınlaştırma + `Oto / Fare / Trackpad` modu, yatay boyutlandırılabilir yan çekmece (`440–1080px`), sadeleştirilmiş Mühendis Modu (**Karar Rehberi** ile) ve 151 düğümün tamamının çok paragraflı adım adım öğretimle derinleştirilmesi.
 
 ---
 
