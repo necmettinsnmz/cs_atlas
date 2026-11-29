@@ -2,7 +2,7 @@ export type Locale = 'tr' | 'en';
 
 export type ReadingMode = 'intuition' | 'engineering';
 
-export type Theme = 'dark' | 'light';
+export type Theme = 'botanical' | 'dark' | 'light';
 
 export type PillarId =
   | 'theory'

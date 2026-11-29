@@ -112,4 +112,7 @@ export const UI_TEXT = {
   inputModeAuto: { tr: 'Oto', en: 'Auto' },
   inputModeMouse: { tr: 'Fare', en: 'Mouse' },
   inputModeTrackpad: { tr: 'Trackpad', en: 'Trackpad' },
+  themeBotanical: { tr: 'Botanik Tema', en: 'Botanical Theme' },
+  themeDark: { tr: 'Koyu Tema', en: 'Dark Theme' },
+  themeLight: { tr: 'Açık Tema', en: 'Light Theme' },
 } as const;

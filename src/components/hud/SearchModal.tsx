@@ -80,7 +80,7 @@ export function SearchModal() {
       onClick={() => setSearchOpen(false)}
     >
       <div
-        className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#11192c] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"
+        className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#11192c] botanical:bg-[#f6ede0] border border-slate-200 dark:border-slate-700 botanical:border-[#bfa688] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800">

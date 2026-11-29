@@ -191,7 +191,7 @@ export function ConceptDrawer() {
           transition={{ type: 'spring', stiffness: 320, damping: 32 }}
           style={isDesktop ? { width: `${drawerWidth}px` } : undefined}
           className={[
-            'fixed top-3 right-3 bottom-3 z-40 w-[calc(100%-1.5rem)] rounded-2xl bg-white/95 dark:bg-[#0f172a]/95 border border-slate-200 dark:border-slate-700/80 shadow-2xl backdrop-blur-xl flex flex-col overflow-hidden',
+            'fixed top-3 right-3 bottom-3 z-40 w-[calc(100%-1.5rem)] rounded-2xl bg-white/95 dark:bg-[#0f172a]/95 botanical:bg-[#f6ede0]/96 border border-slate-200 dark:border-slate-700/80 botanical:border-[#bfa688] shadow-2xl backdrop-blur-xl flex flex-col overflow-hidden',
             isResizing ? 'ring-2 ring-sky-500/40' : '',
           ].join(' ')}
         >
@@ -203,11 +203,11 @@ export function ConceptDrawer() {
             onPointerDown={startResize}
             className="hidden sm:flex items-center justify-center absolute left-0 top-0 bottom-0 w-3 -ml-1 cursor-col-resize z-50 group"
           >
-            <div className="w-1 h-12 rounded-full bg-slate-300/70 dark:bg-slate-600/70 group-hover:bg-sky-500 transition-colors" />
+            <div className="w-1 h-12 rounded-full bg-slate-300/70 dark:bg-slate-600/70 botanical:bg-[#9b8265]/65 group-hover:bg-sky-500 botanical:group-hover:bg-[#3f4637] transition-colors" />
           </div>
 
           {/* Sticky Header */}
-          <div className="px-5 pt-4 pb-3 border-b border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="px-5 pt-4 pb-3 border-b border-slate-200 dark:border-slate-800 botanical:border-[#d9c7af] space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 {/* Ancestor Breadcrumb */}
@@ -231,7 +231,7 @@ export function ConceptDrawer() {
                   <span className={`p-2 rounded-xl shrink-0 ${meta.softBgClass} ${meta.textClass}`}>
                     <PillarIcon name={meta.iconName} className="w-5 h-5" />
                   </span>
-                  <h2 className="font-display font-bold text-lg leading-tight text-slate-900 dark:text-white">
+                  <h2 className="font-display font-bold text-lg leading-tight text-slate-900 dark:text-white botanical:text-[#2e241a]">
                     {t(concept.title, locale)}
                   </h2>
                 </div>
@@ -309,15 +309,15 @@ export function ConceptDrawer() {
             </div>
 
             {/* Intuition vs Engineering Segmented Toggle */}
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-xs font-semibold">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 botanical:bg-[#e8dac6] text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setReadingMode('intuition')}
                 className={[
                   'inline-flex items-center justify-center gap-1.5 py-2 rounded-lg transition-all cursor-pointer',
                   readingMode === 'intuition'
-                    ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-300 shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200',
+                    ? 'bg-white dark:bg-slate-900 botanical:bg-[#3f4637] text-amber-600 dark:text-amber-300 botanical:text-[#f4ead8] shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 botanical:text-[#62503d] hover:text-slate-800 dark:hover:text-slate-200',
                 ].join(' ')}
               >
                 <Lightbulb className="w-3.5 h-3.5" />
@@ -329,8 +329,8 @@ export function ConceptDrawer() {
                 className={[
                   'inline-flex items-center justify-center gap-1.5 py-2 rounded-lg transition-all cursor-pointer',
                   readingMode === 'engineering'
-                    ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-300 shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200',
+                    ? 'bg-white dark:bg-slate-900 botanical:bg-[#3f4637] text-sky-600 dark:text-sky-300 botanical:text-[#f4ead8] shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 botanical:text-[#62503d] hover:text-slate-800 dark:hover:text-slate-200',
                 ].join(' ')}
               >
                 <Wrench className="w-3.5 h-3.5" />

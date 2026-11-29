@@ -66,14 +66,18 @@ function getInitialLocale(): Locale {
 }
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
-  const stored = window.localStorage.getItem('cs-atlas-theme');
-  return stored === 'light' ? 'light' : 'dark';
+  if (typeof window === 'undefined') return 'botanical';
+  const stored = window.localStorage.getItem('cs-atlas-theme-v2');
+  if (stored === 'dark' || stored === 'light' || stored === 'botanical') {
+    return stored;
+  }
+  return 'botanical';
 }
 
 function applyThemeClass(theme: Theme) {
   if (typeof document === 'undefined') return;
   document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.classList.toggle('theme-botanical', theme === 'botanical');
 }
 
 const initialTheme = getInitialTheme();
@@ -104,10 +108,12 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   },
 
   toggleTheme: () => {
-    const next: Theme = get().theme === 'dark' ? 'light' : 'dark';
+    const order: Theme[] = ['botanical', 'dark', 'light'];
+    const current = get().theme;
+    const next = order[(order.indexOf(current) + 1) % order.length];
     applyThemeClass(next);
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('cs-atlas-theme', next);
+      window.localStorage.setItem('cs-atlas-theme-v2', next);
     }
     set({ theme: next });
   },

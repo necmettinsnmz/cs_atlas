@@ -101,7 +101,7 @@ export function ProgressModal() {
       onClick={() => setProgressOpen(false)}
     >
       <div
-        className="w-full max-w-2xl max-h-[88vh] rounded-2xl bg-white dark:bg-[#11192c] border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-2xl max-h-[88vh] rounded-2xl bg-white dark:bg-[#11192c] botanical:bg-[#f6ede0] border border-slate-200 dark:border-slate-700 botanical:border-[#bfa688] shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

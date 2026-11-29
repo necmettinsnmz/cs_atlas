@@ -25,7 +25,7 @@ export function TourOverlay() {
 
   return (
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-2xl">
-      <div className="rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-sky-500/40 shadow-2xl backdrop-blur-md p-4">
+      <div className="rounded-2xl bg-white/95 dark:bg-slate-900/95 botanical:bg-[#f6ede0]/95 border border-sky-500/40 botanical:border-[#bfa688] shadow-2xl backdrop-blur-md p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400">
             <Route className="w-4 h-4" />

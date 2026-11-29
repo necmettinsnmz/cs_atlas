@@ -28,7 +28,7 @@ CS Atlas; global Computer Science (ACM/IEEE CS2023) ve Türkiye Bilgisayar Mühe
   - Her kavram için **Yıldızlama (Bookmark)**, 3 durumlu öğrenme takibi (*Keşfedilmedi / Tekrar Et / Öğrendim*), otomatik kaydedilen **Kişisel Notlar** (`localStorage`) ve **JSON Dışa/İçe Aktarım (Export/Import)** destekli *İlerlemem* paneli.
   - 9 dalın tamamını kapsayan 34 adet **"Kendini Sına (Quick Check)"** sezgi testi.
   - **Müfredat & Kariyer Lensleri (9 Lens):** *1.–4. Sınıf Müfredatı*, *Sadece Yıldızlılarım*, *Backend & Systems*, *AI & ML Mühendisi* ve *Sektöre Hazırlık (Staj & Yeni Mezun)* odak filtreleri.
-- **Akıllı Arama (`Ctrl+K`) & Tema:** Türkçe (`İ/ı` uyumlu), İngilizce, teknoloji adı veya **ikame araç adıyla** (ör. *Podman, Windows, Valkey*) anlık arama; Koyu Atlas / Açık Tema desteği.
+- **Akıllı Arama (`Ctrl+K`) & 3 Tema (Botanik Varsayılan + Koyu + Açık):** Türkçe (`İ/ı` uyumlu), İngilizce, teknoloji adı veya **ikame araç adıyla** (ör. *Podman, Windows, Valkey*) anlık arama; sıcak parşömen + zeytin yeşili kartlı ve organik incelen ahşap dallı **Botanik Tema** (varsayılan) ile **Koyu** ve **Açık** tema geçişi.
 
 ---
 
@@ -93,6 +93,7 @@ Yeni bir kavram eklemek için ilgili dalın `src/data/pillars/` dosyasına `Conc
 - [x] **Faz 4 / Derinleşme & Trackpad UX (v0.4.0):** 4. seviye uzmanlık kavramları (127 toplam düğüm), `keyTakeaways` & `codeSnippet` blokları, trackpad pan/pinch hassasiyet ayarı ve daraltmada üst dala otomatik odaklama.
 - [x] **Faz 5 / Sektör Gerçekleri, İkame Araçlar & Canary Simülatörü (v0.5.0):** 9. ana dal (*Gerçek Dünya Mühendisliği & Sektör*, 151 toplam düğüm), sıfırdan jargonsuz anlatım, tüm büyük araçlar için açıklamalı *Benzer / İkame Araçlar*, 13. simülatör (`CanaryDeploySimulator`), 4. X-Ray Turu (*Fikirden Canlıya*), *Sektöre Hazırlık* lensi ve `Space + sürükle` 360° kaydırma.
 - [x] **Faz 6 / Fare Tekerleği Zoom, Genişletilebilir Panel & Derin Anlatım (v0.6.0):** Fare tekerleği ile yakınlaştırma + `Oto / Fare / Trackpad` modu, yatay boyutlandırılabilir yan çekmece (`440–1080px`), sadeleştirilmiş Mühendis Modu (**Karar Rehberi** ile) ve 151 düğümün tamamının çok paragraflı adım adım öğretimle derinleştirilmesi.
+- [x] **Faz 7 / Botanik Parşömen & Organik Ağaç Dalı Teması (v0.7.0):** Varsayılan 3. tema olarak sıcak parşömen tuval, zeytin yeşili mat düğüm kartları, yumuşak doğa/toprak pastel dal rozetleri, ince filizli ve gövdeden uca incelen kavisli ahşap SVG dallar (`OrganicBranchEdge`).
 
 ---
 

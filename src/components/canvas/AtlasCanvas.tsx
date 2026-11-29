@@ -24,6 +24,7 @@ import { useAtlasStore } from '../../store/useAtlasStore';
 import { ConceptTreeNode } from './ConceptTreeNode';
 import { BridgePortalNode } from './BridgePortalNode';
 import { CrossLinkEdge } from './CrossLinkEdge';
+import { OrganicBranchEdge } from './OrganicBranchEdge';
 
 const nodeTypes: NodeTypes = {
   conceptTree: ConceptTreeNode,
@@ -31,6 +32,7 @@ const nodeTypes: NodeTypes = {
 };
 
 const edgeTypes: EdgeTypes = {
+  organicBranch: OrganicBranchEdge,
   crossLink: CrossLinkEdge,
 };
 
@@ -243,10 +245,16 @@ export function AtlasCanvas() {
     <div
       ref={containerRef}
       className={[
-        'relative w-full h-screen bg-slate-50 dark:bg-[#0b1120] overscroll-none touch-none',
+        'relative w-full h-screen overscroll-none touch-none',
+        theme === 'botanical'
+          ? 'botanical-paper-bg'
+          : 'bg-slate-50 dark:bg-[#0b1120]',
         spaceHeld ? 'space-panning cursor-grab active:cursor-grabbing' : '',
       ].join(' ')}
     >
+      {theme === 'botanical' && (
+        <div className="pointer-events-none fixed inset-0 botanical-grain z-0" />
+      )}
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -268,12 +276,14 @@ export function AtlasCanvas() {
           }
         }}
       >
-        <Background
-          variant={BackgroundVariant.Dots}
-          gap={22}
-          size={1.4}
-          color={theme === 'dark' ? '#1e293b' : '#cbd5e1'}
-        />
+        {theme !== 'botanical' && (
+          <Background
+            variant={BackgroundVariant.Dots}
+            gap={22}
+            size={1.4}
+            color={theme === 'dark' ? '#1e293b' : '#cbd5e1'}
+          />
+        )}
         <Controls position="bottom-left" showInteractive={false} />
         {!activeTour && (
           <MiniMap
@@ -281,13 +291,30 @@ export function AtlasCanvas() {
             pannable
             zoomable
             className="hidden sm:block"
-            bgColor={theme === 'dark' ? '#0f172a' : '#ffffff'}
-            maskColor={theme === 'dark' ? 'rgba(11, 17, 32, 0.72)' : 'rgba(241, 245, 249, 0.72)'}
+            bgColor={
+              theme === 'botanical'
+                ? '#efe4d4'
+                : theme === 'dark'
+                  ? '#0f172a'
+                  : '#ffffff'
+            }
+            maskColor={
+              theme === 'botanical'
+                ? 'rgba(116, 94, 71, 0.38)'
+                : theme === 'dark'
+                  ? 'rgba(11, 17, 32, 0.72)'
+                  : 'rgba(241, 245, 249, 0.72)'
+            }
             nodeColor={(node) => {
-              if (node.type === 'bridgePortal') return '#94a3b8';
+              if (node.type === 'bridgePortal') {
+                return theme === 'botanical' ? '#8f755a' : '#94a3b8';
+              }
               const data = node.data as ConceptNodeData | undefined;
-              if (!data?.concept) return '#38bdf8';
-              return getPillarMeta(data.concept.pillarId).accentHex;
+              if (!data?.concept) {
+                return theme === 'botanical' ? '#49523f' : '#38bdf8';
+              }
+              const meta = getPillarMeta(data.concept.pillarId);
+              return theme === 'botanical' ? meta.botanicalHex : meta.accentHex;
             }}
           />
         )}
@@ -295,7 +322,7 @@ export function AtlasCanvas() {
 
       {/* Compact Mouse vs Trackpad Input Switcher next to Controls */}
       {!activeTour && (
-        <div className="fixed bottom-4 left-16 z-10 hidden sm:inline-flex items-center rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 p-0.5 shadow-sm backdrop-blur-md text-[11px] font-semibold">
+        <div className="fixed bottom-4 left-16 z-10 hidden sm:inline-flex items-center rounded-xl bg-white/90 dark:bg-slate-900/90 botanical:bg-[#f4eadc]/92 border border-slate-200 dark:border-slate-700/80 botanical:border-[#bfa789] p-0.5 shadow-sm backdrop-blur-md text-[11px] font-semibold">
           {(
             [
               { id: 'auto', label: UI_TEXT.inputModeAuto },
@@ -310,8 +337,8 @@ export function AtlasCanvas() {
               className={[
                 'px-2 py-1 rounded-lg transition-colors cursor-pointer',
                 inputMode === id
-                  ? 'bg-sky-500 text-slate-950 shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200',
+                  ? 'bg-sky-500 text-slate-950 botanical:bg-[#49523f] botanical:text-[#f5ede0] shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 botanical:text-[#63513e] hover:text-slate-800 dark:hover:text-slate-200 botanical:hover:text-[#352b20]',
               ].join(' ')}
             >
               {t(label, locale)}
@@ -322,7 +349,7 @@ export function AtlasCanvas() {
 
       {/* Bottom subtle usage hint when nothing is open */}
       {!selectedNodeId && !activeTour && (
-        <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 hidden xl:flex items-center px-3.5 py-1.5 rounded-full text-xs bg-white/85 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 backdrop-blur-md shadow-sm">
+        <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 hidden xl:flex items-center px-3.5 py-1.5 rounded-full text-xs bg-white/85 dark:bg-slate-900/85 botanical:bg-[#f4eadc]/90 border border-slate-200 dark:border-slate-800 botanical:border-[#bfa789] text-slate-600 dark:text-slate-300 botanical:text-[#4e3f30] backdrop-blur-md shadow-sm">
           {t(UI_TEXT.hintBar, locale)}
         </div>
       )}

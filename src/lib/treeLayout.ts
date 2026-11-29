@@ -34,6 +34,14 @@ export interface CrossLinkEdgeData extends Record<string, unknown> {
   isTourEdge?: boolean;
 }
 
+export interface TreeBranchEdgeData extends Record<string, unknown> {
+  depth: number;
+  pillarColor: string;
+  botanicalColor: string;
+  isDimmed: boolean;
+  isHighlighted: boolean;
+}
+
 export function getNodeDimensions(depth: number): { width: number; height: number } {
   if (depth === 0) return { width: 310, height: 96 };
   if (depth === 1) return { width: 256, height: 102 };
@@ -131,7 +139,7 @@ export function buildAtlasGraph({
   g.setGraph({
     rankdir: 'TB',
     nodesep: 38,
-    ranksep: 96,
+    ranksep: 116,
     marginx: 48,
     marginy: 48,
   });
@@ -253,12 +261,23 @@ export function buildAtlasGraph({
     });
   }
 
+  const ancestorNodeIds = new Set<string>();
+  if (selectedNodeId) {
+    let curr: ConceptNode | undefined = nodeMap[selectedNodeId];
+    while (curr) {
+      ancestorNodeIds.add(curr.id);
+      curr = curr.parentId ? nodeMap[curr.parentId] : undefined;
+    }
+  }
+
   const edges: Edge[] = [];
   for (const id of visibleIds) {
     const concept = nodeMap[id];
     if (!concept || !concept.parentId || !visibleSet.has(concept.parentId)) continue;
 
-    const pillarColor = getPillarMeta(concept.pillarId).accentHex;
+    const pillarMeta = getPillarMeta(concept.pillarId);
+    const isHighlighted =
+      selectedNodeId !== null && ancestorNodeIds.has(id) && ancestorNodeIds.has(concept.parentId);
     const isDimmed =
       (activeTour !== null && !tourStepMap.has(id)) ||
       (selectedNodeId !== null &&
@@ -266,7 +285,8 @@ export function buildAtlasGraph({
         crossLinkSpecs.length > 0 &&
         selectedNodeId !== id &&
         selectedNodeId !== concept.parentId &&
-        !crossLinkedNodeIds.has(id));
+        !crossLinkedNodeIds.has(id) &&
+        !isHighlighted);
 
     edges.push({
       id: `tree-${concept.parentId}-${id}`,
@@ -274,9 +294,16 @@ export function buildAtlasGraph({
       target: id,
       sourceHandle: 'bottom',
       targetHandle: 'top',
-      type: 'smoothstep',
+      type: 'organicBranch',
+      data: {
+        depth: concept.depth,
+        pillarColor: pillarMeta.accentHex,
+        botanicalColor: pillarMeta.botanicalHex,
+        isDimmed,
+        isHighlighted,
+      } satisfies TreeBranchEdgeData,
       style: {
-        stroke: pillarColor,
+        stroke: pillarMeta.accentHex,
         strokeWidth: concept.depth === 1 ? 2.2 : 1.75,
         opacity: isDimmed ? 0.25 : 0.65,
       },

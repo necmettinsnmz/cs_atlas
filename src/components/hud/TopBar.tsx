@@ -14,6 +14,7 @@ import {
   Filter,
   Star,
   Award,
+  TreePine,
 } from 'lucide-react';
 import { ALL_NODES, ATLAS_LENSES, GUIDED_TOURS, LENS_MAP } from '../../data';
 import { t, UI_TEXT } from '../../lib/i18n';
@@ -75,31 +76,31 @@ export function TopBar() {
   return (
     <header className="fixed top-3 left-3 right-3 z-30 pointer-events-none flex flex-wrap items-center justify-between gap-2">
       {/* Brand Pill */}
-      <div className="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-md shadow-lg">
-        <div className="p-1.5 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400">
+      <div className="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 botanical:bg-[#f4eadc]/92 border border-slate-200 dark:border-slate-800 botanical:border-[#bfa789] backdrop-blur-md shadow-lg">
+        <div className="p-1.5 rounded-xl bg-sky-500/15 botanical:bg-[#3f4637] text-sky-600 dark:text-sky-400 botanical:text-[#e8d9c3]">
           <Compass className="w-5 h-5" />
         </div>
         <div className="leading-tight">
-          <div className="font-display font-bold text-sm text-slate-900 dark:text-white tracking-tight">
+          <div className="font-display font-bold text-sm text-slate-900 dark:text-white botanical:text-[#2f261c] tracking-tight">
             {t(UI_TEXT.appTitle, locale)}
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 hidden xl:block">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 botanical:text-[#6a5743] hidden xl:block">
             {t(UI_TEXT.appSubtitle, locale)}
           </div>
         </div>
       </div>
 
       {/* Controls Pill */}
-      <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur-md shadow-lg">
+      <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 botanical:bg-[#f4eadc]/92 border border-slate-200 dark:border-slate-800 botanical:border-[#bfa789] backdrop-blur-md shadow-lg">
         {/* Search Trigger (Ctrl+K) */}
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 botanical:bg-[#e8dac5] botanical:hover:bg-[#dfd0b8] text-slate-700 dark:text-slate-200 botanical:text-[#3b3024] transition-colors cursor-pointer"
         >
           <Search className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">{t(UI_TEXT.searchTrigger, locale)}</span>
-          <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-500">
+          <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-slate-900 botanical:bg-[#f7efe3] border border-slate-300 dark:border-slate-700 botanical:border-[#c5ae90] text-slate-500 botanical:text-[#6a5844]">
             Ctrl+K
           </kbd>
         </button>
@@ -295,18 +296,18 @@ export function TopBar() {
           <span className="hidden xl:inline">{t(UI_TEXT.expandAllBtn, locale)}</span>
         </button>
 
-        <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-0.5 hidden sm:block" />
+        <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 botanical:bg-[#c8b295] mx-0.5 hidden sm:block" />
 
         {/* TR / EN Segmented Switch */}
-        <div className="flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 text-xs font-semibold">
+        <div className="flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 botanical:bg-[#e8dac5] p-0.5 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setLocale('tr')}
             className={[
               'px-2 py-1 rounded-lg transition-colors cursor-pointer',
               locale === 'tr'
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
-                : 'text-slate-500 dark:text-slate-400',
+                ? 'bg-white dark:bg-slate-700 botanical:bg-[#3f4637] text-slate-900 dark:text-white botanical:text-[#f5ede0] shadow-sm'
+                : 'text-slate-500 dark:text-slate-400 botanical:text-[#665441]',
             ].join(' ')}
           >
             TR
@@ -317,22 +318,35 @@ export function TopBar() {
             className={[
               'px-2 py-1 rounded-lg transition-colors cursor-pointer',
               locale === 'en'
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
-                : 'text-slate-500 dark:text-slate-400',
+                ? 'bg-white dark:bg-slate-700 botanical:bg-[#3f4637] text-slate-900 dark:text-white botanical:text-[#f5ede0] shadow-sm'
+                : 'text-slate-500 dark:text-slate-400 botanical:text-[#665441]',
             ].join(' ')}
           >
             EN
           </button>
         </div>
 
-        {/* Theme Toggle */}
+        {/* Theme Toggle (Botanical -> Dark -> Light) */}
         <button
           type="button"
           aria-label="Toggle theme"
+          title={
+            theme === 'botanical'
+              ? t(UI_TEXT.themeBotanical, locale)
+              : theme === 'dark'
+                ? t(UI_TEXT.themeDark, locale)
+                : t(UI_TEXT.themeLight, locale)
+          }
           onClick={toggleTheme}
-          className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 p-1.5 rounded-xl text-slate-600 dark:text-slate-300 botanical:text-[#3f4637] hover:bg-slate-100 dark:hover:bg-slate-800 botanical:hover:bg-[#e5d6c1] transition-colors cursor-pointer"
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          {theme === 'botanical' ? (
+            <TreePine className="w-4 h-4" />
+          ) : theme === 'dark' ? (
+            <Moon className="w-4 h-4" />
+          ) : (
+            <Sun className="w-4 h-4" />
+          )}
         </button>
       </div>
     </header>

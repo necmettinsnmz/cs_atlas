@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-11-29
+
+### Added
+- **Botanical Parchment & Organic Tree-Branch Theme (Default 3rd Theme):** Added `'botanical'` alongside `'dark'` and `'light'` (`cs-atlas-theme-v2` persistence + 3-way `TreePine -> Moon -> Sun` switcher in `TopBar`), featuring warm radial parchment paper grain background, matte forest-olive node cards (`#3e4535`), warm cream `+N` expand pills, pastel earth-tone pillar icon accents (`botanicalHex`), and matching warm surfaces across `TopBar`, `ConceptDrawer`, `BridgePortalNode`, `CrossLinkEdge`, `MiniMap`, `SearchModal`, `ProgressModal`, and `TourOverlay`.
+- **Custom Tapered Organic Branch Edges (`src/lib/branchPath.ts`, `OrganicBranchEdge.tsx`):** Replaced flat tree lines in Botanical mode with cubic Bézier tapered woody branch polygons tapering smoothly by tree depth (`14.5px -> 4.2px` trunk limbs down to `5.8px -> 1.9px` leaves), sunlit bark centerline highlights, deterministic mini-twigs on upper limbs, 60fps offset ground shadows, and ancestor-path highlighting on node selection.
+- **Branch Geometry Tests:** Added `src/lib/__tests__/branchPath.test.ts` validating closed ribbon generation, zero-`dx` vertical edge safety, and deterministic twigs.
+
 ## [0.6.1] - 2026-11-28
 
 ### Fixed
