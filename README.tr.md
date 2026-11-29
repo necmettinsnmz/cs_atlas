@@ -15,7 +15,7 @@
 
 <br />
 
-<img src="docs/screenshots/overview.png" alt="CS Atlas — Botanik Ağaç Haritası Genel Görünümü" width="100%" />
+<img src="docs/screenshots/overview.jpg" alt="CS Atlas — Botanik Ağaç Haritası Genel Görünümü" width="100%" />
 
 </div>
 
@@ -29,7 +29,7 @@
 - **151 Çift Dilli Kavram (`EN` / `TR`):** Tek tıkla dil değişimiyle `1` kök düğüm, `9` ana dal, `47` seviye-2 temel konu, `67` seviye-3 derinleşme ve `27` seviye-4 uzmanlık kavramı.
 
 <div align="center">
-  <img src="docs/screenshots/engineering-drawer.png" alt="CS Atlas — Mühendis Modu Çekmecesi, Alt Başlıklar ve Karar Rehberi" width="100%" />
+  <img src="docs/screenshots/engineering-drawer.jpg" alt="CS Atlas — Mühendis Modu Çekmecesi, Alt Başlıklar ve Karar Rehberi" width="100%" />
 </div>
 
 ---

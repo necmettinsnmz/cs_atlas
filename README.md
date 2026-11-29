@@ -15,7 +15,7 @@
 
 <br />
 
-<img src="docs/screenshots/overview.png" alt="CS Atlas — Botanical Tree Canvas Overview" width="100%" />
+<img src="docs/screenshots/overview.jpg" alt="CS Atlas — Botanical Tree Canvas Overview" width="100%" />
 
 </div>
 
@@ -29,7 +29,7 @@
 - **151 Bilingual Concepts (`EN` / `TR`):** Instant hot-switching across `1` root node, `9` core pillars, `47` depth-2 fundamentals, `67` depth-3 internals, and `27` depth-4 specialist topics.
 
 <div align="center">
-  <img src="docs/screenshots/engineering-drawer.png" alt="CS Atlas — Engineering Mode Drawer with Decision Guide & Subtopics" width="100%" />
+  <img src="docs/screenshots/engineering-drawer.jpg" alt="CS Atlas — Engineering Mode Drawer with Decision Guide & Subtopics" width="100%" />
 </div>
 
 ---
