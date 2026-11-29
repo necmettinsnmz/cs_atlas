@@ -116,7 +116,7 @@ function renderEngineeringSubtopics(text: string, accentHex: string) {
             {badge}
           </span>
           <h4 className="font-display font-bold text-[13px] leading-snug text-slate-900 dark:text-white botanical:text-[#2f251b]">
-            {heading.trim()}
+            <RichText text={heading.trim()} />
           </h4>
         </div>
         <p className="text-sm leading-7 text-slate-700 dark:text-slate-200">

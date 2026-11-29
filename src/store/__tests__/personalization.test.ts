@@ -110,4 +110,18 @@ describe('Phase 3 Personalization & Lenses', () => {
       mode: 'subtree',
     });
   });
+
+  it('defaults locale to English ("en") and persists TR/EN toggles', () => {
+    expect(useAtlasStore.getState().locale).toBe('en');
+
+    useAtlasStore.getState().setLocale('tr');
+    expect(useAtlasStore.getState().locale).toBe('tr');
+    expect(window.localStorage.getItem('cs-atlas-locale-v2')).toBe('tr');
+    expect(document.documentElement.lang).toBe('tr');
+
+    useAtlasStore.getState().setLocale('en');
+    expect(useAtlasStore.getState().locale).toBe('en');
+    expect(window.localStorage.getItem('cs-atlas-locale-v2')).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+  });
 });

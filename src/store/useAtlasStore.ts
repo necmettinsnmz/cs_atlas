@@ -59,10 +59,17 @@ interface AtlasState {
   stopTour: () => void;
 }
 
+const LOCALE_STORAGE_KEY = 'cs-atlas-locale-v2';
+
 function getInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'tr';
-  const stored = window.localStorage.getItem('cs-atlas-locale');
-  return stored === 'en' ? 'en' : 'tr';
+  if (typeof window === 'undefined') return 'en';
+  const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+  return stored === 'tr' ? 'tr' : 'en';
+}
+
+function applyLocaleAttr(locale: Locale) {
+  if (typeof document === 'undefined') return;
+  document.documentElement.lang = locale;
 }
 
 function getInitialTheme(): Theme {
@@ -80,12 +87,14 @@ function applyThemeClass(theme: Theme) {
   document.documentElement.classList.toggle('theme-botanical', theme === 'botanical');
 }
 
+const initialLocale = getInitialLocale();
+applyLocaleAttr(initialLocale);
 const initialTheme = getInitialTheme();
 applyThemeClass(initialTheme);
 const initialProgress = loadProgress();
 
 export const useAtlasStore = create<AtlasState>((set, get) => ({
-  locale: getInitialLocale(),
+  locale: initialLocale,
   theme: initialTheme,
   readingMode: 'intuition',
   expandedIds: new Set(['root']),
@@ -101,8 +110,9 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
   cameraRequest: { targetId: 'fit', mode: 'fit', seq: 1 },
 
   setLocale: (locale) => {
+    applyLocaleAttr(locale);
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('cs-atlas-locale', locale);
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
     }
     set({ locale });
   },

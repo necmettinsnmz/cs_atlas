@@ -58,10 +58,6 @@ export const UI_TEXT = {
   flowStep: { tr: 'Adım', en: 'Step' },
   expandBranch: { tr: 'Dalı aç', en: 'Expand branch' },
   collapseBranch: { tr: 'Dalı daralt', en: 'Collapse branch' },
-  hintBar: {
-    tr: 'Fare tekerleği: yakınlaştır · Trackpad 2 parmak / Space+sürükle: gez · Karta tıkla: anlatımı aç',
-    en: 'Mouse wheel: zoom · 2-finger / Space+drag: pan · Click card: read details',
-  },
   // Phase 3: Personalization, Lenses & Quick Check
   lensLabel: { tr: 'Lens', en: 'Lens' },
   lensMenuTitle: { tr: 'Müfredat & Rol Filtreleri', en: 'Curriculum & Role Lenses' },

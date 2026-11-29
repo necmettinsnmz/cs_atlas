@@ -298,20 +298,8 @@ export function TopBar() {
 
         <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 botanical:bg-[#c8b295] mx-0.5 hidden sm:block" />
 
-        {/* TR / EN Segmented Switch */}
+        {/* EN / TR Segmented Switch */}
         <div className="flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 botanical:bg-[#e8dac5] p-0.5 text-xs font-semibold">
-          <button
-            type="button"
-            onClick={() => setLocale('tr')}
-            className={[
-              'px-2 py-1 rounded-lg transition-colors cursor-pointer',
-              locale === 'tr'
-                ? 'bg-white dark:bg-slate-700 botanical:bg-[#3f4637] text-slate-900 dark:text-white botanical:text-[#f5ede0] shadow-sm'
-                : 'text-slate-500 dark:text-slate-400 botanical:text-[#665441]',
-            ].join(' ')}
-          >
-            TR
-          </button>
           <button
             type="button"
             onClick={() => setLocale('en')}
@@ -323,6 +311,18 @@ export function TopBar() {
             ].join(' ')}
           >
             EN
+          </button>
+          <button
+            type="button"
+            onClick={() => setLocale('tr')}
+            className={[
+              'px-2 py-1 rounded-lg transition-colors cursor-pointer',
+              locale === 'tr'
+                ? 'bg-white dark:bg-slate-700 botanical:bg-[#3f4637] text-slate-900 dark:text-white botanical:text-[#f5ede0] shadow-sm'
+                : 'text-slate-500 dark:text-slate-400 botanical:text-[#665441]',
+            ].join(' ')}
+          >
+            TR
           </button>
         </div>
 

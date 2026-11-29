@@ -346,13 +346,6 @@ export function AtlasCanvas() {
           ))}
         </div>
       )}
-
-      {/* Bottom subtle usage hint when nothing is open */}
-      {!selectedNodeId && !activeTour && (
-        <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 hidden xl:flex items-center px-3.5 py-1.5 rounded-full text-xs bg-white/85 dark:bg-slate-900/85 botanical:bg-[#f4eadc]/90 border border-slate-200 dark:border-slate-800 botanical:border-[#bfa789] text-slate-600 dark:text-slate-300 botanical:text-[#4e3f30] backdrop-blur-md shadow-sm">
-          {t(UI_TEXT.hintBar, locale)}
-        </div>
-      )}
     </div>
   );
 }

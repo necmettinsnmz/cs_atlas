@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] - 2026-11-29
+
+### Changed
+- **Commercial Canvas Presentation & Meta (`AtlasCanvas.tsx`, `i18n.ts`, `index.html`):** Removed the bottom-center personal usage hint pill so the canvas renders cleanly like a production product, updated `<html lang="en">`, and added a concise English SEO `<meta name="description">`.
+- **English Default & `EN | TR` Switcher Order (`useAtlasStore.ts`, `TopBar.tsx`):** Switched the default first-visit locale to `'en'` (`cs-atlas-locale-v2` persistence + live `document.documentElement.lang` synchronization) and placed `EN` on the left and `TR` on the right in the top bar toggle.
+- **Rich Inline Formatting in Engineering Subheadings (`ConceptDrawer.tsx`):** Rendered numbered subtopic headings through `<RichText />` so inline code tokens like `` `O(1)` `` format properly without raw backticks.
+
+### Fixed
+- **Fast-Swipe Chromium Trackpad Guard (`src/lib/inputMode.ts`):** Removed the `absY < 85` cap from the Chromium 3x `wheelDeltaY / deltaY` trackpad heuristic so rapid trackpad swipes remain classified as pan gestures instead of triggering accidental mouse zoom.
+
 ## [0.8.0] - 2026-11-29
 
 ### Changed
