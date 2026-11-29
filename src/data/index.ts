@@ -20,7 +20,12 @@ import { DB_AND_AI_DEPTH4 } from './pillars/depth4/dbAndAi4';
 
 export { GUIDED_TOURS } from './tours';
 export { ATLAS_LENSES, LENS_MAP, getLensMatchedIds } from './lenses';
-export { CONCEPT_QUIZZES, QUIZ_MAP } from './quizzes';
+export {
+  CONCEPT_QUIZZES,
+  QUIZ_MAP,
+  INTUITION_QUIZ_MAP,
+  ENGINEERING_QUIZ_MAP,
+} from './quizzes';
 
 export const ALL_NODES: ConceptNode[] = [
   ROOT_NODE,

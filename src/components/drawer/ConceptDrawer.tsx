@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   X,
@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   Sparkles,
   ArrowRight,
+  ArrowLeft,
   ChevronRight,
   Layers,
   Scale,
@@ -22,9 +23,15 @@ import {
   Compass,
   Ban,
 } from 'lucide-react';
-import { NODE_MAP, QUIZ_MAP, getAncestors } from '../../data';
+import {
+  ENGINEERING_QUIZ_MAP,
+  INTUITION_QUIZ_MAP,
+  NODE_MAP,
+  getAncestors,
+} from '../../data';
 import { getPillarMeta } from '../../lib/pillars';
 import { t, UI_TEXT } from '../../lib/i18n';
+import type { ReadingMode } from '../../types/atlas';
 import { useAtlasStore } from '../../store/useAtlasStore';
 import { PillarIcon } from '../canvas/PillarIcon';
 import { VisualRenderer } from '../visuals/VisualRenderer';
@@ -71,6 +78,55 @@ function renderParagraphs(text: string) {
     ));
 }
 
+function renderEngineeringSubtopics(text: string, accentHex: string) {
+  const blocks = text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  return blocks.map((block, idx) => {
+    const match =
+      block.match(/^\*\*([^*]+?):\*\*\s*([\s\S]+)$/) ??
+      block.match(/^\*\*([^*]+?)\*\*:\s*([\s\S]+)$/);
+
+    if (!match) {
+      return (
+        <p key={idx} className="text-sm leading-7 text-slate-700 dark:text-slate-200">
+          <RichText text={block} />
+        </p>
+      );
+    }
+
+    const [, heading, body] = match;
+    const badge = String(idx + 1).padStart(2, '0');
+
+    return (
+      <div
+        key={idx}
+        className="rounded-xl border border-slate-200/90 dark:border-slate-800 botanical:border-[#d7c4ab] bg-slate-50/75 dark:bg-slate-900/55 botanical:bg-[#fbf5ec]/80 p-3.5 space-y-1.5"
+      >
+        <div className="flex items-center gap-2">
+          <span
+            className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold shrink-0"
+            style={{
+              backgroundColor: `${accentHex}22`,
+              color: accentHex,
+            }}
+          >
+            {badge}
+          </span>
+          <h4 className="font-display font-bold text-[13px] leading-snug text-slate-900 dark:text-white botanical:text-[#2f251b]">
+            {heading.trim()}
+          </h4>
+        </div>
+        <p className="text-sm leading-7 text-slate-700 dark:text-slate-200">
+          <RichText text={body.trim()} />
+        </p>
+      </div>
+    );
+  });
+}
+
 export function ConceptDrawer() {
   const selectedNodeId = useAtlasStore((s) => s.selectedNodeId);
   const locale = useAtlasStore((s) => s.locale);
@@ -85,6 +141,7 @@ export function ConceptDrawer() {
   const setNodeStatus = useAtlasStore((s) => s.setNodeStatus);
   const setNodeNote = useAtlasStore((s) => s.setNodeNote);
 
+  const scrollBodyRef = useRef<HTMLDivElement>(null);
   const [drawerWidth, setDrawerWidth] = useState<number>(() => loadDrawerWidth());
   const [isResizing, setIsResizing] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -109,6 +166,11 @@ export function ConceptDrawer() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectNode]);
+
+  const switchTab = (nextMode: ReadingMode) => {
+    setReadingMode(nextMode);
+    scrollBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const startResize = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDesktop) return;
@@ -156,7 +218,7 @@ export function ConceptDrawer() {
   const meta = concept ? getPillarMeta(concept.pillarId) : undefined;
   const ancestors = concept ? getAncestors(concept.id) : [];
 
-  // Gather both outgoing and incoming cross-links for display
+  // Gather both outgoing and incoming cross-links for Engineering Mode X-Ray section
   const relatedCrossLinks = concept
     ? (() => {
         const seen = new Set<string>();
@@ -179,6 +241,8 @@ export function ConceptDrawer() {
     : [];
 
   const isWide = drawerWidth >= EXPANDED_DRAWER_WIDTH - 40;
+  const intuitionQuiz = concept ? INTUITION_QUIZ_MAP[concept.id] : undefined;
+  const engineeringQuiz = concept ? ENGINEERING_QUIZ_MAP[concept.id] : undefined;
 
   return (
     <AnimatePresence>
@@ -312,7 +376,7 @@ export function ConceptDrawer() {
             <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 botanical:bg-[#e8dac6] text-xs font-semibold">
               <button
                 type="button"
-                onClick={() => setReadingMode('intuition')}
+                onClick={() => switchTab('intuition')}
                 className={[
                   'inline-flex items-center justify-center gap-1.5 py-2 rounded-lg transition-all cursor-pointer',
                   readingMode === 'intuition'
@@ -325,7 +389,7 @@ export function ConceptDrawer() {
               </button>
               <button
                 type="button"
-                onClick={() => setReadingMode('engineering')}
+                onClick={() => switchTab('engineering')}
                 className={[
                   'inline-flex items-center justify-center gap-1.5 py-2 rounded-lg transition-all cursor-pointer',
                   readingMode === 'engineering'
@@ -340,10 +404,10 @@ export function ConceptDrawer() {
           </div>
 
           {/* Scrollable Body */}
-          <div className="flex-1 overflow-y-auto atlas-scroll px-5 py-4 space-y-5">
+          <div ref={scrollBodyRef} className="flex-1 overflow-y-auto atlas-scroll px-5 py-4 space-y-5">
             {readingMode === 'intuition' ? (
               <>
-                {/* TL;DR Summary (Intuition Mode Only) */}
+                {/* 1. TL;DR Summary */}
                 <div
                   className="rounded-xl p-3.5 border text-sm leading-relaxed text-slate-800 dark:text-slate-100"
                   style={{
@@ -360,12 +424,12 @@ export function ConceptDrawer() {
                   <RichText text={t(concept.shortSummary, locale)} />
                 </div>
 
-                {/* Multi-Paragraph Intuition Explanation */}
+                {/* 2. Core Intuition Explanation */}
                 <section className="space-y-3">
                   {renderParagraphs(t(concept.intuition.explanation, locale))}
                 </section>
 
-                {/* Everyday Analogy Card */}
+                {/* 3. Everyday Analogy Card */}
                 <section className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300">
                     <Lightbulb className="w-4 h-4 shrink-0" />
@@ -378,12 +442,12 @@ export function ConceptDrawer() {
                   </p>
                 </section>
 
-                {/* Embedded Interactive Visual / Simulator */}
-                {concept.visual && (
+                {/* 4. Visual Flow Diagram (ONLY flow diagrams live in Intuition) */}
+                {concept.visual?.type === 'flow' && (
                   <section className="space-y-2">
                     <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      <span>{t(UI_TEXT.visualLabLabel, locale)}</span>
+                      <span>{t(UI_TEXT.visualFlowLabel, locale)}</span>
                     </div>
                     <VisualRenderer
                       visual={concept.visual}
@@ -393,7 +457,7 @@ export function ConceptDrawer() {
                   </section>
                 )}
 
-                {/* Real-World Tech Examples (Intuition Mode Only) */}
+                {/* 5. Real-World Tech Examples & Alternatives */}
                 {concept.examples.length > 0 && (
                   <section className="space-y-2.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
@@ -445,7 +509,7 @@ export function ConceptDrawer() {
                   </section>
                 )}
 
-                {/* Prerequisites (Intuition Mode Only) */}
+                {/* 6. Prerequisites */}
                 {concept.prerequisites.length > 0 && (
                   <section className="space-y-2">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -471,21 +535,47 @@ export function ConceptDrawer() {
                     </div>
                   </section>
                 )}
+
+                {/* 7. Intuition Quick Check Quiz (grounded strictly in Sezgi prose) */}
+                {intuitionQuiz && (
+                  <QuickCheckCard
+                    quiz={intuitionQuiz}
+                    locale={locale}
+                    currentStatus={statusById[concept.id] ?? 'none'}
+                    onMarkLearned={() => setNodeStatus(concept.id, 'learned')}
+                  />
+                )}
+
+                {/* 8. CTA to Act 2 (Engineering Mode) */}
+                <button
+                  type="button"
+                  onClick={() => switchTab('engineering')}
+                  className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-sky-500/35 botanical:border-[#6a755b]/60 bg-sky-500/10 hover:bg-sky-500/15 botanical:bg-[#3f4637]/10 botanical:hover:bg-[#3f4637]/15 text-xs font-semibold text-sky-700 dark:text-sky-300 botanical:text-[#333c2a] transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2 text-left">
+                    <Wrench className="w-4 h-4 shrink-0" />
+                    <span>{t(UI_TEXT.switchToEngineeringCta, locale)}</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
               </>
             ) : (
               <>
-                {/* Engineering Deep Dive — Multi-Paragraph Step-by-Step Guide */}
+                {/* 1. Topic-Specific Subtopics & Engineering Deep Dive */}
                 <section className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 botanical:text-[#445036]">
                     <Wrench className="w-3.5 h-3.5" />
-                    <span>{t(UI_TEXT.deepDiveLabel, locale)}</span>
+                    <span>{t(UI_TEXT.subtopicsLabel, locale)}</span>
                   </div>
                   <div className="space-y-3">
-                    {renderParagraphs(t(concept.engineering.explanation, locale))}
+                    {renderEngineeringSubtopics(
+                      t(concept.engineering.explanation, locale),
+                      meta.accentHex,
+                    )}
                   </div>
                 </section>
 
-                {/* Complexity / Metrics */}
+                {/* 2. Complexity / Metrics */}
                 {concept.engineering.complexityOrMetrics && (
                   <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 px-3.5 py-2.5">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -497,7 +587,30 @@ export function ConceptDrawer() {
                   </div>
                 )}
 
-                {/* Engineering Decision Guide (Use When / Avoid When) */}
+                {/* 3. Technical Comparison Table OR Interactive Simulator (exclusively in Engineering) */}
+                {concept.visual &&
+                  (concept.visual.type === 'compare' || concept.visual.type === 'simulator') && (
+                    <section className="space-y-2">
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                        <span>
+                          {t(
+                            concept.visual.type === 'simulator'
+                              ? UI_TEXT.visualSimLabel
+                              : UI_TEXT.visualCompareLabel,
+                            locale,
+                          )}
+                        </span>
+                      </div>
+                      <VisualRenderer
+                        visual={concept.visual}
+                        locale={locale}
+                        accentHex={meta.accentHex}
+                      />
+                    </section>
+                  )}
+
+                {/* 4. Engineering Decision Guide (Use When / Avoid When) */}
                 {concept.engineering.whenToUse && (
                   <section className="space-y-2">
                     <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
@@ -527,7 +640,7 @@ export function ConceptDrawer() {
                   </section>
                 )}
 
-                {/* Practical Code Snippet */}
+                {/* 5. Practical Code Snippet */}
                 {concept.codeSnippet && (
                   <section className="rounded-xl border border-slate-200 dark:border-slate-700/80 overflow-hidden bg-slate-950 text-slate-100">
                     <div className="flex items-center justify-between px-3 py-2 bg-slate-900 border-b border-slate-800 text-[11px]">
@@ -547,22 +660,7 @@ export function ConceptDrawer() {
                   </section>
                 )}
 
-                {/* Embedded Interactive Visual / Simulator */}
-                {concept.visual && (
-                  <section className="space-y-2">
-                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      <span>{t(UI_TEXT.visualLabLabel, locale)}</span>
-                    </div>
-                    <VisualRenderer
-                      visual={concept.visual}
-                      locale={locale}
-                      accentHex={meta.accentHex}
-                    />
-                  </section>
-                )}
-
-                {/* Key Takeaways */}
+                {/* 6. Key Takeaways */}
                 {concept.keyTakeaways && concept.keyTakeaways.length > 0 && (
                   <section className="rounded-xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-3.5 space-y-2">
                     <div className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
@@ -584,7 +682,7 @@ export function ConceptDrawer() {
                   </section>
                 )}
 
-                {/* Tradeoffs */}
+                {/* 7. Tradeoffs & Pitfall */}
                 <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3.5 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
                     <Scale className="w-3.5 h-3.5" />
@@ -595,7 +693,6 @@ export function ConceptDrawer() {
                   </p>
                 </div>
 
-                {/* Common Pitfall Warning */}
                 <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-300">
                     <AlertTriangle className="w-3.5 h-3.5" />
@@ -605,61 +702,73 @@ export function ConceptDrawer() {
                     <RichText text={t(concept.engineering.pitfall, locale)} />
                   </p>
                 </div>
+
+                {/* 8. Cross-Links (X-Ray Relations — exclusively in Engineering Mode) */}
+                {relatedCrossLinks.length > 0 && (
+                  <section className="space-y-2">
+                    <div className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                      {t(UI_TEXT.relatedLinksLabel, locale)}
+                    </div>
+                    <div className="space-y-1.5">
+                      {relatedCrossLinks.map((link) => {
+                        const target = NODE_MAP[link.targetId];
+                        if (!target) return null;
+                        const targetMeta = getPillarMeta(target.pillarId);
+                        return (
+                          <button
+                            key={link.targetId}
+                            type="button"
+                            onClick={() => focusNode(link.targetId)}
+                            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-400/60 bg-slate-50/70 dark:bg-slate-900/60 text-left transition-colors cursor-pointer"
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span
+                                  className="w-2 h-2 rounded-full shrink-0"
+                                  style={{ backgroundColor: targetMeta.accentHex }}
+                                />
+                                <span className="font-display font-semibold text-xs text-slate-900 dark:text-slate-100 truncate">
+                                  {t(target.title, locale)}
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate pl-3.5">
+                                {link.relation}
+                              </div>
+                            </div>
+                            <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
+
+                {/* 9. Engineering Deep Check Quiz */}
+                {engineeringQuiz && (
+                  <QuickCheckCard
+                    quiz={engineeringQuiz}
+                    locale={locale}
+                    currentStatus={statusById[concept.id] ?? 'none'}
+                    onMarkLearned={() => setNodeStatus(concept.id, 'learned')}
+                  />
+                )}
+
+                {/* 10. CTA back to Act 1 (Intuition Mode) */}
+                <button
+                  type="button"
+                  onClick={() => switchTab('intuition')}
+                  className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-amber-500/35 botanical:border-[#9e805a]/55 bg-amber-500/10 hover:bg-amber-500/15 text-xs font-semibold text-amber-700 dark:text-amber-300 botanical:text-[#5d4323] transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2 text-left">
+                    <ArrowLeft className="w-4 h-4 shrink-0" />
+                    <span>{t(UI_TEXT.switchToIntuitionCta, locale)}</span>
+                  </span>
+                </button>
               </>
             )}
 
-            {/* Shared Footer Sections */}
-            {relatedCrossLinks.length > 0 && (
-              <section className="space-y-2">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  {t(UI_TEXT.relatedLinksLabel, locale)}
-                </div>
-                <div className="space-y-1.5">
-                  {relatedCrossLinks.map((link) => {
-                    const target = NODE_MAP[link.targetId];
-                    if (!target) return null;
-                    const targetMeta = getPillarMeta(target.pillarId);
-                    return (
-                      <button
-                        key={link.targetId}
-                        type="button"
-                        onClick={() => focusNode(link.targetId)}
-                        className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-amber-400/60 bg-slate-50/70 dark:bg-slate-900/60 text-left transition-colors cursor-pointer"
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span
-                              className="w-2 h-2 rounded-full shrink-0"
-                              style={{ backgroundColor: targetMeta.accentHex }}
-                            />
-                            <span className="font-display font-semibold text-xs text-slate-900 dark:text-slate-100 truncate">
-                              {t(target.title, locale)}
-                            </span>
-                          </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate pl-3.5">
-                            {link.relation}
-                          </div>
-                        </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-
-            {/* Quick Check Intuition Quiz */}
-            {QUIZ_MAP[concept.id] && (
-              <QuickCheckCard
-                quiz={QUIZ_MAP[concept.id]}
-                locale={locale}
-                currentStatus={statusById[concept.id] ?? 'none'}
-                onMarkLearned={() => setNodeStatus(concept.id, 'learned')}
-              />
-            )}
-
-            {/* Personal Note */}
-            <section className="space-y-1.5 pb-2">
+            {/* Shared Personal Note (Only non-duplicated workspace across both tabs) */}
+            <section className="space-y-1.5 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 botanical:border-[#d9c7af] pb-2">
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="concept-personal-note"

@@ -115,4 +115,18 @@ export const UI_TEXT = {
   themeBotanical: { tr: 'Botanik Tema', en: 'Botanical Theme' },
   themeDark: { tr: 'Koyu Tema', en: 'Dark Theme' },
   themeLight: { tr: 'Açık Tema', en: 'Light Theme' },
+  visualFlowLabel: { tr: 'Görsel Akış (Adım Adım)', en: 'Visual Flow (Step by Step)' },
+  visualCompareLabel: { tr: 'Teknik Karşılaştırma', en: 'Technical Comparison' },
+  visualSimLabel: { tr: 'Etkileşimli Mühendislik Laboratuvarı', en: 'Interactive Engineering Lab' },
+  subtopicsLabel: { tr: 'Teknik Derinlik & Alt Başlıklar', en: 'Technical Deep Dive & Subtopics' },
+  quickCheckIntuitionTitle: { tr: 'Sezgi Kontrolü (Temel Mantık)', en: 'Intuition Check (Core Idea)' },
+  quickCheckEngineeringTitle: { tr: 'Mühendislik Kontrolü (Teknik Sınama)', en: 'Engineering Check (Deep Test)' },
+  switchToEngineeringCta: {
+    tr: 'Mühendis Moduna Geç — Alt Başlıklar, Mekanizma & Teknik Sınama',
+    en: 'Continue to Engineering Mode — Subtopics, Mechanics & Deep Check',
+  },
+  switchToIntuitionCta: {
+    tr: 'Sezgi Moduna Dön — Temel Mantık, Analoji & Gerçek Örnekler',
+    en: 'Back to Intuition Mode — Core Idea, Analogy & Examples',
+  },
 } as const;

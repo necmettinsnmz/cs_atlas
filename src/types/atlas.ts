@@ -171,6 +171,7 @@ export interface AtlasLens {
 
 export interface ConceptQuiz {
   nodeId: string;
+  mode: ReadingMode;
   question: BilingualText;
   options: BilingualText[];
   correctIndex: number;

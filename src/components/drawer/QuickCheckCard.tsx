@@ -21,17 +21,39 @@ export function QuickCheckCard({
 
   useEffect(() => {
     setSelectedIndex(null);
-  }, [quiz.nodeId]);
+  }, [quiz.nodeId, quiz.mode]);
 
   const isAnswered = selectedIndex !== null;
   const isCorrect = selectedIndex === quiz.correctIndex;
+  const isIntuition = quiz.mode === 'intuition';
 
   return (
-    <section className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-4 space-y-3">
+    <section
+      className={[
+        'rounded-xl border p-4 space-y-3',
+        isIntuition
+          ? 'border-amber-500/35 bg-amber-500/5 dark:bg-amber-500/10'
+          : 'border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10',
+      ].join(' ')}
+    >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+        <div
+          className={[
+            'flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider',
+            isIntuition
+              ? 'text-amber-700 dark:text-amber-300'
+              : 'text-emerald-700 dark:text-emerald-300',
+          ].join(' ')}
+        >
           <HelpCircle className="w-4 h-4 shrink-0" />
-          <span>{t(UI_TEXT.quickCheckTitle, locale)}</span>
+          <span>
+            {t(
+              isIntuition
+                ? UI_TEXT.quickCheckIntuitionTitle
+                : UI_TEXT.quickCheckEngineeringTitle,
+              locale,
+            )}
+          </span>
         </div>
         {isAnswered && (
           <button

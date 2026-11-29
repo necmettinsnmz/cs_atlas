@@ -234,31 +234,62 @@ describe('CS Atlas Data Integrity', () => {
 
     const QuizSchema = z.object({
       nodeId: z.string().min(1),
+      mode: z.enum(['intuition', 'engineering']),
       question: BilingualSchema,
       options: z.array(BilingualSchema).min(3),
       correctIndex: z.number().int().min(0),
       explanation: BilingualSchema,
     });
 
-    expect(CONCEPT_QUIZZES.length).toBeGreaterThanOrEqual(34);
-    const quizPillars = new Set<string>();
+    expect(CONCEPT_QUIZZES.length).toBeGreaterThanOrEqual(68);
+    const seenQuizKeys = new Set<string>();
+    const intuitionPillars = new Set<string>();
+    const engineeringPillars = new Set<string>();
+    let intuitionCount = 0;
+    let engineeringCount = 0;
+
     for (const quiz of CONCEPT_QUIZZES) {
       const parsed = QuizSchema.safeParse(quiz);
-      expect(parsed.success, `Invalid quiz on "${quiz.nodeId}"`).toBe(true);
+      expect(parsed.success, `Invalid quiz on "${quiz.nodeId}" (${quiz.mode})`).toBe(true);
       expect(quiz.correctIndex).toBeLessThan(quiz.options.length);
       const node = NODE_MAP[quiz.nodeId];
       expect(node, `Missing node "${quiz.nodeId}" for quiz`).toBeDefined();
-      quizPillars.add(node.pillarId);
+
+      const key = `${quiz.nodeId}::${quiz.mode}`;
+      expect(seenQuizKeys.has(key), `Duplicate quiz key "${key}"`).toBe(false);
+      seenQuizKeys.add(key);
+
+      if (quiz.mode === 'intuition') {
+        intuitionCount += 1;
+        intuitionPillars.add(node.pillarId);
+      } else {
+        engineeringCount += 1;
+        engineeringPillars.add(node.pillarId);
+      }
     }
-    expect(quizPillars.size).toBe(9);
+    expect(intuitionCount).toBeGreaterThanOrEqual(34);
+    expect(engineeringCount).toBeGreaterThanOrEqual(34);
+    expect(intuitionPillars.size).toBe(9);
+    expect(engineeringPillars.size).toBe(9);
   });
 
-  it('enforces multi-paragraph pedagogical depth across all 151 nodes', () => {
+  it('enforces multi-paragraph pedagogical depth and topic-specific engineering subheadings across all 151 nodes', () => {
     const splitParas = (s: string) =>
       s
         .split(/\n\s*\n/)
         .map((p) => p.trim())
         .filter(Boolean);
+
+    const subtopicHeadingRegex = /^\*\*[^*]+:\*\*\s+\S+/;
+    const forbiddenHeaders = [
+      'Temel Mekanizma:',
+      'Perde Arkasında Adım Adım:',
+      'Ölçek ve Pratik Etki:',
+      'Pratikte ve Ölçekte:',
+      'Core Mechanism:',
+      'Under the Hood Step-by-Step:',
+      'Scale & Practical Impact:',
+    ];
 
     for (const node of ALL_NODES) {
       expect(
@@ -278,12 +309,15 @@ describe('CS Atlas Data Integrity', () => {
         `${node.id} intuition.en length`,
       ).toBeGreaterThanOrEqual(260);
 
+      const engTrParas = splitParas(node.engineering.explanation.tr);
+      const engEnParas = splitParas(node.engineering.explanation.en);
+
       expect(
-        splitParas(node.engineering.explanation.tr).length,
+        engTrParas.length,
         `${node.id} engineering.tr paragraphs`,
       ).toBeGreaterThanOrEqual(3);
       expect(
-        splitParas(node.engineering.explanation.en).length,
+        engEnParas.length,
         `${node.id} engineering.en paragraphs`,
       ).toBeGreaterThanOrEqual(3);
       expect(
@@ -294,6 +328,30 @@ describe('CS Atlas Data Integrity', () => {
         node.engineering.explanation.en.length,
         `${node.id} engineering.en length`,
       ).toBeGreaterThanOrEqual(430);
+
+      for (const para of engTrParas) {
+        expect(
+          subtopicHeadingRegex.test(para),
+          `${node.id} engineering.tr paragraph missing "**Alt Başlık:** ..." format: "${para.slice(0, 60)}"`,
+        ).toBe(true);
+      }
+      for (const para of engEnParas) {
+        expect(
+          subtopicHeadingRegex.test(para),
+          `${node.id} engineering.en paragraph missing "**Subtopic:** ..." format: "${para.slice(0, 60)}"`,
+        ).toBe(true);
+      }
+
+      for (const forbidden of forbiddenHeaders) {
+        expect(
+          node.engineering.explanation.tr.includes(forbidden),
+          `${node.id} engineering.tr still contains forbidden generic header "${forbidden}"`,
+        ).toBe(false);
+        expect(
+          node.engineering.explanation.en.includes(forbidden),
+          `${node.id} engineering.en still contains forbidden generic header "${forbidden}"`,
+        ).toBe(false);
+      }
 
       if (node.depth >= 2) {
         expect(

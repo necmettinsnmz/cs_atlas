@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-11-29
+
+### Changed
+- **Strict Two-Act Sezgi vs Engineering Mode Separation (`ConceptDrawer.tsx`, `i18n.ts`):** Split the concept drawer into two zero-overlap pedagogical acts with only `Kişisel Notum` and header controls shared across tabs:
+  - **Sezgi (Sıfırdan) Tab:** `Tek Cümlede Öz`, multi-paragraph foundational intuition (with zero engineering spoilers), `Günlük Hayat Analojisi`, `flow` step-by-step visuals, `Güncel & Popüler Örnekler` (+ `Benzer / İkame Araçlar`), `Önce Bilmen Gerekenler`, mode-specific `Sezgi Kontrolü`, and a bottom CTA button switching cleanly to Mühendis Modu and scrolling to top.
+  - **Mühendis Modu Tab:** Starts directly with numbered, topic-specific subtopic cards (`01`/`02`/`03`), followed by `compare`/`simulator` visuals, `Karar Rehberi (whenToUse)`, `Pratik Kod / Komut`, `Akılda Kalacak Önemli Noktalar`, `Ödünleşimler`, `Bunu Bilmezsen Ne Olur?`, `Diğer Dallarla İlişkisi (X-Ray)`, mode-specific `Mühendislik Kontrolü`, and a bottom CTA back to Sezgi.
+- **151-Node Content & Subheading Overhaul (`src/data/**`):** Rewrote `intuition.explanation` and `engineering.explanation` (TR & EN) across all 151 nodes so every Engineering paragraph carries a genuine, unique, topic-specific subheading (`**Alt Başlık:** ...`), removing all generic boilerplate headers (`Temel Mekanizma:`, `Perde Arkasında Adım Adım:`, `Ölçek ve Pratik Etki:`, etc.).
+
+### Added
+- **Dual-Mode Quizzes (`src/types/atlas.ts`, `src/data/quizzes.ts`, `QuickCheckCard.tsx`):** Added `mode: 'intuition' | 'engineering'` to `ConceptQuiz` and authored 34 new `intuition` quizzes alongside the 34 `engineering` quizzes (68 total across all 9 pillars) so Sezgi mode never spoils Engineering-only topics like De Morgan's Law.
+- **Pedagogical Subheading & Dual-Quiz Integrity Gates (`src/data/__tests__/atlasIntegrity.test.ts`):** Enforced `>= 68` unique `(nodeId, mode)` quizzes across all 9 pillars, `/^\*\*[^*]+:\*\*\s+\S+/` formatting on every Engineering paragraph across all 151 nodes, and zero forbidden generic headers.
+
 ## [0.7.1] - 2026-11-29
 
 ### Improved
