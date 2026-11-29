@@ -1,104 +1,118 @@
+<div align="center">
+
 # CS Atlas
 
-**Bilgisayar Bilimi & Bilgisayar Mühendisliği için Etkileşimli Görsel El Kitabı**  
-*Interactive Visual Computer Science Handbook (TR / EN)*
+**An interactive visual map of Computer Science — bridging foundational intuition, academic curriculum, and production engineering across 151 bilingual concepts.**
 
-CS Atlas; global Computer Science (ACM/IEEE CS2023) ve Türkiye Bilgisayar Mühendisliği çekirdek müfredatındaki temel kavramları, kavramlar arası ilişkileri, günlük hayat analojilerini, güncel endüstri örneklerini, canlı mikro-simülatörleri ve kişisel öğrenme takibini tek bir etkileşimli harita üzerinde sunan açık yapılı bir öğrenme atlasıdır.
+**English** · [Türkçe](README.tr.md)
 
----
+[![CI](https://github.com/necmettinsnmz/cs_atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/necmettinsnmz/cs_atlas/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3f4637.svg)](LICENSE)
+![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white)
+![Vite 6](https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-28%20passing-6e9f18?logo=vitest&logoColor=white)
 
-## Temel Özellikler (Key Features)
+<br />
 
-- **Yukarıdan Aşağıya 4 Seviyeli Ağaç + Akıllı Kamera + Akıllı Giriş Modu:** Kök (`Bilgisayar Bilimi`) düğümünden 9 ana dala, oradan 4. seviye kavramlara kademeli açılan temiz ağaç yerleşimi (`@dagrejs/dagre`). **Fare tekerleği** imleç merkezli yakınlaştırır/uzaklaştırır, **trackpad iki parmak** hareketi haritayı kaydırır (alt soldaki `Oto / Fare / Trackpad` anahtarıyla elle kilitlenebilir), boş alandan veya **`Space + sürükle`** ile her yöne (`360°`) kesintisiz sürükleme yapılır.
-- **151 Düğümlü Çift Dilli Derin İçerik (TR & EN):** 1 kök + 9 ana dal (8 temel CS dalı + *Gerçek Dünya Mühendisliği & Sektör*) + 47 seviye-2 + 67 seviye-3 + 27 seviye-4 kavram; tüm düğümlerde çok paragraflı **Sezgi** & adım adım **Mühendis** anlatımları, **Karar Rehberi (*Ne Zaman Kullan / Kaçın?*)**, pratik kod/komut örnekleri (`codeSnippet`), **Akılda Kalacak Önemli Noktalar** ve popüler araçların **Benzer / İkame Araçlar** (`alternatives`) açıklamaları yer alır.
-- **Çift Katmanlı Anlatım & Boyutlandırılabilir Yan Çekmece (`440px–1080px`):**
-  - *Sezgi Modu:* Tek cümlede öz, çok paragraflı sade anlatım, günlük hayat analojisi, güncel örnekler + ikameleri ve önkoşullar.
-  - *Mühendis Modu:* Karmaşık terimleri yığmadan adım adım mekanizma anlatımı, karmaşıklık/ölçütler, **Karar Rehberi**, pratik kod, ödünleşimler (*tradeoffs*) ve *"Bunu bilmezsen ne olur?"* uyarıları.
-  - Sol kenarından sürükleyerek veya başlık butonuyla tek tıkla genişletilebilir (`440px–1080px`).
-- **13 İnteraktif Simülatör & Evrensel Görsel Motor:**
-  - `BigOSimulator`, `BinarySearchSimulator`, `StackQueueSimulator`, `HashTableSimulator`, `CpuCycleSimulator`, `TcpHandshakeSimulator`
-  - `BTreeSimulator`, `DeadlockSimulator`, `VirtualMemorySimulator`, `GitDagSimulator`, `NeuralNetSimulator`, `PublicKeySimulator`, `CanaryDeploySimulator`
-  - `FlowAnimator` & `CompareVisual` — Bildirimsel adım adım akış ve karşılaştırma kartları
-- **4 Uçtan Uca X-Ray Yolculuğu:**
-  1. *"Tarayıcıya URL yazıp Enter'a bastığında ne olur?"* (7 adım)
-  2. *"Bir `x = a + b` Kodu Elektrik Sinyaline Nasıl Dönüşür?"* (6 adım)
-  3. *"Bir SQL Sorgusu Diskteki Baytlara Nasıl Ulaşır?"* (6 adım)
-  4. *"Bir Özelliğin Fikirden Canlıya (Production) Yolculuğu"* (6 adım)
-- **Kişiselleştirme, İlerleme Takibi & Kendini Sına:**
-  - Her kavram için **Yıldızlama (Bookmark)**, 3 durumlu öğrenme takibi (*Keşfedilmedi / Tekrar Et / Öğrendim*), otomatik kaydedilen **Kişisel Notlar** (`localStorage`) ve **JSON Dışa/İçe Aktarım (Export/Import)** destekli *İlerlemem* paneli.
-  - 9 dalın tamamını kapsayan 34 adet **"Kendini Sına (Quick Check)"** sezgi testi.
-  - **Müfredat & Kariyer Lensleri (9 Lens):** *1.–4. Sınıf Müfredatı*, *Sadece Yıldızlılarım*, *Backend & Systems*, *AI & ML Mühendisi* ve *Sektöre Hazırlık (Staj & Yeni Mezun)* odak filtreleri.
-- **Akıllı Arama (`Ctrl+K`) & 3 Tema (Botanik Varsayılan + Koyu + Açık):** Türkçe (`İ/ı` uyumlu), İngilizce, teknoloji adı veya **ikame araç adıyla** (ör. *Podman, Windows, Valkey*) anlık arama; sıcak parşömen + zeytin yeşili kartlı ve organik incelen ahşap dallı **Botanik Tema** (varsayılan) ile **Koyu** ve **Açık** tema geçişi.
+<img src="docs/screenshots/overview.png" alt="CS Atlas — Botanical Tree Canvas Overview" width="100%" />
+
+</div>
 
 ---
 
-## Teknoloji Yığını (Tech Stack)
+## Overview
 
-- **Frontend:** React 19, TypeScript, Vite 6, Tailwind CSS v4
-- **Harita & Yerleşim:** `@xyflow/react` (React Flow v12), `@dagrejs/dagre`
-- **Animasyon & Durum:** Framer Motion, Zustand, Lucide Icons
-- **Veri Doğrulama & Test:** Zod, Vitest, Testing Library
+**CS Atlas** reimagines computer science education and engineering reference as a living, zoomable knowledge tree rather than a wall of static notes. Built around the **ACM/IEEE CS2023** core curriculum plus a dedicated **Engineering Craft & Industry Reality** pillar, it lets beginners build jargon-free mental models first and lets engineers drill straight into systems mechanics, tradeoffs, benchmarks, and real-world alternatives.
+
+- **Two-Act Progressive Disclosure:** Every concept separates **Intuition** (*In One Sentence*, plain-language reasoning, everyday analogies, step-by-step flow animations, real-world examples & tool alternatives, prerequisites) from **Engineering** (numbered topic-specific subtopics, interactive simulators/comparisons, *Use When / Avoid When* decision guides, code snippets, tradeoffs, pitfalls, and cross-branch links) with zero content duplication.
+- **151 Bilingual Concepts (`EN` / `TR`):** Instant hot-switching across `1` root node, `9` core pillars, `47` depth-2 fundamentals, `67` depth-3 internals, and `27` depth-4 specialist topics.
+
+<div align="center">
+  <img src="docs/screenshots/engineering-drawer.png" alt="CS Atlas — Engineering Mode Drawer with Decision Guide & Subtopics" width="100%" />
+</div>
 
 ---
 
-## Hızlı Başlangıç (Quick Start)
+## Key Features
+
+- **Custom Botanical & Dark/Light Canvas (`@xyflow/react` + `@dagrejs/dagre`):** Smooth top-down hierarchical tree layout with procedural tapered SVG tree branches ([branchPath.ts](src/lib/branchPath.ts)), ancestor lineage highlighting, smart parent re-centering on collapse, and adaptive cursor-centered wheel zoom vs. two-finger trackpad pan (`Auto / Mouse / Trackpad` mode switcher).
+- **13 Interactive Simulators & Visual Engines:** Hands-on labs embedded inside Engineering mode — including `BigOSimulator`, `BinarySearchSimulator`, `StackQueueSimulator`, `HashTableSimulator`, `CpuCycleSimulator`, `TcpHandshakeSimulator`, `BTreeSimulator`, `DeadlockSimulator`, `VirtualMemorySimulator`, `GitDagSimulator`, `NeuralNetSimulator`, `PublicKeySimulator`, and `CanaryDeploySimulator` — alongside declarative `FlowAnimator` and `CompareVisual` diagrams.
+- **4 End-to-End X-Ray System Tours:** Guided cross-branch walkthroughs connecting theory to hardware, OS, networking, and production delivery (*URL in Browser*, *Code to Electrical Signal*, *SQL Query to Disk Bytes*, *Idea to Production*).
+- **68 Dual-Mode Quick Checks:** Separate **Intuition** (34) and **Engineering** (34) quizzes across all 9 pillars so foundational checks never spoil advanced technical mechanics prematurely.
+- **9 Curriculum & Career Lenses + Search (`Ctrl+K`):** Filter the tree by university year (`1st–4th Year`), career track (`Backend & Systems`, `AI/ML`, `Industry Readiness`), or starred concepts, and search across English/Turkish titles, tags, or similar/substitute technologies (e.g., *Podman*, *Valkey*, *Linux*).
+- **Local-First Study Tracking:** Bookmarking, 3-state progress (*Unmarked / Review / Learned*), auto-saved personal study notes (`localStorage`), and Zod-validated JSON Export/Import.
+
+---
+
+## Engineering Highlights
+
+| Area | Implementation |
+| --- | --- |
+| **Schema & Content Integrity** | Enforced via [Zod](src/data/__tests__/atlasIntegrity.test.ts) tests validating all 151 bilingual nodes, cross-link graph integrity, simulator bindings, 68 unique `(nodeId, mode)` quizzes, and mandatory topic-specific Engineering subheadings (`**Subtopic:** ...`) with zero generic boilerplate. |
+| **Procedural Organic Branches** | Custom Bezier geometry ([branchPath.ts](src/lib/branchPath.ts)) computing depth-scaled tapered trunks, smooth multi-harmonic organic curves, offset drop shadows, and deterministic tangential Y-twigs rendered via `OrganicBranchEdge`. |
+| **Browser Input Classification** | Stateful Chromium DPI/zoom-aware wheel vs. trackpad classifier ([inputMode.ts](src/lib/inputMode.ts)) tested against Chrome/Edge `wheelDeltaY` ratios and Firefox `deltaMode` events. |
+| **Resizable Two-Act Drawer** | Persisted drag-resizable panel (`440px–1080px`) with scroll-reset mode transitions and inline `<RichText />` formatting ([ConceptDrawer.tsx](src/components/drawer/ConceptDrawer.tsx)). |
+
+---
+
+## Tech Stack
+
+- **UI & Type Safety:** React 19, TypeScript 5.8, Tailwind CSS v4, Lucide Icons, Framer Motion
+- **Graph Canvas & Layout:** React Flow (`@xyflow/react`), Dagre (`@dagrejs/dagre`)
+- **State & Persistence:** Zustand, `localStorage` + Zod runtime validation
+- **Tooling & Quality:** Vite 6, Vitest, Testing Library, GitHub Actions CI
+
+---
+
+## Quick Start
 
 ```bash
-# Bağımlılıkları yükle
+# 1. Clone the repository
+git clone https://github.com/necmettinsnmz/cs_atlas.git
+cd cs_atlas
+
+# 2. Install dependencies
 npm install
 
-# Geliştirme sunucusunu başlat (http://localhost:5173)
+# 3. Start the development server (http://localhost:5173)
 npm run dev
 
-# Şema, bağlantı bütünlüğü, yerleşim ve kişiselleştirme testlerini çalıştır
+# 4. Run schema, graph layout, input heuristic, and state tests
 npm run test
 
-# TypeScript kontrolü ve üretim derlemesi
+# 5. Typecheck and build for production
 npm run build
 ```
 
 ---
 
-## Proje Yapısı (Project Structure)
+## Project Structure
 
 ```text
 src/
 ├── components/
-│   ├── canvas/         # React Flow düğümleri, Bridge Portal, Cross-Link kenarları
-│   ├── common/         # RichText vb. ortak bileşenler
-│   ├── drawer/         # Yan detay çekmecesi + QuickCheckCard + Kişisel Not
-│   ├── hud/            # TopBar (Lensler & Turlar), SearchModal, ProgressModal, TourOverlay
-│   └── visuals/        # FlowAnimator, CompareVisual ve 13 interaktif simülatör
+│   ├── canvas/         # Custom tree nodes, bridge portals, organic branches & cross-links
+│   ├── common/         # Shared UI primitives (RichText)
+│   ├── drawer/         # Resizable two-act drawer, dual-mode QuickCheckCard & study notes
+│   ├── hud/            # TopBar (Lenses, X-Ray Tours, EN/TR, Themes), Search & Progress modals
+│   └── visuals/        # FlowAnimator, CompareVisual & 13 interactive simulators
 ├── data/
-│   ├── pillars/        # 9 ana dal + depth3/ & depth4/ alt kavram modülleri (TR/EN)
-│   ├── lenses.ts       # 1-4. sınıf ve kariyer/sektör rolü filtre lensleri (9 lens)
-│   ├── quizzes.ts      # 68 adet çift modlu (34 Sezgi + 34 Mühendis) Kendini Sına sorusu
-│   ├── root.ts         # Kök düğüm verisi
-│   ├── tours.ts        # 4 rehberli X-Ray turu
-│   └── __tests__/      # Zod şema ve kırık bağlantı bütünlük testleri
-├── lib/                # Dagre ağaç yerleşimi, progressStorage, tema paleti, i18n
-├── store/              # Zustand uygulama durumu ve testleri
-└── types/              # TypeScript veri tipleri
+│   ├── pillars/        # 9 domain pillars + depth3/ & depth4/ bilingual concept modules
+│   ├── lenses.ts       # 9 curriculum & career-path filter lenses
+│   ├── quizzes.ts      # 68 dual-mode (34 Intuition + 34 Engineering) quick checks
+│   ├── root.ts         # Root concept definition
+│   ├── tours.ts        # 4 cross-branch X-Ray walkthroughs
+│   └── __tests__/      # Zod & graph integrity test suite
+├── lib/                # Organic branch geometry, Dagre layout, input heuristic, storage, i18n
+├── store/              # Zustand store & persistence tests
+└── types/              # Core TypeScript domain types
 ```
 
-Yeni bir kavram eklemek için ilgili dalın `src/data/pillars/` dosyasına `ConceptNode` eklemek yeterlidir; [atlasIntegrity.test.ts](src/data/__tests__/atlasIntegrity.test.ts) eksik çeviri veya kırık bağlantıları otomatik yakalar.
-
 ---
 
-## Yol Haritası (Roadmap)
+## Contributing & License
 
-- [x] **Faz 1 (v0.1.0):** İskelet, 8 ana dal, 42 çekirdek kavram, 6 simülatör, X-Ray köprüleri, URL Yolculuğu turu, TR/EN & Koyu/Açık tema.
-- [x] **Faz 2 (v0.2.0):** Tüm 8 dalın 3. seviye alt kavramlara genişletilmesi (102 toplam düğüm), 6 yeni interaktif simülatör (*B+Tree, Deadlock, Sanal Bellek, Git DAG, Neural Net, Public Key*), 2 yeni X-Ray Turu ve çoklu tur menüsü.
-- [x] **Faz 3 (v0.3.0):** Yıldızlama, 3 durumlu öğrenme takibi, kişisel notlar (`localStorage` + Zod JSON Export/Import), 8 dalı kapsayan 30 Quick Check sezgi sorusu ve müfredat/kariyer filtre lensleri.
-- [x] **Faz 4 / Derinleşme & Trackpad UX (v0.4.0):** 4. seviye uzmanlık kavramları (127 toplam düğüm), `keyTakeaways` & `codeSnippet` blokları, trackpad pan/pinch hassasiyet ayarı ve daraltmada üst dala otomatik odaklama.
-- [x] **Faz 5 / Sektör Gerçekleri, İkame Araçlar & Canary Simülatörü (v0.5.0):** 9. ana dal (*Gerçek Dünya Mühendisliği & Sektör*, 151 toplam düğüm), sıfırdan jargonsuz anlatım, tüm büyük araçlar için açıklamalı *Benzer / İkame Araçlar*, 13. simülatör (`CanaryDeploySimulator`), 4. X-Ray Turu (*Fikirden Canlıya*), *Sektöre Hazırlık* lensi ve `Space + sürükle` 360° kaydırma.
-- [x] **Faz 6 / Fare Tekerleği Zoom, Genişletilebilir Panel & Derin Anlatım (v0.6.0):** Fare tekerleği ile yakınlaştırma + `Oto / Fare / Trackpad` modu, yatay boyutlandırılabilir yan çekmece (`440–1080px`), sadeleştirilmiş Mühendis Modu (**Karar Rehberi** ile) ve 151 düğümün tamamının çok paragraflı adım adım öğretimle derinleştirilmesi.
-- [x] **Faz 7 / Botanik Parşömen & Organik Ağaç Dalı Teması (v0.7.0–v0.7.1):** Varsayılan 3. tema olarak sıcak parşömen tuval, zeytin yeşili mat düğüm kartları, yumuşak doğa/toprak pastel dal rozetleri, tek parça kıvrımlı Y-çatallı ahşap SVG dallar (`OrganicBranchEdge`) ve `Leaf` tema ikonu.
-- [x] **Faz 8 / Sıfır Çakışmalı Sezgi ↔ Mühendis Ayrımı & 151 Düğüm Alt Başlık Dönüşümü (v0.8.0):** İki sekme arasında Kişisel Notum dışında sıfır içerik tekrarı, 68 çift modlu quiz (`34 Sezgi + 34 Mühendis`) ve tüm 151 düğüm için numaralandırılmış konuya özgü teknik alt başlık kartları.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for commit conventions, bilingual content rules, and required pre-PR checks (`npm run test` & `npm run build`). Release history is tracked in [CHANGELOG.md](CHANGELOG.md).
 
----
-
-## Katkı & Lisans
-
-Katkı ve geliştirme standartları için [CONTRIBUTING.md](CONTRIBUTING.md), sürüm geçmişi için [CHANGELOG.md](CHANGELOG.md) dosyasına göz atabilirsiniz.  
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+Licensed under the [MIT License](LICENSE).

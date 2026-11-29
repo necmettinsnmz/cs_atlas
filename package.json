@@ -1,7 +1,23 @@
 {
   "name": "cs-atlas",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.8.1",
+  "description": "Interactive visual Computer Science handbook bridging foundational intuition, academic CS curriculum, and production engineering across 151 bilingual concepts.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/necmettinsnmz/cs_atlas.git"
+  },
+  "keywords": [
+    "computer-science",
+    "interactive-learning",
+    "visual-handbook",
+    "react-flow",
+    "typescript",
+    "simulators",
+    "algorithms",
+    "systems-engineering"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
