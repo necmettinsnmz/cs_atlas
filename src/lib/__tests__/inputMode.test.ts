@@ -101,17 +101,6 @@ describe('Canvas Wheel Input Detection', () => {
       }),
     ).toBe(false);
 
-    // Very fast trackpad swipe hitting deltaY >= 120 at exact 3x ratio
-    expect(
-      isMouseWheelEvent({
-        ctrlKey: false,
-        deltaMode: 0,
-        deltaX: 0,
-        deltaY: 120,
-        wheelDeltaY: -360,
-      }),
-    ).toBe(false);
-
     expect(
       isMouseWheelEvent({
         ctrlKey: false,

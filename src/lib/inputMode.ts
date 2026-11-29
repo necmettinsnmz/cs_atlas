@@ -25,8 +25,8 @@ export function isMouseWheelEvent(e: WheelLikeEvent): boolean {
       ? Math.abs(e.wheelDeltaY)
       : 0;
 
-  // Chromium trackpads emit wheelDeltaY ≈ -3 * deltaY (even on fast swipes hitting wheelDeltaY=120+ at higher deltaY)
-  if (absWD > 0 && Math.abs(absWD - absY * 3) <= 1.5) {
+  // Chromium trackpads emit wheelDeltaY ≈ -3 * deltaY (even if a fast swipe hits wheelDeltaY=120 at deltaY=40)
+  if (absWD > 0 && Math.abs(absWD - absY * 3) <= 1.5 && absY < 85) {
     return false;
   }
 
