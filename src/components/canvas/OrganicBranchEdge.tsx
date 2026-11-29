@@ -57,12 +57,12 @@ export function OrganicBranchEdge({
     );
   }
 
-  const branchFill = isHighlighted ? '#57422e' : '#705943';
-  const branchOpacity = isDimmed ? 0.34 : 0.96;
+  const branchFill = isHighlighted ? '#523e2a' : '#69533d';
+  const branchOpacity = isDimmed ? 0.34 : 0.97;
 
   return (
     <g style={{ pointerEvents: 'none', opacity: branchOpacity }}>
-      {/* Soft warm offset shadow (zero blur filter for 60fps pan/zoom) */}
+      {/* Soft warm offset ground shadow (zero blur filter for 60fps pan/zoom) */}
       <g transform="translate(1.5, 5)" opacity={isDimmed ? 0.08 : 0.18}>
         <path d={organic.branchPath} fill="#2e1e10" />
         {organic.twigPaths.map((twig, i) => (
@@ -70,20 +70,11 @@ export function OrganicBranchEdge({
         ))}
       </g>
 
-      {/* Main woody branch & organic twigs */}
+      {/* Solid matte walnut-brown branch & curved Y-forking twigs */}
       <path d={organic.branchPath} fill={branchFill} />
       {organic.twigPaths.map((twig, i) => (
         <path key={i} d={twig} fill={branchFill} />
       ))}
-
-      {/* Subtle sunlit bark highlight along centerline */}
-      <path
-        d={organic.highlightPath}
-        fill="none"
-        stroke={isHighlighted ? 'rgba(244, 228, 202, 0.38)' : 'rgba(235, 214, 186, 0.2)'}
-        strokeWidth={depth <= 1 ? 1.4 : 0.9}
-        strokeLinecap="round"
-      />
     </g>
   );
 }

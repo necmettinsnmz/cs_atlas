@@ -9,7 +9,6 @@ export interface OrganicBranchInput {
 
 export interface OrganicBranchGeometry {
   branchPath: string;
-  highlightPath: string;
   twigPaths: string[];
 }
 
@@ -37,59 +36,56 @@ function evalCubic(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt {
   };
 }
 
-function evalCubicTangent(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt {
-  const mt = 1 - t;
-  return {
-    x:
-      3 * mt * mt * (p1.x - p0.x) +
-      6 * mt * t * (p2.x - p1.x) +
-      3 * t * t * (p3.x - p2.x),
-    y:
-      3 * mt * mt * (p1.y - p0.y) +
-      6 * mt * t * (p2.y - p1.y) +
-      3 * t * t * (p3.y - p2.y),
-  };
-}
-
-function unitNormal(tangent: Pt): Pt {
-  const len = Math.hypot(tangent.x, tangent.y);
-  if (len < 1e-6) {
-    return { x: 1, y: 0 };
-  }
-  return { x: -tangent.y / len, y: tangent.x / len };
+function unitVec(v: Pt): Pt {
+  const len = Math.hypot(v.x, v.y);
+  if (len < 1e-6) return { x: 0, y: 1 };
+  return { x: v.x / len, y: v.y / len };
 }
 
 function fmt(n: number): string {
   return n.toFixed(1);
 }
 
-function buildTaperedRibbon(
-  p0: Pt,
-  p1: Pt,
-  p2: Pt,
-  p3: Pt,
-  baseWidth: number,
-  tipWidth: number,
-  steps: number,
-  flarePower = 1.55,
+function buildRibbonFromCenterline(
+  pts: Pt[],
+  widths: number[],
+  roundTip = true,
 ): string {
   const leftPts: Pt[] = [];
   const rightPts: Pt[] = [];
+  const last = pts.length - 1;
 
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const pt = evalCubic(p0, p1, p2, p3, t);
-    const tan = evalCubicTangent(p0, p1, p2, p3, t);
-    const n = unitNormal(tan);
-    const halfW = (tipWidth + (baseWidth - tipWidth) * Math.pow(1 - t, flarePower)) / 2;
-    leftPts.push({ x: pt.x + n.x * halfW, y: pt.y + n.y * halfW });
-    rightPts.push({ x: pt.x - n.x * halfW, y: pt.y - n.y * halfW });
+  for (let i = 0; i <= last; i++) {
+    const prev = pts[Math.max(0, i - 1)];
+    const next = pts[Math.min(last, i + 1)];
+    const dir = unitVec({ x: next.x - prev.x, y: next.y - prev.y });
+    const n = { x: -dir.y, y: dir.x };
+    const halfW = widths[i] / 2;
+    leftPts.push({ x: pts[i].x + n.x * halfW, y: pts[i].y + n.y * halfW });
+    rightPts.push({ x: pts[i].x - n.x * halfW, y: pts[i].y - n.y * halfW });
   }
+
+  const endDir = unitVec({
+    x: pts[last].x - pts[Math.max(0, last - 1)].x,
+    y: pts[last].y - pts[Math.max(0, last - 1)].y,
+  });
 
   const parts: string[] = [`M ${fmt(leftPts[0].x)} ${fmt(leftPts[0].y)}`];
   for (let i = 1; i < leftPts.length; i++) {
     parts.push(`L ${fmt(leftPts[i].x)} ${fmt(leftPts[i].y)}`);
   }
+
+  if (roundTip) {
+    const capExtend = Math.max(1.2, widths[last] * 0.85);
+    const capPt = {
+      x: pts[last].x + endDir.x * capExtend,
+      y: pts[last].y + endDir.y * capExtend,
+    };
+    parts.push(
+      `Q ${fmt(capPt.x)} ${fmt(capPt.y)}, ${fmt(rightPts[last].x)} ${fmt(rightPts[last].y)}`,
+    );
+  }
+
   for (let i = rightPts.length - 1; i >= 0; i--) {
     parts.push(`L ${fmt(rightPts[i].x)} ${fmt(rightPts[i].y)}`);
   }
@@ -98,9 +94,9 @@ function buildTaperedRibbon(
 }
 
 /**
- * Computes a closed, organically curved & tapered SVG branch polygon
- * from parent bottom handle to child top handle, plus sunlit highlight
- * and subtle decorative offshoot twigs on upper-level branches.
+ * Computes an organically imperfect, softly curved & tapered SVG branch polygon
+ * from parent bottom handle to child top handle, plus natural Y-forking twigs
+ * emerging smoothly along the limb tangent.
  */
 export function buildOrganicBranchGeometry({
   id,
@@ -113,59 +109,116 @@ export function buildOrganicBranchGeometry({
   const dx = targetX - sourceX;
   const dy = targetY - sourceY;
   const seed = hashId(id);
-  const wobble = (seed - 0.5) * 18;
+  const seed2 = hashId(`${id}-grain`);
 
   const p0: Pt = { x: sourceX, y: sourceY - 3 };
   const p3: Pt = { x: targetX, y: targetY + 2 };
 
-  // Trunk emerges nearly downward, then arches naturally toward the child card
   const safeDy = Math.abs(dy) < 20 ? (dy >= 0 ? 40 : -40) : dy;
+  const leanOffset = (seed - 0.5) * 26;
   const p1: Pt = {
-    x: sourceX + dx * 0.14 + wobble * 0.45,
-    y: sourceY + safeDy * 0.54,
+    x: sourceX + dx * 0.14 + leanOffset * 0.45,
+    y: sourceY + safeDy * 0.5,
   };
   const p2: Pt = {
-    x: targetX - dx * 0.09 - wobble * 0.3,
+    x: targetX - dx * 0.1 - leanOffset * 0.35,
     y: targetY - safeDy * 0.42,
   };
 
-  const baseWidth = depth <= 1 ? 14.5 : depth === 2 ? 9.2 : 5.8;
-  const tipWidth = depth <= 1 ? 4.2 : depth === 2 ? 2.8 : 1.9;
+  const steps = 28;
+  const phase1 = seed * Math.PI * 2;
+  const phase2 = seed2 * Math.PI * 2;
+  const amp1 = depth <= 1 ? 12.5 : depth === 2 ? 9.5 : 6.5;
+  const amp2 = depth <= 1 ? 5.5 : depth === 2 ? 4.2 : 3.0;
 
-  const branchPath = buildTaperedRibbon(p0, p1, p2, p3, baseWidth, tipWidth, 18, 1.55);
-  const highlightPath = `M ${fmt(p0.x)} ${fmt(p0.y)} C ${fmt(p1.x)} ${fmt(p1.y)}, ${fmt(p2.x)} ${fmt(p2.y)}, ${fmt(p3.x)} ${fmt(p3.y)}`;
+  const baseWidth = depth <= 1 ? 15.0 : depth === 2 ? 9.4 : 5.8;
+  const tipWidth = depth <= 1 ? 4.3 : depth === 2 ? 2.9 : 1.9;
 
+  // Build base curve + organic gnarled lateral sway (damped cleanly to 0 at both ends)
+  const rawPts: Pt[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    rawPts.push(evalCubic(p0, p1, p2, p3, t));
+  }
+
+  const centerline: Pt[] = [];
+  const widths: number[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const prev = rawPts[Math.max(0, i - 1)];
+    const next = rawPts[Math.min(steps, i + 1)];
+    const dir = unitVec({ x: next.x - prev.x, y: next.y - prev.y });
+    const n = { x: -dir.y, y: dir.x };
+
+    const env = Math.sin(Math.PI * t);
+    const sway =
+      env *
+      (amp1 * Math.sin(2 * Math.PI * t + phase1) +
+        amp2 * Math.sin(3.5 * Math.PI * t + phase2));
+
+    centerline.push({
+      x: rawPts[i].x + n.x * sway,
+      y: rawPts[i].y + n.y * sway,
+    });
+
+    const barkWave = 1 + 0.11 * Math.sin(3.4 * Math.PI * t + phase2) * env;
+    const w =
+      (tipWidth + (baseWidth - tipWidth) * Math.pow(1 - t, 1.52)) * barkWave;
+    widths.push(w);
+  }
+
+  const branchPath = buildRibbonFromCenterline(centerline, widths, false);
+
+  // Graceful curved Y-forking twigs emerging tangentially from the limb
   const twigPaths: string[] = [];
-  if (depth <= 2 && Math.abs(dx) > 85 && Math.abs(dy) > 45) {
-    const tPositions = depth === 1 ? [0.36, 0.64] : [0.48];
-    tPositions.forEach((tPos, idx) => {
-      const origin = evalCubic(p0, p1, p2, p3, tPos);
-      const tan = evalCubicTangent(p0, p1, p2, p3, tPos);
-      const len = Math.hypot(tan.x, tan.y) || 1;
-      const dirX = tan.x / len;
-      const dirY = tan.y / len;
-      const n = unitNormal(tan);
+  if (depth <= 2 && Math.abs(dx) > 78 && Math.abs(dy) > 45) {
+    const tFractions = depth === 1 ? [0.35, 0.63] : [0.46];
+    tFractions.forEach((tFrac, idx) => {
+      const iPos = Math.max(2, Math.min(steps - 2, Math.round(tFrac * steps)));
+      const origin = centerline[iPos];
+      const prev = centerline[iPos - 1];
+      const next = centerline[iPos + 1];
+      const dir = unitVec({ x: next.x - prev.x, y: next.y - prev.y });
+      const n = { x: -dir.y, y: dir.x };
 
-      const side = (idx % 2 === 0 ? 1 : -1) * (dx >= 0 ? 1 : -1);
-      const twigLen = 15 + ((seed * 17 + idx * 7) % 11);
-      const tip: Pt = {
-        x: origin.x + (dirX * 0.42 + n.x * 0.85 * side) * twigLen,
-        y: origin.y + (dirY * 0.42 + n.y * 0.85 * side - 0.18) * twigLen,
+      // Alternate softly upward/outward on each side while always curving naturally away from trunk
+      const baseSign = dx >= 0 ? 1 : -1;
+      const side = (idx % 2 === 0 ? 1 : -1) * baseSign;
+      const twigLen = (depth === 1 ? 30 : 24) + ((seed * 19 + idx * 9) % 13);
+
+      // Fork starts INSIDE the parent branch and curves tangentially outward
+      const t0: Pt = {
+        x: origin.x - dir.x * 4,
+        y: origin.y - dir.y * 4,
       };
-      const mid1: Pt = {
-        x: origin.x + (tip.x - origin.x) * 0.4,
-        y: origin.y + (tip.y - origin.y) * 0.35,
+      const t1: Pt = {
+        x: origin.x + (dir.x * 0.44 + n.x * 0.14 * side) * twigLen,
+        y: origin.y + (dir.y * 0.44 + n.y * 0.14 * side) * twigLen,
       };
-      const mid2: Pt = {
-        x: origin.x + (tip.x - origin.x) * 0.72,
-        y: origin.y + (tip.y - origin.y) * 0.75,
+      const t2: Pt = {
+        x: origin.x + (dir.x * 0.72 + n.x * 0.56 * side) * twigLen,
+        y: origin.y + (dir.y * 0.72 + n.y * 0.56 * side + 0.08) * twigLen,
+      };
+      const t3: Pt = {
+        x: origin.x + (dir.x * 0.56 + n.x * 0.86 * side) * twigLen,
+        y: origin.y + (dir.y * 0.56 + n.y * 0.86 * side + 0.22) * twigLen,
       };
 
-      twigPaths.push(
-        buildTaperedRibbon(origin, mid1, mid2, tip, depth === 1 ? 2.8 : 2.1, 0.4, 6, 1.2),
-      );
+      const twigSteps = 12;
+      const twigPts: Pt[] = [];
+      const twigWidths: number[] = [];
+      const collarW = depth === 1 ? 3.8 : 2.7;
+      const budW = 0.9;
+
+      for (let j = 0; j <= twigSteps; j++) {
+        const u = j / twigSteps;
+        twigPts.push(evalCubic(t0, t1, t2, t3, u));
+        twigWidths.push(budW + (collarW - budW) * Math.pow(1 - u, 1.35));
+      }
+
+      twigPaths.push(buildRibbonFromCenterline(twigPts, twigWidths, true));
     });
   }
 
-  return { branchPath, highlightPath, twigPaths };
+  return { branchPath, twigPaths };
 }

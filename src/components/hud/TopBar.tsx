@@ -14,7 +14,7 @@ import {
   Filter,
   Star,
   Award,
-  TreePine,
+  Leaf,
 } from 'lucide-react';
 import { ALL_NODES, ATLAS_LENSES, GUIDED_TOURS, LENS_MAP } from '../../data';
 import { t, UI_TEXT } from '../../lib/i18n';
@@ -341,7 +341,7 @@ export function TopBar() {
           className="inline-flex items-center gap-1 p-1.5 rounded-xl text-slate-600 dark:text-slate-300 botanical:text-[#3f4637] hover:bg-slate-100 dark:hover:bg-slate-800 botanical:hover:bg-[#e5d6c1] transition-colors cursor-pointer"
         >
           {theme === 'botanical' ? (
-            <TreePine className="w-4 h-4" />
+            <Leaf className="w-4 h-4" />
           ) : theme === 'dark' ? (
             <Moon className="w-4 h-4" />
           ) : (
