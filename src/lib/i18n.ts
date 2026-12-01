@@ -114,7 +114,7 @@ export const UI_TEXT = {
   visualFlowLabel: { tr: 'Görsel Akış (Adım Adım)', en: 'Visual Flow (Step by Step)' },
   visualCompareLabel: { tr: 'Teknik Karşılaştırma', en: 'Technical Comparison' },
   visualSimLabel: { tr: 'Etkileşimli Mühendislik Laboratuvarı', en: 'Interactive Engineering Lab' },
-  subtopicsLabel: { tr: 'Teknik Derinlik & Alt Başlıklar', en: 'Technical Deep Dive & Subtopics' },
+  subtopicsLabel: { tr: 'Teknik Derinlik', en: 'Technical Deep Dive' },
   quickCheckIntuitionTitle: { tr: 'Sezgi Kontrolü (Temel Mantık)', en: 'Intuition Check (Core Idea)' },
   quickCheckEngineeringTitle: { tr: 'Mühendislik Kontrolü (Teknik Sınama)', en: 'Engineering Check (Deep Test)' },
   switchToEngineeringCta: {

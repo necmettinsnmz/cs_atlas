@@ -78,55 +78,6 @@ function renderParagraphs(text: string) {
     ));
 }
 
-function renderEngineeringSubtopics(text: string, accentHex: string) {
-  const blocks = text
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-
-  return blocks.map((block, idx) => {
-    const match =
-      block.match(/^\*\*([^*]+?):\*\*\s*([\s\S]+)$/) ??
-      block.match(/^\*\*([^*]+?)\*\*:\s*([\s\S]+)$/);
-
-    if (!match) {
-      return (
-        <p key={idx} className="text-sm leading-7 text-slate-700 dark:text-slate-200">
-          <RichText text={block} />
-        </p>
-      );
-    }
-
-    const [, heading, body] = match;
-    const badge = String(idx + 1).padStart(2, '0');
-
-    return (
-      <div
-        key={idx}
-        className="rounded-xl border border-slate-200/90 dark:border-slate-800 botanical:border-[#d7c4ab] bg-slate-50/75 dark:bg-slate-900/55 botanical:bg-[#fbf5ec]/80 p-3.5 space-y-1.5"
-      >
-        <div className="flex items-center gap-2">
-          <span
-            className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md font-mono text-[10px] font-bold shrink-0"
-            style={{
-              backgroundColor: `${accentHex}22`,
-              color: accentHex,
-            }}
-          >
-            {badge}
-          </span>
-          <h4 className="font-display font-bold text-[13px] leading-snug text-slate-900 dark:text-white botanical:text-[#2f251b]">
-            <RichText text={heading.trim()} />
-          </h4>
-        </div>
-        <p className="text-sm leading-7 text-slate-700 dark:text-slate-200">
-          <RichText text={body.trim()} />
-        </p>
-      </div>
-    );
-  });
-}
-
 export function ConceptDrawer() {
   const selectedNodeId = useAtlasStore((s) => s.selectedNodeId);
   const locale = useAtlasStore((s) => s.locale);
@@ -166,6 +117,10 @@ export function ConceptDrawer() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectNode]);
+
+  useEffect(() => {
+    scrollBodyRef.current?.scrollTo({ top: 0 });
+  }, [selectedNodeId]);
 
   const switchTab = (nextMode: ReadingMode) => {
     setReadingMode(nextMode);
@@ -561,17 +516,14 @@ export function ConceptDrawer() {
               </>
             ) : (
               <>
-                {/* 1. Topic-Specific Subtopics & Engineering Deep Dive */}
+                {/* 1. Unified Engineering Deep Dive */}
                 <section className="space-y-3">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 botanical:text-[#445036]">
                     <Wrench className="w-3.5 h-3.5" />
                     <span>{t(UI_TEXT.subtopicsLabel, locale)}</span>
                   </div>
                   <div className="space-y-3">
-                    {renderEngineeringSubtopics(
-                      t(concept.engineering.explanation, locale),
-                      meta.accentHex,
-                    )}
+                    {renderParagraphs(t(concept.engineering.explanation, locale))}
                   </div>
                 </section>
 

@@ -141,8 +141,23 @@ describe('CS Atlas Data Integrity', () => {
       if (!parsed.success) {
         throw new Error(`Invalid node "${node.id}": ${parsed.error.message}`);
       }
-      if (node.depth >= 2) {
-        expect(node.visual, `Concept "${node.id}" should define a visual`).toBeDefined();
+      if (node.visual?.type === 'flow') {
+        const nodeIds = new Set(node.visual.nodes.map((n) => n.id));
+        const edgeIds = new Set(node.visual.edges.map((e) => e.id));
+        expect(node.visual.nodes.length, `Flow on "${node.id}" needs nodes`).toBeGreaterThanOrEqual(2);
+        expect(node.visual.steps.length, `Flow on "${node.id}" needs steps`).toBeGreaterThanOrEqual(2);
+        for (const edge of node.visual.edges) {
+          expect(nodeIds.has(edge.from), `Flow edge "${edge.id}" invalid from "${edge.from}" in "${node.id}"`).toBe(true);
+          expect(nodeIds.has(edge.to), `Flow edge "${edge.id}" invalid to "${edge.to}" in "${node.id}"`).toBe(true);
+        }
+        for (const step of node.visual.steps) {
+          for (const id of step.activeNodeIds) {
+            expect(nodeIds.has(id), `Flow step invalid node "${id}" in "${node.id}"`).toBe(true);
+          }
+          for (const id of step.activeEdgeIds ?? []) {
+            expect(edgeIds.has(id), `Flow step invalid edge "${id}" in "${node.id}"`).toBe(true);
+          }
+        }
       }
     }
   });
@@ -273,14 +288,20 @@ describe('CS Atlas Data Integrity', () => {
     expect(engineeringPillars.size).toBe(9);
   });
 
-  it('enforces multi-paragraph pedagogical depth and topic-specific engineering subheadings across all 151 nodes', () => {
+  it('enforces expanded multi-paragraph prose, unified engineering narrative, and zero LaTeX placeholders across all 151 nodes', () => {
     const splitParas = (s: string) =>
       s
         .split(/\n\s*\n/)
         .map((p) => p.trim())
         .filter(Boolean);
 
-    const subtopicHeadingRegex = /^\*\*[^*]+:\*\*\s+\S+/;
+    const stripCodeAndCurrency = (s: string) =>
+      s
+        .replace(/`[^`]*`/g, '')
+        .replace(/\$\d+(?:[.,]\d+)?(?:\s*[–-]\s*\$\d+(?:[.,]\d+)?)?/g, '');
+
+    const boxHeadingPrefixRegex = /^\*\*[^*]+:\*\*\s+/;
+    const rawLatexRegex = /\$[^$\n]+\$/;
     const forbiddenHeaders = [
       'Temel Mekanizma:',
       'Perde Arkasında Adım Adım:',
@@ -295,19 +316,19 @@ describe('CS Atlas Data Integrity', () => {
       expect(
         splitParas(node.intuition.explanation.tr).length,
         `${node.id} intuition.tr paragraphs`,
-      ).toBeGreaterThanOrEqual(2);
+      ).toBeGreaterThanOrEqual(3);
       expect(
         splitParas(node.intuition.explanation.en).length,
         `${node.id} intuition.en paragraphs`,
-      ).toBeGreaterThanOrEqual(2);
+      ).toBeGreaterThanOrEqual(3);
       expect(
         node.intuition.explanation.tr.length,
         `${node.id} intuition.tr length`,
-      ).toBeGreaterThanOrEqual(300);
+      ).toBeGreaterThanOrEqual(950);
       expect(
         node.intuition.explanation.en.length,
         `${node.id} intuition.en length`,
-      ).toBeGreaterThanOrEqual(260);
+      ).toBeGreaterThanOrEqual(850);
 
       const engTrParas = splitParas(node.engineering.explanation.tr);
       const engEnParas = splitParas(node.engineering.explanation.en);
@@ -323,23 +344,23 @@ describe('CS Atlas Data Integrity', () => {
       expect(
         node.engineering.explanation.tr.length,
         `${node.id} engineering.tr length`,
-      ).toBeGreaterThanOrEqual(500);
+      ).toBeGreaterThanOrEqual(1450);
       expect(
         node.engineering.explanation.en.length,
         `${node.id} engineering.en length`,
-      ).toBeGreaterThanOrEqual(430);
+      ).toBeGreaterThanOrEqual(1250);
 
       for (const para of engTrParas) {
         expect(
-          subtopicHeadingRegex.test(para),
-          `${node.id} engineering.tr paragraph missing "**Alt Başlık:** ..." format: "${para.slice(0, 60)}"`,
-        ).toBe(true);
+          boxHeadingPrefixRegex.test(para),
+          `${node.id} engineering.tr should use unified prose without box heading prefix: "${para.slice(0, 60)}"`,
+        ).toBe(false);
       }
       for (const para of engEnParas) {
         expect(
-          subtopicHeadingRegex.test(para),
-          `${node.id} engineering.en paragraph missing "**Subtopic:** ..." format: "${para.slice(0, 60)}"`,
-        ).toBe(true);
+          boxHeadingPrefixRegex.test(para),
+          `${node.id} engineering.en should use unified prose without box heading prefix: "${para.slice(0, 60)}"`,
+        ).toBe(false);
       }
 
       for (const forbidden of forbiddenHeaders) {
@@ -350,6 +371,35 @@ describe('CS Atlas Data Integrity', () => {
         expect(
           node.engineering.explanation.en.includes(forbidden),
           `${node.id} engineering.en still contains forbidden generic header "${forbidden}"`,
+        ).toBe(false);
+      }
+
+      const proseFields = [
+        node.shortSummary.tr,
+        node.shortSummary.en,
+        node.intuition.explanation.tr,
+        node.intuition.explanation.en,
+        node.intuition.analogy.story.tr,
+        node.intuition.analogy.story.en,
+        node.engineering.explanation.tr,
+        node.engineering.explanation.en,
+        node.engineering.tradeoffs.tr,
+        node.engineering.tradeoffs.en,
+        node.engineering.pitfall.tr,
+        node.engineering.pitfall.en,
+        node.engineering.whenToUse?.useWhen.tr ?? '',
+        node.engineering.whenToUse?.useWhen.en ?? '',
+        node.engineering.whenToUse?.avoidWhen.tr ?? '',
+        node.engineering.whenToUse?.avoidWhen.en ?? '',
+      ];
+      for (const field of proseFields) {
+        expect(
+          field.includes('\\$'),
+          `${node.id} contains escaped \\$ placeholder`,
+        ).toBe(false);
+        expect(
+          rawLatexRegex.test(stripCodeAndCurrency(field)),
+          `${node.id} contains raw LaTeX $...$ outside code spans: "${field.slice(0, 120)}"`,
         ).toBe(false);
       }
 

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-01
+
+### Changed
+- **Auto-Reset to Intuition Mode (`useAtlasStore.ts`, `ConceptDrawer.tsx`):** Every `selectNode` and `focusNode` navigation now automatically resets `readingMode` to `'intuition'` and scrolls the drawer body back to the top so each newly opened topic starts cleanly from Intuition regardless of the previous tab state.
+- **Unified Flowing Engineering Deep Dive (`ConceptDrawer.tsx`, `i18n.ts`):** Removed the 3-card numbered subtopic split (`renderEngineeringSubtopics`) and switched Engineering `Technical Deep Dive` back to a cohesive unified narrative prose layout matching Intuition's reading flow.
+- **151-Node Pedagogical Depth & Accessibility Overhaul (`src/data/**`):** Expanded both `intuition.explanation` (3–4 paragraphs, `>= 950` TR / `>= 850` EN chars) and `engineering.explanation` (3–4 paragraphs, `>= 1,450` TR / `>= 1,250` EN chars) across all 151 bilingual concepts, teaching core subtopics progressively while explaining technical terms, acronyms, and mechanisms inline for non-specialist readers.
+- **Dagre SVG Directed Flow Diagrams (`FlowAnimator.tsx`, `osAndNet4.ts`):** Rebuilt `FlowAnimator` from a flat flexbox chain into a true `@dagrejs/dagre` directed SVG graph supporting branching paths, cyclic back-arcs routed cleanly underneath nodes, dynamic `ranksep` sizing based on edge-label width, layered Z-ordering (edges -> nodes -> label pills), and clickable step progress dots; fixed node ordering on `bgp-internet-backbone`.
+
+### Fixed & Added
+- **LaTeX `$` & Escaped `\$` Placeholder Cleanup (`src/data/**`):** Removed all raw LaTeX `$...$` strings (e.g., `$G = (V, E)$`, `$2^k$`, `$(T_1, ..., T_n)$`) and escaped `\$` currency literals, replacing math notation with backticks and Unicode symbols.
+- **Regression Guards (`atlasIntegrity.test.ts`, `personalization.test.ts`):** Updated integrity tests to allow optional `visual` definitions while validating flow graph node/edge integrity, enforcing unified expanded prose minimums, forbidding `**Heading:**` box prefixes, blocking stray `\$`/LaTeX `$...$` placeholders, and testing `readingMode` auto-reset on node switching.
+
 ## [0.8.1] - 2026-11-29
 
 ### Changed

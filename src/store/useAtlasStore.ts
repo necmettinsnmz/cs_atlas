@@ -253,7 +253,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       cameraRequest: { targetId: 'fit', mode: 'fit', seq: s.cameraRequest.seq + 1 },
     })),
 
-  selectNode: (id) => set({ selectedNodeId: id }),
+  selectNode: (id) => set({ selectedNodeId: id, readingMode: 'intuition' }),
 
   focusNode: (id) =>
     set((s) => {
@@ -265,6 +265,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       return {
         expandedIds: next,
         selectedNodeId: id,
+        readingMode: 'intuition',
         searchOpen: false,
         progressOpen: false,
         cameraRequest: { targetId: id, mode: 'node', seq: s.cameraRequest.seq + 1 },

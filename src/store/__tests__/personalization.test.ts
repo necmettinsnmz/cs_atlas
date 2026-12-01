@@ -124,4 +124,25 @@ describe('Phase 3 Personalization & Lenses', () => {
     expect(window.localStorage.getItem('cs-atlas-locale-v2')).toBe('en');
     expect(document.documentElement.lang).toBe('en');
   });
+
+  it('resets readingMode to intuition whenever selectNode or focusNode switches nodes', () => {
+    const store = useAtlasStore.getState();
+
+    store.selectNode('caching-redis');
+    expect(useAtlasStore.getState().readingMode).toBe('intuition');
+
+    store.setReadingMode('engineering');
+    expect(useAtlasStore.getState().readingMode).toBe('engineering');
+
+    store.selectNode('dns');
+    expect(useAtlasStore.getState().selectedNodeId).toBe('dns');
+    expect(useAtlasStore.getState().readingMode).toBe('intuition');
+
+    store.setReadingMode('engineering');
+    expect(useAtlasStore.getState().readingMode).toBe('engineering');
+
+    store.focusNode('virtual-memory');
+    expect(useAtlasStore.getState().selectedNodeId).toBe('virtual-memory');
+    expect(useAtlasStore.getState().readingMode).toBe('intuition');
+  });
 });
