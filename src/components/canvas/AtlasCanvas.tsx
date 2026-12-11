@@ -10,7 +10,7 @@ import {
   type EdgeTypes,
 } from '@xyflow/react';
 import { NODE_MAP, CHILDREN_MAP } from '../../data';
-import { buildAtlasGraph, type ConceptNodeData } from '../../lib/treeLayout';
+import { buildAtlasGraph, computeTreeLayout, type ConceptNodeData } from '../../lib/treeLayout';
 import { getPillarMeta } from '../../lib/pillars';
 import { t, UI_TEXT } from '../../lib/i18n';
 import {
@@ -94,6 +94,11 @@ export function AtlasCanvas() {
     };
   }, []);
 
+  const treeLayout = useMemo(
+    () => computeTreeLayout(NODE_MAP, CHILDREN_MAP, expandedIds),
+    [expandedIds],
+  );
+
   const { nodes, edges } = useMemo(
     () =>
       buildAtlasGraph({
@@ -107,8 +112,10 @@ export function AtlasCanvas() {
         activeLens,
         starredIds,
         statusById,
+        precomputedLayout: treeLayout,
       }),
     [
+      treeLayout,
       expandedIds,
       selectedNodeId,
       showCrossLinks,
@@ -249,6 +256,7 @@ export function AtlasCanvas() {
         theme === 'botanical'
           ? 'botanical-paper-bg'
           : 'bg-slate-50 dark:bg-[#0b1120]',
+        nodes.length > 45 ? 'atlas-dense' : '',
         spaceHeld ? 'space-panning cursor-grab active:cursor-grabbing' : '',
       ].join(' ')}
     >
@@ -260,6 +268,7 @@ export function AtlasCanvas() {
         edges={edges}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
+        onlyRenderVisibleElements
         fitView
         fitViewOptions={{ padding: 0.16 }}
         minZoom={0.12}

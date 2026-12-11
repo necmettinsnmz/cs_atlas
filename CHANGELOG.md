@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-11
+
+### Added
+- **200-Node Expansion Across Depth 4 & Depth 5 (`src/data/pillars/expansion/**`, `src/data/index.ts`):** Expanded CS Atlas from 151 to **200 bilingual concepts** across all 9 pillars and 5 depths by adding **30 new Depth-4** concepts (e.g., `sat-smt-solvers`, `segment-tree-fenwick`, `zero-copy-io-uring`, `epoll-kqueue-reactor`, `passkeys-webauthn-fido2`, `flamegraphs-ebpf-profiling`) and **19 new Depth-5** frontier concepts (`bidirectional-a-star-contraction`, `inline-caches-deoptimization`, `paged-attention-vllm`, `lock-free-ring-buffer`, `work-stealing-schedulers`, `xdp-kernel-bypass`, `anycast-ddos-scrubbing`, `lsm-compaction-write-amp`, `distributed-truetime-spanner`, `speculative-decoding-moe`, `progressive-delivery-argo`, etc.), complete with full Intuition & unified Engineering prose, visuals, code snippets, and verified cross-links.
+- **Depth-5 & Two-Stage Layout Tests (`atlasIntegrity.test.ts`, `treeLayout.test.ts`):** Enforced `ALL_NODES.length >= 200` and `pillarsWithDepth5.size === 9`, Depth-5 monotonic Y-layout ordering, and `precomputedLayout` parity.
+
+### Performance
+- **Two-Stage Memoized Dagre Layout (`treeLayout.ts`, `AtlasCanvas.tsx`):** Extracted `computeTreeLayout` so `dagre.layout(g)` runs only when `expandedIds` changes—selection, starring, status updates, tours, and language switches reuse cached coordinates without re-laying out the graph.
+- **Viewport Virtualization & Zoom LOD (`AtlasCanvas.tsx`, `OrganicBranchEdge.tsx`, `branchPath.ts`):** Enabled React Flow `onlyRenderVisibleElements`, wrapped `OrganicBranchEdge` in `memo(...)`, and added zoom-level Detail Scaling (`zoom < 0.42`) skipping shadow/twig SVG paths when zoomed out alongside lighter Depth-5 branch tapering.
+- **GPU Compositor Cleanup & Lazy Simulators (`ConceptTreeNode.tsx`, `index.css`, `VisualRenderer.tsx`):** Removed expensive `backdrop-blur-md` cards and `mix-blend-mode: multiply` paper grain blending, added `.atlas-dense` transition bypass above 45 nodes + CSS `[contain:layout_style]`, and split all 13 interactive simulators into on-demand `React.lazy` chunks.
+
 ## [0.9.0] - 2026-12-01
 
 ### Changed

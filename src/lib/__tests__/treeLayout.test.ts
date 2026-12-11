@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CHILDREN_MAP, NODE_MAP } from '../../data';
-import { buildAtlasGraph, computeVisibleNodeIds } from '../treeLayout';
+import { buildAtlasGraph, computeTreeLayout, computeVisibleNodeIds } from '../treeLayout';
 
 describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
   it('shows only root + 9 pillars in initial collapsed state', () => {
@@ -64,8 +64,12 @@ describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
       'root',
       'dsa',
       'big-o',
+      'hash-tables',
+      'collision-resolution',
+      'robin-hood-swisstable',
       'databases',
       'relational-sql',
+      'normalization-joins',
       'ai-security',
       'industry',
       'dev-tooling',
@@ -138,5 +142,63 @@ describe('Top-to-Bottom Tree Layout & Cross-Links', () => {
     expect(byId['covering-composite-index'].position.y).toBeGreaterThan(
       byId['btree-internals'].position.y,
     );
+  });
+
+  it('maintains strictly increasing Top-to-Bottom y coordinates down to depth 5', () => {
+    const expanded = new Set([
+      'root',
+      'dsa',
+      'hash-tables',
+      'collision-resolution',
+      'robin-hood-swisstable',
+    ]);
+    const { nodes } = buildAtlasGraph({
+      nodeMap: NODE_MAP,
+      childrenMap: CHILDREN_MAP,
+      expandedIds: expanded,
+      selectedNodeId: null,
+      showCrossLinks: true,
+      activeTour: null,
+      locale: 'tr',
+    });
+
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    expect(byId['robin-hood-swisstable'].position.y).toBeGreaterThan(
+      byId['collision-resolution'].position.y,
+    );
+    expect(byId['simd-swiss-table-probing'].position.y).toBeGreaterThan(
+      byId['robin-hood-swisstable'].position.y,
+    );
+  });
+
+  it('produces identical graph output when reusing precomputedLayout across state changes', () => {
+    const expanded = new Set(['root', 'dsa', 'hash-tables']);
+    const precomputed = computeTreeLayout(NODE_MAP, CHILDREN_MAP, expanded);
+
+    const direct = buildAtlasGraph({
+      nodeMap: NODE_MAP,
+      childrenMap: CHILDREN_MAP,
+      expandedIds: expanded,
+      selectedNodeId: 'hash-tables',
+      showCrossLinks: true,
+      activeTour: null,
+      locale: 'en',
+    });
+
+    const cached = buildAtlasGraph({
+      nodeMap: NODE_MAP,
+      childrenMap: CHILDREN_MAP,
+      expandedIds: expanded,
+      selectedNodeId: 'hash-tables',
+      showCrossLinks: true,
+      activeTour: null,
+      locale: 'en',
+      precomputedLayout: precomputed,
+    });
+
+    expect(cached.nodes.map((n) => ({ id: n.id, position: n.position }))).toEqual(
+      direct.nodes.map((n) => ({ id: n.id, position: n.position })),
+    );
+    expect(cached.edges.map((e) => e.id)).toEqual(direct.edges.map((e) => e.id));
   });
 });

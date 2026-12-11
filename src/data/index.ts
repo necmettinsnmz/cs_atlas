@@ -17,6 +17,11 @@ import { THEORY_AND_PROG_DEPTH4 } from './pillars/depth4/theoryAndProg4';
 import { DSA_AND_ARCH_DEPTH4 } from './pillars/depth4/dsaAndArch4';
 import { OS_AND_NET_DEPTH4 } from './pillars/depth4/osAndNet4';
 import { DB_AND_AI_DEPTH4 } from './pillars/depth4/dbAndAi4';
+import { THEORY_AND_PROG_EXPANSION } from './pillars/expansion/theoryAndProgExp';
+import { DSA_AND_ARCH_EXPANSION } from './pillars/expansion/dsaAndArchExp';
+import { OS_AND_NET_EXPANSION } from './pillars/expansion/osAndNetExp';
+import { DB_AND_AI_EXPANSION } from './pillars/expansion/dbAndAiExp';
+import { INDUSTRY_EXPANSION } from './pillars/expansion/industryExp';
 
 export { GUIDED_TOURS } from './tours';
 export { ATLAS_LENSES, LENS_MAP, getLensMatchedIds } from './lenses';
@@ -46,6 +51,11 @@ export const ALL_NODES: ConceptNode[] = [
   ...DSA_AND_ARCH_DEPTH4,
   ...OS_AND_NET_DEPTH4,
   ...DB_AND_AI_DEPTH4,
+  ...THEORY_AND_PROG_EXPANSION,
+  ...DSA_AND_ARCH_EXPANSION,
+  ...OS_AND_NET_EXPANSION,
+  ...DB_AND_AI_EXPANSION,
+  ...INDUSTRY_EXPANSION,
 ];
 
 export const NODE_MAP: Record<string, ConceptNode> = Object.fromEntries(

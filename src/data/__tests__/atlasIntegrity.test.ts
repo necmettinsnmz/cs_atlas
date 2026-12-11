@@ -209,8 +209,8 @@ describe('CS Atlas Data Integrity', () => {
     }
   });
 
-  it('meets v0.5.0 coverage: 145+ nodes, all 9 pillars at depth 3 & 4, 13 simulators wired, and 20+ alternatives', () => {
-    expect(ALL_NODES.length).toBeGreaterThanOrEqual(145);
+  it('meets v1.0.0 coverage: 200+ nodes, all 9 pillars at depth 3, 4 & 5, 13 simulators wired, and 20+ alternatives', () => {
+    expect(ALL_NODES.length).toBeGreaterThanOrEqual(200);
 
     const pillarsWithDepth3 = new Set(
       ALL_NODES.filter((n) => n.depth === 3).map((n) => n.pillarId),
@@ -221,6 +221,11 @@ describe('CS Atlas Data Integrity', () => {
       ALL_NODES.filter((n) => n.depth === 4).map((n) => n.pillarId),
     );
     expect(pillarsWithDepth4.size).toBe(9);
+
+    const pillarsWithDepth5 = new Set(
+      ALL_NODES.filter((n) => n.depth === 5).map((n) => n.pillarId),
+    );
+    expect(pillarsWithDepth5.size).toBe(9);
 
     const usedSimulators = new Set(
       ALL_NODES.flatMap((n) =>
@@ -288,7 +293,7 @@ describe('CS Atlas Data Integrity', () => {
     expect(engineeringPillars.size).toBe(9);
   });
 
-  it('enforces expanded multi-paragraph prose, unified engineering narrative, and zero LaTeX placeholders across all 151 nodes', () => {
+  it('enforces expanded multi-paragraph prose, unified engineering narrative, and zero LaTeX placeholders across all 200 nodes', () => {
     const splitParas = (s: string) =>
       s
         .split(/\n\s*\n/)

@@ -2,7 +2,7 @@
 
 # CS Atlas
 
-**An interactive visual map of Computer Science — bridging foundational intuition, academic curriculum, and production engineering across 151 bilingual concepts.**
+**An interactive visual map of Computer Science — bridging foundational intuition, academic curriculum, and production engineering across 200 bilingual concepts.**
 
 **English** · [Türkçe](README.tr.md)
 
@@ -25,8 +25,8 @@
 
 **CS Atlas** reimagines computer science education and engineering reference as a living, zoomable knowledge tree rather than a wall of static notes. Built around the **ACM/IEEE CS2023** core curriculum plus a dedicated **Engineering Craft & Industry Reality** pillar, it lets beginners build jargon-free mental models first and lets engineers drill straight into systems mechanics, tradeoffs, benchmarks, and real-world alternatives.
 
-- **Two-Act Progressive Disclosure:** Every concept separates **Intuition** (*In One Sentence*, plain-language reasoning, everyday analogies, step-by-step flow animations, real-world examples & tool alternatives, prerequisites) from **Engineering** (numbered topic-specific subtopics, interactive simulators/comparisons, *Use When / Avoid When* decision guides, code snippets, tradeoffs, pitfalls, and cross-branch links) with zero content duplication.
-- **151 Bilingual Concepts (`EN` / `TR`):** Instant hot-switching across `1` root node, `9` core pillars, `47` depth-2 fundamentals, `67` depth-3 internals, and `27` depth-4 specialist topics.
+- **Two-Act Progressive Disclosure:** Every concept separates **Intuition** (*In One Sentence*, plain-language reasoning, everyday analogies, directed SVG flow animations, real-world examples & tool alternatives, prerequisites) from **Engineering** (unified narrative deep dive explaining terms inline, interactive simulators/comparisons, *Use When / Avoid When* decision guides, code snippets, tradeoffs, pitfalls, and cross-branch links) with zero content duplication and automatic reset to Intuition on node navigation.
+- **200 Bilingual Concepts (`EN` / `TR`):** Instant hot-switching across `1` root node, `9` core pillars, `47` depth-2 fundamentals, `67` depth-3 internals, `57` depth-4 specialist topics, and `19` depth-5 production frontiers across all 9 pillars.
 
 <div align="center">
   <img src="docs/screenshots/engineering-drawer.jpg" alt="CS Atlas — Engineering Mode Drawer with Decision Guide & Subtopics" width="100%" />
@@ -49,7 +49,8 @@
 
 | Area | Implementation |
 | --- | --- |
-| **Schema & Content Integrity** | Enforced via [Zod](src/data/__tests__/atlasIntegrity.test.ts) tests validating all 151 bilingual nodes, cross-link graph integrity, simulator bindings, 68 unique `(nodeId, mode)` quizzes, and mandatory topic-specific Engineering subheadings (`**Subtopic:** ...`) with zero generic boilerplate. |
+| **Schema & Content Integrity** | Enforced via [Zod](src/data/__tests__/atlasIntegrity.test.ts) tests validating all 200 bilingual nodes across 5 depths and 9 pillars, cross-link graph integrity, simulator bindings, 68 unique `(nodeId, mode)` quizzes, unified Engineering prose thresholds, and zero LaTeX/boilerplate leaks. |
+| **Canvas Performance Engine** | React Flow viewport virtualization (`onlyRenderVisibleElements`), 2-stage memoized `computeTreeLayout` caching Dagre coordinates across selection/locale updates ([treeLayout.ts](src/lib/treeLayout.ts)), zoom-triggered Botanical LOD (`zoom < 0.42`), CSS containment, and `React.lazy` code-split simulators ([VisualRenderer.tsx](src/components/visuals/VisualRenderer.tsx)). |
 | **Procedural Organic Branches** | Custom Bezier geometry ([branchPath.ts](src/lib/branchPath.ts)) computing depth-scaled tapered trunks, smooth multi-harmonic organic curves, offset drop shadows, and deterministic tangential Y-twigs rendered via `OrganicBranchEdge`. |
 | **Browser Input Classification** | Stateful Chromium DPI/zoom-aware wheel vs. trackpad classifier ([inputMode.ts](src/lib/inputMode.ts)) tested against Chrome/Edge `wheelDeltaY` ratios and Firefox `deltaMode` events. |
 | **Resizable Two-Act Drawer** | Persisted drag-resizable panel (`440px–1080px`) with scroll-reset mode transitions and inline `<RichText />` formatting ([ConceptDrawer.tsx](src/components/drawer/ConceptDrawer.tsx)). |

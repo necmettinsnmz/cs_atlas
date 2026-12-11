@@ -1,8 +1,8 @@
 {
   "name": "cs-atlas",
   "private": true,
-  "version": "0.9.0",
-  "description": "Interactive visual Computer Science handbook bridging foundational intuition, academic CS curriculum, and production engineering across 151 bilingual concepts.",
+  "version": "1.0.0",
+  "description": "Interactive visual Computer Science handbook bridging foundational intuition, academic CS curriculum, and production engineering across 200 bilingual concepts.",
   "license": "MIT",
   "repository": {
     "type": "git",

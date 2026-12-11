@@ -74,6 +74,12 @@ export function computeVisibleNodeIds(
   return visible;
 }
 
+export interface TreeLayoutResult {
+  visibleIds: string[];
+  visibleSet: Set<string>;
+  positions: Map<string, { x: number; y: number; width: number; height: number }>;
+}
+
 export interface BuildGraphInput {
   nodeMap: Record<string, ConceptNode>;
   childrenMap: Record<string, string[]>;
@@ -85,11 +91,63 @@ export interface BuildGraphInput {
   activeLens?: LensId;
   starredIds?: Set<string>;
   statusById?: Record<string, LearningStatus>;
+  precomputedLayout?: TreeLayoutResult;
 }
 
 export interface BuiltAtlasGraph {
   nodes: Node[];
   edges: Edge[];
+}
+
+export function computeTreeLayout(
+  nodeMap: Record<string, ConceptNode>,
+  childrenMap: Record<string, string[]>,
+  expandedIds: Set<string>,
+): TreeLayoutResult {
+  const visibleIds = computeVisibleNodeIds(expandedIds, childrenMap, 'root');
+  const visibleSet = new Set(visibleIds);
+
+  const g = new dagre.graphlib.Graph();
+  g.setDefaultEdgeLabel(() => ({}));
+  g.setGraph({
+    rankdir: 'TB',
+    nodesep: 38,
+    ranksep: 116,
+    marginx: 48,
+    marginy: 48,
+  });
+
+  for (const id of visibleIds) {
+    const concept = nodeMap[id];
+    if (!concept) continue;
+    const { width, height } = getNodeDimensions(concept.depth);
+    g.setNode(id, { width, height });
+  }
+
+  for (const id of visibleIds) {
+    const concept = nodeMap[id];
+    if (!concept || !concept.parentId || !visibleSet.has(concept.parentId)) continue;
+    g.setEdge(concept.parentId, id);
+  }
+
+  dagre.layout(g);
+
+  const positions = new Map<string, { x: number; y: number; width: number; height: number }>();
+  for (const id of visibleIds) {
+    const concept = nodeMap[id];
+    const layoutNode = g.node(id);
+    if (!concept || !layoutNode) continue;
+
+    const { width, height } = getNodeDimensions(concept.depth);
+    positions.set(id, {
+      x: layoutNode.x - width / 2,
+      y: layoutNode.y - height / 2,
+      width,
+      height,
+    });
+  }
+
+  return { visibleIds, visibleSet, positions };
 }
 
 export function buildAtlasGraph({
@@ -103,9 +161,10 @@ export function buildAtlasGraph({
   activeLens = 'all',
   starredIds = new Set<string>(),
   statusById = {},
+  precomputedLayout,
 }: BuildGraphInput): BuiltAtlasGraph {
-  const visibleIds = computeVisibleNodeIds(expandedIds, childrenMap, 'root');
-  const visibleSet = new Set(visibleIds);
+  const { visibleIds, visibleSet, positions } =
+    precomputedLayout ?? computeTreeLayout(nodeMap, childrenMap, expandedIds);
 
   // Precompute Lens matches and subtree counts
   const lensMatchedIds = getLensMatchedIds(activeLens, starredIds);
@@ -133,31 +192,6 @@ export function buildAtlasGraph({
       tourStepMap.set(step.nodeId, idx);
     });
   }
-
-  const g = new dagre.graphlib.Graph();
-  g.setDefaultEdgeLabel(() => ({}));
-  g.setGraph({
-    rankdir: 'TB',
-    nodesep: 38,
-    ranksep: 116,
-    marginx: 48,
-    marginy: 48,
-  });
-
-  for (const id of visibleIds) {
-    const concept = nodeMap[id];
-    if (!concept) continue;
-    const { width, height } = getNodeDimensions(concept.depth);
-    g.setNode(id, { width, height });
-  }
-
-  for (const id of visibleIds) {
-    const concept = nodeMap[id];
-    if (!concept || !concept.parentId || !visibleSet.has(concept.parentId)) continue;
-    g.setEdge(concept.parentId, id);
-  }
-
-  dagre.layout(g);
 
   const crossLinkedNodeIds = new Set<string>();
   const crossLinkSpecs: {
@@ -207,17 +241,13 @@ export function buildAtlasGraph({
   }
 
   const nodes: Node[] = [];
-  const positions = new Map<string, { x: number; y: number; width: number; height: number }>();
 
   for (const id of visibleIds) {
     const concept = nodeMap[id];
-    const layoutNode = g.node(id);
-    if (!concept || !layoutNode) continue;
+    const pos = positions.get(id);
+    if (!concept || !pos) continue;
 
-    const { width, height } = getNodeDimensions(concept.depth);
-    const x = layoutNode.x - width / 2;
-    const y = layoutNode.y - height / 2;
-    positions.set(id, { x, y, width, height });
+    const { x, y, width, height } = pos;
 
     const tourIdx = tourStepMap.get(id);
     const isTourActive =

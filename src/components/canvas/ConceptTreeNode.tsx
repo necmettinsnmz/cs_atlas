@@ -44,10 +44,10 @@ function ConceptTreeNodeInner({ data }: NodeProps<ConceptTreeNodeType>) {
         selectNode(concept.id);
       }}
       className={[
-        'group relative w-full h-full px-3.5 py-2.5 cursor-pointer select-none transition-all duration-200',
+        'group relative w-full h-full px-3.5 py-2.5 cursor-pointer select-none transition-colors duration-150 [contain:layout_style]',
         isBotanical
           ? 'rounded-2xl border bg-[#3e4535] hover:bg-[#464e3c] shadow-[0_12px_24px_-6px_rgba(38,26,15,0.45)] hover:shadow-[0_16px_30px_-6px_rgba(38,26,15,0.56)]'
-          : 'rounded-xl border backdrop-blur-md bg-white/95 dark:bg-[#11192c]/95 shadow-sm hover:shadow-lg',
+          : 'rounded-xl border bg-white/95 dark:bg-[#11192c]/95 shadow-sm hover:shadow-lg',
         isLensDimmed ? 'opacity-30 hover:opacity-95' : '',
         isBotanical
           ? isSelected

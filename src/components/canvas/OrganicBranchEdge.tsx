@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
-import { BaseEdge, getSmoothStepPath, type Edge, type EdgeProps } from '@xyflow/react';
+import { memo, useMemo } from 'react';
+import { BaseEdge, getSmoothStepPath, useStore, type Edge, type EdgeProps } from '@xyflow/react';
 import type { TreeBranchEdgeData } from '../../lib/treeLayout';
 import { buildOrganicBranchGeometry } from '../../lib/branchPath';
 import { useAtlasStore } from '../../store/useAtlasStore';
 
 type OrganicBranchEdgeType = Edge<TreeBranchEdgeData, 'organicBranch'>;
 
-export function OrganicBranchEdge({
+function OrganicBranchEdgeInner({
   id,
   sourceX,
   sourceY,
@@ -17,6 +17,7 @@ export function OrganicBranchEdge({
   data,
 }: EdgeProps<OrganicBranchEdgeType>) {
   const theme = useAtlasStore((s) => s.theme);
+  const isLowDetail = useStore((s) => s.transform[2] < 0.42);
   const depth = data?.depth ?? 2;
   const isDimmed = Boolean(data?.isDimmed);
   const isHighlighted = Boolean(data?.isHighlighted);
@@ -62,19 +63,22 @@ export function OrganicBranchEdge({
 
   return (
     <g style={{ pointerEvents: 'none', opacity: branchOpacity }}>
-      {/* Soft warm offset ground shadow (zero blur filter for 60fps pan/zoom) */}
-      <g transform="translate(1.5, 5)" opacity={isDimmed ? 0.08 : 0.18}>
-        <path d={organic.branchPath} fill="#2e1e10" />
-        {organic.twigPaths.map((twig, i) => (
-          <path key={i} d={twig} fill="#2e1e10" />
-        ))}
-      </g>
+      {/* Soft warm offset ground shadow (zero blur filter for 60fps pan/zoom; hidden in low-detail zoom LOD) */}
+      {!isLowDetail && (
+        <g transform="translate(1.5, 5)" opacity={isDimmed ? 0.08 : 0.18}>
+          <path d={organic.branchPath} fill="#2e1e10" />
+          {organic.twigPaths.map((twig, i) => (
+            <path key={i} d={twig} fill="#2e1e10" />
+          ))}
+        </g>
+      )}
 
       {/* Solid matte walnut-brown branch & curved Y-forking twigs */}
       <path d={organic.branchPath} fill={branchFill} />
-      {organic.twigPaths.map((twig, i) => (
-        <path key={i} d={twig} fill={branchFill} />
-      ))}
+      {!isLowDetail &&
+        organic.twigPaths.map((twig, i) => <path key={i} d={twig} fill={branchFill} />)}
     </g>
   );
 }
+
+export const OrganicBranchEdge = memo(OrganicBranchEdgeInner);

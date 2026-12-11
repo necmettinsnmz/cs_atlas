@@ -128,11 +128,11 @@ export function buildOrganicBranchGeometry({
   const steps = 28;
   const phase1 = seed * Math.PI * 2;
   const phase2 = seed2 * Math.PI * 2;
-  const amp1 = depth <= 1 ? 12.5 : depth === 2 ? 9.5 : 6.5;
-  const amp2 = depth <= 1 ? 5.5 : depth === 2 ? 4.2 : 3.0;
+  const amp1 = depth <= 1 ? 12.5 : depth === 2 ? 9.5 : depth >= 5 ? 4.8 : 6.5;
+  const amp2 = depth <= 1 ? 5.5 : depth === 2 ? 4.2 : depth >= 5 ? 2.2 : 3.0;
 
-  const baseWidth = depth <= 1 ? 15.0 : depth === 2 ? 9.4 : 5.8;
-  const tipWidth = depth <= 1 ? 4.3 : depth === 2 ? 2.9 : 1.9;
+  const baseWidth = depth <= 1 ? 15.0 : depth === 2 ? 9.4 : depth >= 5 ? 4.6 : 5.8;
+  const tipWidth = depth <= 1 ? 4.3 : depth === 2 ? 2.9 : depth >= 5 ? 1.6 : 1.9;
 
   // Build base curve + organic gnarled lateral sway (damped cleanly to 0 at both ends)
   const rawPts: Pt[] = [];

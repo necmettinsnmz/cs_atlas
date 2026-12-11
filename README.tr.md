@@ -2,7 +2,7 @@
 
 # CS Atlas
 
-**Bilgisayar Bilimi ve Bilgisayar Mühendisliği için etkileşimli görsel harita — 151 çift dilli kavramı sıfırdan sezgi, mühendislik derinliği ve canlı simülatörlerle birleştirir.**
+**Bilgisayar Bilimi ve Bilgisayar Mühendisliği için etkileşimli görsel harita — 200 çift dilli kavramı sıfırdan sezgi, mühendislik derinliği ve canlı simülatörlerle birleştirir.**
 
 [English](README.md) · **Türkçe**
 
@@ -25,8 +25,8 @@
 
 **CS Atlas**, bilgisayar bilimleri eğitimini ve mühendislik referansını statik not yığınları yerine yakınlaştırılabilir, canlı bir bilgi ağacı olarak sunar. **ACM/IEEE CS2023** çekirdek müfredatı ile **Gerçek Dünya Mühendisliği & Sektör** dalını tek çatı altında birleştirir; yeni başlayanlara jargonsuz zihin modelleri kurdururken mühendislerin doğrudan sistem mekaniklerine, karar rehberlerine ve ödünleşimlere inmesini sağlar.
 
-- **Sıfır Çakışmalı İki Perdeli Anlatım:** Her kavramda **Sezgi** (*Tek Cümlede Öz*, jargonsuz temel mantık, günlük hayat analojisi, adım adım görsel akış, gerçek örnekler + ikame araçlar, önkoşullar) ve **Mühendis Modu** (numaralandırılmış konuya özgü teknik alt başlıklar, interaktif simülatörler/karşılaştırmalar, *Ne Zaman Kullan / Kaçın?* karar rehberi, kod örnekleri, ödünleşimler ve çapraz bağlantılar) birbirini tekrar etmeden ayrılır.
-- **151 Çift Dilli Kavram (`EN` / `TR`):** Tek tıkla dil değişimiyle `1` kök düğüm, `9` ana dal, `47` seviye-2 temel konu, `67` seviye-3 derinleşme ve `27` seviye-4 uzmanlık kavramı.
+- **Sıfır Çakışmalı İki Perdeli Anlatım:** Her kavramda **Sezgi** (*Tek Cümlede Öz*, jargonsuz temel mantık, günlük hayat analojisi, yönlü SVG görsel akış, gerçek örnekler + ikame araçlar, önkoşullar) ve **Mühendis Modu** (terimleri satır içi açıklayan bütünleşik teknik derinlik anlatımı, interaktif simülatörler/karşılaştırmalar, *Ne Zaman Kullan / Kaçın?* karar rehberi, kod örnekleri, ödünleşimler ve çapraz bağlantılar) birbirini tekrar etmeden ayrılır; her düğüm geçişinde otomatik Sezgi moduna döner.
+- **200 Çift Dilli Kavram (`EN` / `TR`):** Tek tıkla dil değişimiyle `1` kök düğüm, `9` ana dal, `47` seviye-2 temel konu, `67` seviye-3 derinleşme, `57` seviye-4 uzmanlık ve tüm 9 sütuna yayılan `19` seviye-5 ileri düzey mühendislik kavramı.
 
 <div align="center">
   <img src="docs/screenshots/engineering-drawer.jpg" alt="CS Atlas — Mühendis Modu Çekmecesi, Alt Başlıklar ve Karar Rehberi" width="100%" />
